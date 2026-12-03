@@ -139,7 +139,7 @@ describe('design token single source of truth', () => {
     const dtcg = JSON.parse(tokensJson)
 
     expect(dtcg.$schema).toBe('https://tr.designtokens.org/format/')
-    expect(dtcg.palette.blue).toEqual({ $type: 'color', $value: '#2563eb' })
+    expect(dtcg.palette.blue).toEqual({ $type: 'color', $value: '#006aeb' })
     expect(dtcg.zIndex.modal).toEqual({ $type: 'number', $value: '101' })
     expect(dtcg.radius['2xs']).toEqual({ $type: 'dimension', $value: '4px' })
     expect(dtcg.profiles.admin.light.placeholder.$value).toBe('#656e7b')

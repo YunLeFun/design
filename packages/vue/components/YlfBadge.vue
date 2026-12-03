@@ -48,7 +48,7 @@ const statusPath = computed(() => statusPaths[props.variant])
 
 <style>
 .ylf-badge {
-  --_badge-tone: var(--ylf-c-brand, #2563eb);
+  --_badge-tone: var(--ylf-c-brand, #006aeb);
 
   display: inline-flex;
   align-items: center;
@@ -73,12 +73,12 @@ const statusPath = computed(() => statusPaths[props.variant])
 }
 
 .ylf-badge--accent {
-  --_color: var(--ylf-accent, var(--ylf-c-brand, #2563eb));
-  --_soft: var(--ylf-accent-soft, var(--ylf-c-brand-soft, #eff6ff));
-  --_text: var(--ylf-accent-text, var(--ylf-c-brand, #2563eb));
+  --_color: var(--ylf-accent, var(--ylf-c-brand, #006aeb));
+  --_soft: var(--ylf-accent-soft, var(--ylf-c-brand-soft, #f0f7ff));
+  --_text: var(--ylf-accent-text, var(--ylf-c-brand, #006aeb));
 
   color: var(--ylf-accent-on, var(--ylf-c-text-on-accent, #fff));
-  background: var(--ylf-accent, var(--ylf-c-brand, #2563eb));
+  background: var(--ylf-accent, var(--ylf-c-brand, #006aeb));
   border-color: transparent;
 }
 
@@ -113,7 +113,7 @@ const statusPath = computed(() => statusPaths[props.variant])
   --_soft: var(--ylf-status-success-soft, var(--ylf-c-bg-soft, #f1f5f9));
   --_text: var(--ylf-status-success-text, #166534);
 
-  color: var(--ylf-status-success-on, #124324);
+  color: var(--ylf-status-success-on, #052e16);
   background: var(--ylf-status-success, #22c55e);
   border-color: transparent;
 }
@@ -129,12 +129,12 @@ const statusPath = computed(() => statusPaths[props.variant])
 }
 
 .ylf-badge--danger {
-  --_color: var(--ylf-status-danger, #ff6b4a);
+  --_color: var(--ylf-status-danger, #dc2626);
   --_soft: var(--ylf-status-danger-soft, var(--ylf-c-bg-soft, #f1f5f9));
-  --_text: var(--ylf-status-danger-text, #9a3412);
+  --_text: var(--ylf-status-danger-text, #b91c1c);
 
-  color: var(--ylf-status-danger-on, #551b0a);
-  background: var(--ylf-status-danger, #ff6b4a);
+  color: var(--ylf-status-danger-on, #fff);
+  background: var(--ylf-status-danger, #dc2626);
   border-color: transparent;
 }
 
@@ -143,7 +143,7 @@ const statusPath = computed(() => statusPaths[props.variant])
   --_soft: var(--ylf-status-info-soft, var(--ylf-c-bg-soft, #f1f5f9));
   --_text: var(--ylf-status-info-text, #155e75);
 
-  color: var(--ylf-status-info-on, #083e4f);
+  color: var(--ylf-status-info-on, #032530);
   background: var(--ylf-status-info, #06b6d4);
   border-color: transparent;
 }

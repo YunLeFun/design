@@ -78,8 +78,8 @@ const model = defineModel<string>()
 }
 
 .ylf-tabs__trigger[data-state='active'] {
-  color: var(--ylf-c-brand, #2563eb);
-  background: color-mix(in srgb, var(--ylf-c-brand-soft, #eff6ff) 65%, transparent);
+  color: var(--ylf-c-brand, #006aeb);
+  background: color-mix(in srgb, var(--ylf-c-brand-soft, #f0f7ff) 65%, transparent);
 }
 
 .ylf-tabs__trigger[data-disabled] {
@@ -88,10 +88,10 @@ const model = defineModel<string>()
 }
 
 .ylf-tabs__trigger:focus-visible {
-  outline: var(--ylf-ring-width, 2px) solid var(--ylf-ring-color, var(--ylf-c-brand, #2563eb));
+  outline: var(--ylf-ring-width, 2px) solid var(--ylf-ring-color, var(--ylf-c-brand, #006aeb));
   outline-offset: -3px;
   border-radius: var(--ylf-radius-sm, 10px);
-  box-shadow: 0 0 0 3px var(--ylf-c-brand-soft, #eff6ff);
+  box-shadow: 0 0 0 3px var(--ylf-c-brand-soft, #f0f7ff);
 }
 
 .ylf-tabs__indicator {
@@ -101,8 +101,8 @@ const model = defineModel<string>()
   width: var(--reka-tabs-indicator-size);
   height: 2.5px;
   border-radius: var(--ylf-radius-pill, 999px);
-  background: var(--ylf-c-brand, #2563eb);
-  box-shadow: 0 1px 4px color-mix(in srgb, var(--ylf-c-brand, #2563eb) 25%, transparent);
+  background: var(--ylf-c-brand, #006aeb);
+  box-shadow: 0 1px 4px color-mix(in srgb, var(--ylf-c-brand, #006aeb) 25%, transparent);
   transform: translateX(var(--reka-tabs-indicator-position));
   transition:
     transform var(--ylf-duration-slow, 480ms)

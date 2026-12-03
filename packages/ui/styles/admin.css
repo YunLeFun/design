@@ -35,6 +35,7 @@
     --ylf-admin-placeholder: #656e7b;
     --ylf-admin-border: #e1e5eb;
     --ylf-admin-border-strong: #c7cdd6;
+    --ylf-admin-border-control: #7d8ca0;
   }
 
   .dark,
@@ -48,6 +49,7 @@
     --ylf-admin-placeholder: #929cac;
     --ylf-admin-border: #303641;
     --ylf-admin-border-strong: #4d5869;
+    --ylf-admin-border-control: #6a7587;
   }
 
   [data-ylf-admin-theme='light'] {
@@ -60,10 +62,11 @@
     --ylf-admin-placeholder: #656e7b;
     --ylf-admin-border: #e1e5eb;
     --ylf-admin-border-strong: #c7cdd6;
+    --ylf-admin-border-control: #7d8ca0;
     --ylf-c-brand: var(--ylf-palette-blue);
-    --ylf-c-brand-hover: #1d4ed8;
-    --ylf-c-brand-active: #1e40af;
-    --ylf-c-brand-soft: #eff6ff;
+    --ylf-c-brand-hover: #0057c7;
+    --ylf-c-brand-active: #0047a6;
+    --ylf-c-brand-soft: #f0f7ff;
     --ylf-accent-blue: var(--ylf-c-brand);
     --ylf-accent-blue-hover: var(--ylf-c-brand-hover);
     --ylf-accent-blue-soft: var(--ylf-c-brand-soft);
@@ -94,16 +97,13 @@
     --ylf-status-warning-on: var(--ylf-accent-sun-on);
     --ylf-status-warning-soft: var(--ylf-accent-sun-soft);
     --ylf-status-warning-text: var(--ylf-accent-sun-text);
-    --ylf-status-danger: var(--ylf-accent-coral);
-    --ylf-status-danger-hover: var(--ylf-accent-coral-hover);
-    --ylf-status-danger-on: var(--ylf-accent-coral-on);
-    --ylf-status-danger-soft: var(--ylf-accent-coral-soft);
-    --ylf-status-danger-text: var(--ylf-accent-coral-text);
     --ylf-status-info: var(--ylf-accent-cyan);
     --ylf-status-info-hover: var(--ylf-accent-cyan-hover);
     --ylf-status-info-on: var(--ylf-accent-cyan-on);
     --ylf-status-info-soft: var(--ylf-accent-cyan-soft);
     --ylf-status-info-text: var(--ylf-accent-cyan-text);
+    --ylf-status-danger-soft: #fef2f2;
+    --ylf-status-danger-text: #b91c1c;
     --ylf-c-feature-bg: var(--ylf-accent-sun-soft);
     --ylf-c-feature-text: var(--ylf-c-text);
     --ylf-c-text-on-accent: #ffffff;
@@ -124,8 +124,8 @@
     --ylf-shadow-panel:
       inset 0 1px 0 var(--ylf-c-highlight), 0 0 0 1px var(--ylf-c-edge), 0 8px 16px -8px rgba(15, 23, 42, 0.14),
       0 28px 64px -20px rgba(24, 52, 102, 0.24);
-    --ylf-glow-brand: 0 6px 18px -8px rgba(37, 99, 235, 0.35);
-    --ylf-glow-brand-hover: 0 8px 22px -8px rgba(37, 99, 235, 0.4);
+    --ylf-glow-brand: 0 6px 18px -8px rgba(0, 106, 235, 0.35);
+    --ylf-glow-brand-hover: 0 8px 22px -8px rgba(0, 106, 235, 0.4);
   }
 
   [data-ylf-admin-theme='dark'] {
@@ -138,10 +138,11 @@
     --ylf-admin-placeholder: #929cac;
     --ylf-admin-border: #303641;
     --ylf-admin-border-strong: #4d5869;
-    --ylf-c-brand: #60a5fa;
-    --ylf-c-brand-hover: #93c5fd;
-    --ylf-c-brand-active: #3b82f6;
-    --ylf-c-brand-soft: #15264a;
+    --ylf-admin-border-control: #6a7587;
+    --ylf-c-brand: #38acff;
+    --ylf-c-brand-hover: #73c5ff;
+    --ylf-c-brand-active: #1a95f0;
+    --ylf-c-brand-soft: #102845;
     --ylf-accent-blue: var(--ylf-c-brand);
     --ylf-accent-blue-hover: var(--ylf-c-brand-hover);
     --ylf-accent-blue-soft: var(--ylf-c-brand-soft);
@@ -172,16 +173,13 @@
     --ylf-status-warning-on: var(--ylf-accent-sun-on);
     --ylf-status-warning-soft: var(--ylf-accent-sun-soft);
     --ylf-status-warning-text: var(--ylf-accent-sun-text);
-    --ylf-status-danger: var(--ylf-accent-coral);
-    --ylf-status-danger-hover: var(--ylf-accent-coral-hover);
-    --ylf-status-danger-on: var(--ylf-accent-coral-on);
-    --ylf-status-danger-soft: var(--ylf-accent-coral-soft);
-    --ylf-status-danger-text: var(--ylf-accent-coral-text);
     --ylf-status-info: var(--ylf-accent-cyan);
     --ylf-status-info-hover: var(--ylf-accent-cyan-hover);
     --ylf-status-info-on: var(--ylf-accent-cyan-on);
     --ylf-status-info-soft: var(--ylf-accent-cyan-soft);
     --ylf-status-info-text: var(--ylf-accent-cyan-text);
+    --ylf-status-danger-soft: #3b151a;
+    --ylf-status-danger-text: #fca5a5;
     --ylf-c-feature-bg: var(--ylf-accent-sun-soft);
     --ylf-c-feature-text: var(--ylf-c-text);
     --ylf-c-text-on-accent: #0f172a;
@@ -192,7 +190,7 @@
     --ylf-c-overlay: rgba(2, 6, 15, 0.72);
     --ylf-ring-color: var(--ylf-c-brand);
     --ylf-glass-bg: rgba(20, 29, 43, 0.9);
-    --ylf-glass-border: rgba(96, 165, 250, 0.18);
+    --ylf-glass-border: rgba(56, 172, 255, 0.18);
     --ylf-shadow-sm: 0 2px 10px -2px rgba(2, 6, 15, 0.55);
     --ylf-shadow: 0 12px 30px -8px rgba(2, 6, 15, 0.6);
     --ylf-shadow-lg: 0 24px 60px -14px rgba(2, 6, 15, 0.65);
@@ -202,8 +200,8 @@
     --ylf-shadow-panel:
       inset 0 1px 0 var(--ylf-c-highlight), 0 0 0 1px var(--ylf-c-edge), 0 10px 20px -8px rgba(2, 6, 15, 0.4),
       0 32px 72px -18px rgba(2, 6, 15, 0.6);
-    --ylf-glow-brand: 0 6px 18px -8px rgba(96, 165, 250, 0.3);
-    --ylf-glow-brand-hover: 0 8px 22px -8px rgba(96, 165, 250, 0.4);
+    --ylf-glow-brand: 0 6px 18px -8px rgba(56, 172, 255, 0.3);
+    --ylf-glow-brand-hover: 0 8px 22px -8px rgba(56, 172, 255, 0.4);
   }
 
   @media (max-width: 767.9px), (pointer: coarse) {
@@ -229,6 +227,7 @@
     --ylf-c-placeholder: var(--ylf-admin-placeholder);
     --ylf-c-border: var(--ylf-admin-border);
     --ylf-c-border-strong: var(--ylf-admin-border-strong);
+    --ylf-c-border-control: var(--ylf-admin-border-control);
     --ylf-font-body: var(--ylf-admin-font);
     --ylf-radius: var(--ylf-admin-radius);
     --ylf-radius-sm: var(--ylf-radius-xs, 6px);

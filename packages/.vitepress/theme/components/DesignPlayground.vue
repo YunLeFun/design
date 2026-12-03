@@ -162,7 +162,9 @@ function resetAppearance() {
         />
       </button>
       <div class="design-playground__caption" aria-live="polite">
-        <span :class="pokes ? 'i-ri-cloud-line' : night ? 'i-ri-moon-clear-line' : 'i-ri-sun-line'" aria-hidden="true" />
+        <span v-if="pokes" class="i-ri-cloud-line" aria-hidden="true" />
+        <span v-else-if="night" class="i-ri-moon-clear-line" aria-hidden="true" />
+        <span v-else class="i-ri-sun-line" aria-hidden="true" />
         <span :key="caption" class="design-playground__caption-text">{{ caption }}</span>
       </div>
     </div>

@@ -54,7 +54,7 @@ const emit = defineEmits(['click'])
 }
 
 .ylf-bottom-menu-item.active {
-  color: var(--ylf-c-brand, #2563eb);
+  color: var(--ylf-c-brand, #006aeb);
 }
 
 @media (prefers-reduced-motion: reduce) {

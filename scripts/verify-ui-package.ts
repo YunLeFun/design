@@ -50,7 +50,7 @@ try {
     'import { ylfTokens, ylfPalette, ylfAccentTones } from \'@yunlefun/ui/tokens\'',
     'import { presetYunlefun } from \'@yunlefun/ui/unocss\'',
     'import tokensJson from \'@yunlefun/ui/tokens.json\'',
-    'if (!ylfTokens.light[\'--ylf-c-brand\'] || ylfPalette.blue !== \'#2563eb\' || !ylfAccentTones.includes(\'blue\')) throw new Error(\'Invalid @yunlefun/ui/tokens export\')',
+    'if (!ylfTokens.light[\'--ylf-c-brand\'] || ylfPalette.blue !== \'#006aeb\' || !ylfAccentTones.includes(\'blue\')) throw new Error(\'Invalid @yunlefun/ui/tokens export\')',
     'if (!presetYunlefun().theme?.colors || !tokensJson.palette?.blue?.$value) throw new Error(\'Invalid @yunlefun/ui/unocss or tokens.json export\')',
   ].join('\n'))
   // 使用工作区的构建器，但依赖从独立消费项目的 node_modules 解析。
@@ -60,10 +60,10 @@ import assert from 'node:assert/strict'
 import { ylfTokens, ylfTokenNames } from '@yunlefun/ui/tokens'
 import { presetYunlefun } from '@yunlefun/ui/unocss'
 import tokensJson from '@yunlefun/ui/tokens.json' with { type: 'json' }
-assert.equal(ylfTokens.palette.blue, '#2563eb')
+assert.equal(ylfTokens.palette.blue, '#006aeb')
 assert.ok(ylfTokenNames.includes('--ylf-z-modal'))
 assert.equal(presetYunlefun().name, 'unocss-preset-yunlefun')
-assert.equal(tokensJson.palette.blue.$value, '#2563eb')
+assert.equal(tokensJson.palette.blue.$value, '#006aeb')
 `], consumer)
   console.log('Packed CSS, adapters, tokens, DTCG JSON and UnoCSS preset resolve and build without Sass in the consumer.')
 }

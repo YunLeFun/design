@@ -10,13 +10,13 @@ outline: deep
 
 | 角色             | Token             | 浅色      | 深色      |
 | ---------------- | ----------------- | --------- | --------- |
-| 日常品牌与主操作 | `--ylf-c-brand`   | `#2563eb` | `#60a5fa` |
+| 日常品牌与主操作 | `--ylf-c-brand`   | `#006aeb` | `#38acff` |
 | 页面背景         | `--ylf-c-bg`      | `#f8fafc` | `#0b111c` |
 | 内容表面         | `--ylf-c-surface` | `#ffffff` | `#141d2b` |
 | 主要文字         | `--ylf-c-text`    | `#0f172a` | `#e7eef8` |
 | 次要文字         | `--ylf-c-text-2`  | `#475569` | `#b9c6d9` |
 
-主色的 hover、active 和 soft 状态也从 token 读取。成功、提醒、危险与信息分别映射到鲜绿、明黄、珊瑚橙和青色。实色背景使用 `--ylf-status-{状态}`，前景使用配套的 `-on`；浅底使用 `-soft` 与 `-text`。旧 `--ylf-c-success / warning / danger / info` 仅作为文字色别名，详见[色彩与组件](/guide/colors)。
+主色的 hover、active 和 soft 状态也从 token 读取。成功、提醒与信息分别映射到鲜绿、明黄和青色，危险/错误使用独立警戒红（`#dc2626`），与珊瑚橙的活动分类区分开。实色背景使用 `--ylf-status-{状态}`，前景使用配套的 `-on`；浅底使用 `-soft` 与 `-text`。旧 `--ylf-c-success / warning / danger / info` 仅作为文字色别名，详见[色彩与组件](/guide/colors)。
 
 主色操作上的文字用 `--ylf-c-text-on-accent`；多巴胺强调色使用独立的 `--ylf-accent-{tone}-on` 前景。亮色不直接承担小字号文字，搭配成组维护的浅底与文字 token。完整色板、共享上下文和组件用法见[色彩与组件](/guide/colors)。
 
@@ -28,14 +28,15 @@ outline: deep
 
 表面按内容、控件、浮层分配材质。细节由明暗主题成组维护，组件不单独复制一套深色样式。
 
-| Token                    | 用途                             |
-| ------------------------ | -------------------------------- |
-| `--ylf-c-surface-raised` | 轻微提亮的内容分组               |
-| `--ylf-c-surface-inset`  | 分段选择器、工具栏的凹槽         |
-| `--ylf-c-highlight`      | 细薄的顶部高光                   |
-| `--ylf-c-panel`          | 高不透明度浮层，优先保证正文可读 |
-| `--ylf-c-edge`           | 表面接触边缘                     |
-| `--ylf-overlay-blur`     | 模态遮罩的背景柔化               |
+| Token                    | 用途                                               |
+| ------------------------ | -------------------------------------------------- |
+| `--ylf-c-surface-raised` | 轻微提亮的内容分组                                 |
+| `--ylf-c-surface-inset`  | 分段选择器、工具栏的凹槽                           |
+| `--ylf-c-highlight`      | 细薄的顶部高光                                     |
+| `--ylf-c-panel`          | 高不透明度浮层，优先保证正文可读                   |
+| `--ylf-c-border-control` | 表单与次级按钮的控件描边（满足 WCAG 1.4.11 ≥ 3:1） |
+| `--ylf-c-edge`           | 表面接触边缘                                       |
+| `--ylf-overlay-blur`     | 模态遮罩的背景柔化                                 |
 
 `glass` 卡片适合有云景等背景的品牌展示，`panel` 用在需要长时间阅读或操作的浮层。装饰光线不承担文字颜色或状态含义。
 

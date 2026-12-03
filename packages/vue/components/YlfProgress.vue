@@ -56,7 +56,7 @@ const percent = computed(() => safeValue.value === null
   width: 100%;
   height: 100%;
   border-radius: var(--ylf-radius-pill, 999px);
-  background: var(--ylf-c-brand, #2563eb);
+  background: var(--ylf-c-brand, #006aeb);
   transition: transform 0.4s var(--ylf-ease-bounce, cubic-bezier(0.34, 1.56, 0.64, 1));
 }
 
@@ -77,7 +77,7 @@ const percent = computed(() => safeValue.value === null
 
 .ylf-progress--accent .ylf-progress__indicator,
 .ylf-progress--aurora .ylf-progress__indicator {
-  background: var(--ylf-accent, var(--ylf-c-brand, #2563eb));
+  background: var(--ylf-accent, var(--ylf-c-brand, #006aeb));
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -168,7 +168,7 @@ onBeforeUnmount(() => resizeObserver?.disconnect())
 }
 
 .ylf-segmented__item[aria-pressed='true'] {
-  color: var(--ylf-c-brand, #2563eb);
+  color: var(--ylf-c-brand, #006aeb);
   background: var(--ylf-c-surface, #fff);
   border-color: var(--ylf-c-border, #e2e8f0);
   box-shadow: var(--ylf-shadow-control);
@@ -204,7 +204,7 @@ onBeforeUnmount(() => resizeObserver?.disconnect())
 .ylf-segmented__item:focus-visible {
   position: relative;
   z-index: var(--ylf-z-base, 1);
-  outline: var(--ylf-ring-width, 2px) solid var(--ylf-ring-color, var(--ylf-c-brand, #2563eb));
+  outline: var(--ylf-ring-width, 2px) solid var(--ylf-ring-color, var(--ylf-c-brand, #006aeb));
   outline-offset: 2px;
 }
 

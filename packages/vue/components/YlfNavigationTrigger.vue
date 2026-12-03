@@ -47,7 +47,7 @@ withDefaults(defineProps<{
 
 /* Focus stays inside the target so it cannot overlap a neighboring state. */
 .ylf-navigation-trigger:focus-visible {
-  outline: var(--ylf-ring-width, 2px) solid var(--ylf-ring-color, var(--ylf-c-brand, #2563eb));
+  outline: var(--ylf-ring-width, 2px) solid var(--ylf-ring-color, var(--ylf-c-brand, #006aeb));
   outline-offset: -2px;
   box-shadow: none;
 }

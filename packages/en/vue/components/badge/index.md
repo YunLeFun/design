@@ -10,11 +10,11 @@ Light sky blue labels mark everyday content; a sun star marks featured content. 
 - `featured`: recommendations, with a yellow star, pale background and neutral text.
 - `accent`: vivid solids, default sky blue; choose sun, cyan, coral, pink or green through `tone`.
 - `neutral`: ordinary information such as archived content or drafts.
-- `success` / `warning` / `danger` / `info`: green, sun yellow, coral and cyan, with status symbols and text.
+- `success` / `warning` / `danger` / `info`: green, sun yellow, dedicated danger red and cyan, with status symbols and text.
 
 Badges use the body font at 12px/500 by default, without shadows or continuous animation. Foreground, fill and border tokens adapt together across themes. Use short, explicit labels; color supplements meaning.
 
-Sky blue pairs white text in light mode with dark blue in dark mode. Other solid badges pair darker same-hue text. See [Shared status colors](/en/guide/colors#状态也来自同一套色板).
+Sky blue pairs white text in light mode with dark blue in dark mode; danger red pairs white text in both themes; other solid badges pair darker same-hue text. See [Shared status colors](/en/guide/colors#状态也来自同一套色板).
 
 Badges display information. Use an interactive component for filtering or actions.
 

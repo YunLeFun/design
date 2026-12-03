@@ -4,7 +4,7 @@
 // =============================================================================
 
 export const ylfPalette = {
-  blue: '#2563eb',
+  blue: '#006aeb',
   sun: '#facc15',
   cyan: '#06b6d4',
   coral: '#ff6b4a',
@@ -24,9 +24,25 @@ export const ylfAccentTones = /** @type {const} */ ([
 export const ylfStatusMap = /** @type {const} */ ({
   success: 'green',
   warning: 'sun',
-  danger: 'coral',
   info: 'cyan',
 })
+
+// Dedicated semantic status colors that stay distinct from category accents (e.g. danger vs coral events).
+export const ylfStatusColors = {
+  danger: {
+    light: {
+      base: '#dc2626',
+      hover: '#b91c1c',
+      soft: '#fef2f2',
+      text: '#b91c1c',
+      on: '#ffffff',
+    },
+    dark: {
+      soft: '#3b151a',
+      text: '#fca5a5',
+    },
+  },
+}
 
 export const ylfStatuses = /** @type {const} */ (['success', 'warning', 'danger', 'info'])
 
@@ -51,31 +67,31 @@ export const ylfCloudSilhouettes = {
 export const ylfBrand = {
   light: {
     'brand': 'var(--ylf-palette-blue)',
-    'brand-hover': '#1d4ed8',
-    'brand-active': '#1e40af',
-    'brand-soft': '#eff6ff',
+    'brand-hover': '#0057c7',
+    'brand-active': '#0047a6',
+    'brand-soft': '#f0f7ff',
   },
   dark: {
-    'brand': '#60a5fa',
-    'brand-hover': '#93c5fd',
-    'brand-active': '#3b82f6',
-    'brand-soft': '#15264a',
+    'brand': '#38acff',
+    'brand-hover': '#73c5ff',
+    'brand-active': '#1a95f0',
+    'brand-soft': '#102845',
   },
 }
 
 export const ylfHero = {
-  'start': '#2563eb',
-  'middle': '#0f74b8',
-  'end': '#0369a1',
-  'hover-start': '#1d4ed8',
-  'hover-middle': '#096ba9',
-  'hover-end': '#075985',
+  'start': 'var(--ylf-palette-blue)',
+  'middle': '#005ed6',
+  'end': '#0051bd',
+  'hover-start': '#0057c7',
+  'hover-middle': '#004db3',
+  'hover-end': '#004199',
   'foreground': '#ffffff',
   'background': 'linear-gradient(115deg, var(--ylf-hero-start), var(--ylf-hero-middle) 58%, var(--ylf-hero-end))',
   'background-hover': 'linear-gradient(115deg, var(--ylf-hero-hover-start), var(--ylf-hero-hover-middle) 58%, var(--ylf-hero-hover-end))',
   'border': 'rgb(255 255 255 / 0.16)',
-  'shadow': 'inset 0 1px 0 rgb(255 255 255 / 0.24), 0 12px 26px -14px rgb(3 105 161 / 0.58)',
-  'shadow-hover': 'inset 0 1px 0 rgb(255 255 255 / 0.3), 0 14px 30px -14px rgb(3 105 161 / 0.58)',
+  'shadow': 'inset 0 1px 0 rgb(255 255 255 / 0.24), 0 12px 26px -14px rgb(0 81 189 / 0.58)',
+  'shadow-hover': 'inset 0 1px 0 rgb(255 255 255 / 0.3), 0 14px 30px -14px rgb(0 81 189 / 0.58)',
 }
 
 export const ylfAccents = {
@@ -92,40 +108,40 @@ export const ylfAccents = {
   cyan: {
     light: {
       base: 'var(--ylf-palette-cyan)',
-      hover: '#22d3ee',
+      hover: '#059cb8',
       soft: '#cffafe',
       text: '#155e75',
-      on: '#083e4f',
+      on: '#032530',
     },
     dark: { soft: '#10313d', text: '#67e8f9' },
   },
   coral: {
     light: {
       base: 'var(--ylf-palette-coral)',
-      hover: '#ff856b',
+      hover: '#ef5331',
       soft: '#ffede6',
       text: '#9a3412',
-      on: '#551b0a',
+      on: '#3a0e03',
     },
     dark: { soft: '#39231f', text: '#fda48c' },
   },
   pink: {
     light: {
       base: 'var(--ylf-palette-pink)',
-      hover: '#f472b6',
+      hover: '#e03588',
       soft: '#fce7f3',
       text: '#9d174d',
-      on: '#400a2b',
+      on: '#240317',
     },
     dark: { soft: '#351e32', text: '#f9a8d4' },
   },
   green: {
     light: {
       base: 'var(--ylf-palette-green)',
-      hover: '#4ade80',
+      hover: '#18a84e',
       soft: '#dcfce7',
       text: '#166534',
-      on: '#124324',
+      on: '#052e16',
     },
     dark: { soft: '#142e26', text: '#86efac' },
   },
@@ -149,6 +165,7 @@ export const ylfNeutrals = {
     'text-on-accent': '#ffffff',
     'border': '#e2e8f0',
     'border-strong': '#cbd5e1',
+    'border-control': '#7d8ca0',
     'overlay': 'rgba(13, 17, 32, 0.45)',
   },
   dark: {
@@ -168,6 +185,7 @@ export const ylfNeutrals = {
     'text-on-accent': '#0f172a',
     'border': '#24324a',
     'border-strong': '#36486a',
+    'border-control': '#64748b',
     'overlay': 'rgba(2, 6, 15, 0.72)',
   },
 }
@@ -181,7 +199,7 @@ export const ylfGlass = {
   },
   dark: {
     'glass-bg': 'rgba(20, 29, 43, 0.9)',
-    'glass-border': 'rgba(96, 165, 250, 0.18)',
+    'glass-border': 'rgba(56, 172, 255, 0.18)',
   },
 }
 
@@ -203,8 +221,8 @@ export const ylfShadow = {
     'shadow-control': 'inset 0 1px 0 var(--ylf-c-highlight), 0 1px 2px rgba(15, 23, 42, 0.06), 0 3px 6px -4px rgba(15, 23, 42, 0.16)',
     'shadow-inset': 'inset 0 1px 3px rgba(15, 23, 42, 0.08)',
     'shadow-panel': 'inset 0 1px 0 var(--ylf-c-highlight), 0 0 0 1px var(--ylf-c-edge), 0 8px 16px -8px rgba(15, 23, 42, 0.14), 0 28px 64px -20px rgba(24, 52, 102, 0.24)',
-    'glow-brand': '0 6px 18px -8px rgba(37, 99, 235, 0.35)',
-    'glow-brand-hover': '0 8px 22px -8px rgba(37, 99, 235, 0.4)',
+    'glow-brand': '0 6px 18px -8px rgba(0, 106, 235, 0.35)',
+    'glow-brand-hover': '0 8px 22px -8px rgba(0, 106, 235, 0.4)',
   },
   dark: {
     'shadow-sm': '0 2px 10px -2px rgba(2, 6, 15, 0.55)',
@@ -213,8 +231,8 @@ export const ylfShadow = {
     'shadow-control': 'inset 0 1px 0 var(--ylf-c-highlight), 0 1px 2px rgba(2, 6, 15, 0.3), 0 4px 8px -4px rgba(2, 6, 15, 0.35)',
     'shadow-inset': 'inset 0 1px 4px rgba(2, 6, 15, 0.4)',
     'shadow-panel': 'inset 0 1px 0 var(--ylf-c-highlight), 0 0 0 1px var(--ylf-c-edge), 0 10px 20px -8px rgba(2, 6, 15, 0.4), 0 32px 72px -18px rgba(2, 6, 15, 0.6)',
-    'glow-brand': '0 6px 18px -8px rgba(96, 165, 250, 0.3)',
-    'glow-brand-hover': '0 8px 22px -8px rgba(96, 165, 250, 0.4)',
+    'glow-brand': '0 6px 18px -8px rgba(56, 172, 255, 0.3)',
+    'glow-brand-hover': '0 8px 22px -8px rgba(56, 172, 255, 0.4)',
   },
 }
 
@@ -320,13 +338,13 @@ export const ylfReducedMotion = {
 export const ylfAtmosphere = {
   light: {
     'grid-size': '32px',
-    'c-grid': 'rgba(37, 99, 235, 0.06)',
-    'c-sky': '#dbeafe',
+    'c-grid': 'rgba(0, 106, 235, 0.06)',
+    'c-sky': '#d4ecff',
     'c-cloud': '#ffffff',
   },
   dark: {
-    'c-grid': 'rgba(96, 165, 250, 0.08)',
-    'c-sky': '#13233a',
+    'c-grid': 'rgba(56, 172, 255, 0.08)',
+    'c-sky': '#0e233d',
     'c-cloud': '#22304a',
   },
 }
@@ -413,6 +431,7 @@ export const ylfProfileTokens = {
       'placeholder': '#656e7b',
       'border': '#e1e5eb',
       'border-strong': '#c7cdd6',
+      'border-control': '#7d8ca0',
     },
     dark: {
       'bg': '#111318',
@@ -424,6 +443,7 @@ export const ylfProfileTokens = {
       'placeholder': '#929cac',
       'border': '#303641',
       'border-strong': '#4d5869',
+      'border-control': '#6a7587',
     },
   },
   editor: {
@@ -446,30 +466,32 @@ export const ylfProfileTokens = {
       'header': '44px',
     },
     light: {
-      bg: '#f6f6f7',
-      chrome: '#ebebed',
-      panel: '#f6f6f7',
-      field: '#ffffff',
-      workspace: '#d7d7da',
-      fg: '#292a2e',
-      muted: '#5c5d65',
-      border: 'rgb(25 25 30 / 13%)',
-      accent: 'var(--ylf-c-brand, #2563eb)',
-      selection: 'color-mix(in srgb, var(--ylf-editor-accent) 10%, transparent)',
-      shadow: '0 1px 3px rgb(0 0 0 / 8%), 0 10px 28px -8px rgb(0 0 0 / 18%)',
+      'bg': '#f6f6f7',
+      'chrome': '#ebebed',
+      'panel': '#f6f6f7',
+      'field': '#ffffff',
+      'workspace': '#d7d7da',
+      'fg': '#292a2e',
+      'muted': '#5c5d65',
+      'border': 'rgb(25 25 30 / 13%)',
+      'border-control': '#82848d',
+      'accent': 'var(--ylf-c-brand, #006aeb)',
+      'selection': 'color-mix(in srgb, var(--ylf-editor-accent) 10%, transparent)',
+      'shadow': '0 1px 3px rgb(0 0 0 / 8%), 0 10px 28px -8px rgb(0 0 0 / 18%)',
     },
     dark: {
-      bg: '#242426',
-      chrome: '#303033',
-      panel: '#292a2d',
-      field: '#353639',
-      workspace: '#202123',
-      fg: '#eeeef0',
-      muted: '#b1b1b8',
-      border: 'rgb(255 255 255 / 11%)',
-      accent: 'var(--ylf-c-brand, #60a5fa)',
-      selection: 'color-mix(in srgb, var(--ylf-editor-accent) 16%, transparent)',
-      shadow: '0 1px 3px rgb(0 0 0 / 20%), 0 10px 28px -8px rgb(0 0 0 / 40%)',
+      'bg': '#242426',
+      'chrome': '#303033',
+      'panel': '#292a2d',
+      'field': '#353639',
+      'workspace': '#202123',
+      'fg': '#eeeef0',
+      'muted': '#b1b1b8',
+      'border': 'rgb(255 255 255 / 11%)',
+      'border-control': '#82848d',
+      'accent': 'var(--ylf-c-brand, #38acff)',
+      'selection': 'color-mix(in srgb, var(--ylf-editor-accent) 16%, transparent)',
+      'shadow': '0 1px 3px rgb(0 0 0 / 20%), 0 10px 28px -8px rgb(0 0 0 / 40%)',
     },
   },
 }
@@ -530,7 +552,7 @@ export function buildBaseLightTokens() {
   tokens['--ylf-c-feature-bg'] = 'var(--ylf-accent-sun-soft)'
   tokens['--ylf-c-feature-text'] = 'var(--ylf-c-text)'
 
-  Object.assign(tokens, buildStatusTokens())
+  Object.assign(tokens, buildStatusTokens('light', { includeBase: true }))
 
   for (const [key, value] of Object.entries(ylfNeutrals.light))
     tokens[`--ylf-c-${key}`] = value
@@ -598,7 +620,7 @@ export function buildThemeDerivedTokens(mode) {
     tokens[`--ylf-accent-${tone}-text`] = def[mode].text
   }
 
-  Object.assign(tokens, buildStatusTokens())
+  Object.assign(tokens, buildStatusTokens(mode))
 
   tokens['--ylf-c-feature-bg'] = 'var(--ylf-accent-sun-soft)'
   tokens['--ylf-c-feature-text'] = 'var(--ylf-c-text)'
@@ -649,7 +671,7 @@ export function buildBrandAccentTokens() {
   }
 }
 
-export function buildStatusTokens() {
+export function buildStatusTokens(mode = 'light', { includeBase = false } = {}) {
   const tokens = {}
   for (const [status, tone] of Object.entries(ylfStatusMap)) {
     tokens[`--ylf-status-${status}`] = `var(--ylf-accent-${tone})`
@@ -657,6 +679,15 @@ export function buildStatusTokens() {
     tokens[`--ylf-status-${status}-on`] = `var(--ylf-accent-${tone}-on)`
     tokens[`--ylf-status-${status}-soft`] = `var(--ylf-accent-${tone}-soft)`
     tokens[`--ylf-status-${status}-text`] = `var(--ylf-accent-${tone}-text)`
+  }
+  for (const [status, def] of Object.entries(ylfStatusColors)) {
+    if (includeBase) {
+      tokens[`--ylf-status-${status}`] = def.light.base
+      tokens[`--ylf-status-${status}-hover`] = def.light.hover
+      tokens[`--ylf-status-${status}-on`] = def.light.on
+    }
+    tokens[`--ylf-status-${status}-soft`] = def[mode].soft
+    tokens[`--ylf-status-${status}-text`] = def[mode].text
   }
   return tokens
 }

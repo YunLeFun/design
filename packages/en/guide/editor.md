@@ -40,7 +40,7 @@ Source lives in `packages/.vitepress/theme/components/editor/`: `EditorPlaygroun
 | Input     | `#ffffff` | `#353639` |
 | Workspace | `#d7d7da` | `#202123` |
 | Body text | `#292a2e` | `#eeeef0` |
-| Accent    | `#2563eb` | `#60a5fa` |
+| Accent    | `#006aeb` | `#38acff` |
 
 - Use the system UI font, including the macOS system font and PingFang for Chinese. Do not download display fonts. Use 12px property labels, 11px supporting text and tabular numbers.
 - Use 5px control corners and 10px floating-panel corners. Distinguish layers through surfaces, 1px separators and soft neutral shadows.

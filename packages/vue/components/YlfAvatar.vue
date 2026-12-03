@@ -32,7 +32,7 @@ withDefaults(defineProps<{
   overflow: hidden;
   border-radius: 50%;
   user-select: none;
-  background: var(--ylf-c-brand-soft, #eff6ff);
+  background: var(--ylf-c-brand-soft, #f0f7ff);
 }
 
 .ylf-avatar--sm {
@@ -66,6 +66,6 @@ withDefaults(defineProps<{
   width: 100%;
   height: 100%;
   font-weight: 600;
-  color: var(--ylf-c-brand, #2563eb);
+  color: var(--ylf-c-brand, #006aeb);
 }
 </style>

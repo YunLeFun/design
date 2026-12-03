@@ -60,14 +60,14 @@ const indicator = useNavigationIndicator(root, {
   width: 16px;
   height: 2px;
   border-radius: var(--ylf-radius-pill, 999px);
-  background: var(--ylf-c-brand, #2563eb);
+  background: var(--ylf-c-brand, #006aeb);
   pointer-events: none;
   transition: transform var(--ylf-duration-normal, 240ms) var(--ylf-ease-standard, cubic-bezier(0.2, 0, 0, 1));
 }
 
 .ylf-navigation[data-orientation='vertical'] {
   --_ylf-nav-justify: flex-start;
-  --_ylf-nav-active-bg: var(--ylf-c-brand-soft, #eff6ff);
+  --_ylf-nav-active-bg: var(--ylf-c-brand-soft, #f0f7ff);
   --_ylf-nav-indicator: none;
 
   flex-direction: column;

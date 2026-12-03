@@ -31,7 +31,7 @@
     --destructive: var(--ylf-status-danger-text);
     --destructive-foreground: var(--ylf-c-bg);
     --border: var(--ylf-c-border);
-    --input: var(--ylf-c-border-strong);
+    --input: var(--ylf-c-border-control);
     --ring: var(--ylf-c-brand);
     --radius: var(--ylf-radius);
   }

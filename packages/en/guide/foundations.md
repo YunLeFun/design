@@ -10,13 +10,13 @@ The default direction is **sky blue with vivid solid accents**. Components read 
 
 | Role                      | Token             | Light     | Dark      |
 | ------------------------- | ----------------- | --------- | --------- |
-| Brand and primary actions | `--ylf-c-brand`   | `#2563eb` | `#60a5fa` |
+| Brand and primary actions | `--ylf-c-brand`   | `#006aeb` | `#38acff` |
 | Page background           | `--ylf-c-bg`      | `#f8fafc` | `#0b111c` |
 | Content surface           | `--ylf-c-surface` | `#ffffff` | `#141d2b` |
 | Primary text              | `--ylf-c-text`    | `#0f172a` | `#e7eef8` |
 | Secondary text            | `--ylf-c-text-2`  | `#475569` | `#b9c6d9` |
 
-Hover, active and soft brand states also read tokens. Success, warning, danger and information map to green, sun yellow, coral and cyan. Use `--ylf-status-{state}` with its `-on` foreground for solid fills; use `-soft` with `-text` for subtle surfaces. Legacy `--ylf-c-success / warning / danger / info` remain text color aliases. See [Colors and components](/en/guide/colors).
+Hover, active and soft brand states also read tokens. Success, warning and information map to green, sun yellow and cyan, while danger uses a dedicated semantic red (`#dc2626`) distinct from coral event accents. Use `--ylf-status-{state}` with its `-on` foreground for solid fills; use `-soft` with `-text` for subtle surfaces. Legacy `--ylf-c-success / warning / danger / info` remain text color aliases. See [Colors and components](/en/guide/colors).
 
 Brand actions use `--ylf-c-text-on-accent`. Accents use their own `--ylf-accent-{tone}-on`. Bright palette colors are not small text colors: use paired subtle surfaces and text tokens. The complete palette, context and APIs are in [Colors and components](/en/guide/colors).
 
@@ -28,14 +28,15 @@ Night backgrounds have lower blue saturation while retaining a brightness ladder
 
 Materials distinguish content, controls and overlays. Light/dark details are maintained together rather than duplicated in each component.
 
-| Token                    | Purpose                                      |
-| ------------------------ | -------------------------------------------- |
-| `--ylf-c-surface-raised` | Slightly brighter content groups             |
-| `--ylf-c-surface-inset`  | Recesses for segmented controls and toolbars |
-| `--ylf-c-highlight`      | Thin top highlights                          |
-| `--ylf-c-panel`          | Highly opaque overlays for readable content  |
-| `--ylf-c-edge`           | Contact edges                                |
-| `--ylf-overlay-blur`     | Softened modal backdrops                     |
+| Token                    | Purpose                                                  |
+| ------------------------ | -------------------------------------------------------- |
+| `--ylf-c-surface-raised` | Slightly brighter content groups                         |
+| `--ylf-c-surface-inset`  | Recesses for segmented controls and toolbars             |
+| `--ylf-c-highlight`      | Thin top highlights                                      |
+| `--ylf-c-panel`          | Highly opaque overlays for readable content              |
+| `--ylf-c-border-control` | Interactive control borders (WCAG 1.4.11 ≥ 3:1 contrast) |
+| `--ylf-c-edge`           | Contact edges                                            |
+| `--ylf-overlay-blur`     | Softened modal backdrops                                 |
 
 Use `glass` for brand scenes with visible backgrounds such as clouds. Use `panel` for sustained reading or interaction. Decorative light carries no text or status meaning.
 

@@ -41,16 +41,16 @@ withDefaults(defineProps<{
 }
 .ylf-agent-status[data-state='connecting'],
 .ylf-agent-status[data-state='working'] {
-  --agent-color: var(--ylf-c-brand, #2563eb);
-  --agent-surface: var(--ylf-c-brand-soft, #eff6ff);
+  --agent-color: var(--ylf-c-brand, #006aeb);
+  --agent-surface: var(--ylf-c-brand-soft, #f0f7ff);
 }
 .ylf-agent-status[data-state='waiting'] {
   --agent-color: var(--ylf-status-warning-text, #854d0e);
   --agent-surface: var(--ylf-status-warning-soft, #fef9c3);
 }
 .ylf-agent-status[data-state='error'] {
-  --agent-color: var(--ylf-status-danger-text, #9a3412);
-  --agent-surface: var(--ylf-status-danger-soft, #ffede6);
+  --agent-color: var(--ylf-status-danger-text, #b91c1c);
+  --agent-surface: var(--ylf-status-danger-soft, #fef2f2);
 }
 .ylf-agent-status__mark {
   flex: none;

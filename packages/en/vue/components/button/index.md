@@ -4,11 +4,11 @@ title: Button
 
 Primary actions default to solid sky blue. Use `accent` with `tone` for brand emphasis; outline, soft and ghost styles support secondary actions. Success, warning and danger carry their semantic meanings.
 
-Buttons and badges share green success, sun yellow warning and coral danger, with paired darker foreground tokens.
+Buttons and badges share semantic colors: green success, sun yellow warning, and a dedicated semantic red with white text for danger (kept distinct from coral event accents).
 
 ## Brand entrance
 
-Use `variant="hero" size="xl"` for a homepage or campaign's main entrance. It pairs a deep blue-to-cyan gradient with white text, a soft shadow and a 56px touch target. Both themes retain the deep ramp and white foreground; never substitute the brighter decorative sky gradient. Hover deepens the colors, focus adds a two-color ring, and reduced motion disables the lift.
+Use `variant="hero" size="xl"` for a homepage or campaign's main entrance. It pairs a cohesive sky-to-deep-azure blue gradient anchored on `--ylf-palette-blue` with white text, a soft shadow and a 56px touch target. Both themes retain the deep ramp and white foreground; never substitute the brighter decorative sky gradient. Hover deepens the colors, focus adds a two-color ring, and reduced motion disables the lift.
 
 Keep one hero action per section. Everyday save, confirm and navigation controls use `primary` or secondary variants. `tone` and `appearance` do not change the hero palette. The shared `--ylf-hero-*` tokens define its colors and shadows; applications may adapt their router behavior while reusing these tokens.
 

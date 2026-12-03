@@ -67,8 +67,8 @@ const titleId = useId()
   width: 52px;
   height: 52px;
   border-radius: var(--ylf-radius, 14px);
-  background: var(--ylf-c-brand-soft, #eff6ff);
-  color: var(--ylf-c-brand, #2563eb);
+  background: var(--ylf-c-brand-soft, #f0f7ff);
+  color: var(--ylf-c-brand, #006aeb);
 }
 .ylf-agent-card__avatar svg {
   width: 32px;

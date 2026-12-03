@@ -108,7 +108,7 @@ function selectFocusedRadio(event: KeyboardEvent) {
   height: 20px;
   display: inline-grid;
   place-items: center;
-  border: 2px solid var(--ylf-c-border-strong, #cbd5e1);
+  border: 2px solid var(--ylf-c-border-control, #7d8ca0);
   border-radius: 50%;
   background: var(--ylf-c-surface, #fff);
   box-shadow: var(--ylf-shadow-control);
@@ -121,7 +121,7 @@ function selectFocusedRadio(event: KeyboardEvent) {
 
 @media (hover: hover) and (pointer: fine) {
   .ylf-radio:hover:not([data-disabled]) .ylf-radio__control {
-    border-color: var(--ylf-c-brand, #2563eb);
+    border-color: var(--ylf-c-brand, #006aeb);
   }
 }
 
@@ -130,13 +130,13 @@ function selectFocusedRadio(event: KeyboardEvent) {
 }
 
 .ylf-radio:focus-visible .ylf-radio__control {
-  box-shadow: 0 0 0 3px var(--ylf-c-brand-soft, #eff6ff);
-  outline: var(--ylf-ring-width, 2px) solid var(--ylf-ring-color, var(--ylf-c-brand, #2563eb));
+  box-shadow: 0 0 0 3px var(--ylf-c-brand-soft, #f0f7ff);
+  outline: var(--ylf-ring-width, 2px) solid var(--ylf-ring-color, var(--ylf-c-brand, #006aeb));
   outline-offset: 3px;
 }
 
 .ylf-radio[data-state='checked'] .ylf-radio__control {
-  border-color: var(--ylf-c-brand, #2563eb);
+  border-color: var(--ylf-c-brand, #006aeb);
 }
 
 .ylf-radio[data-disabled] {
@@ -149,7 +149,7 @@ function selectFocusedRadio(event: KeyboardEvent) {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: var(--ylf-c-brand, #2563eb);
+  background: var(--ylf-c-brand, #006aeb);
 }
 
 .ylf-radio:active:not([data-disabled]) .ylf-radio__control {

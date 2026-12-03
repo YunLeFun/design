@@ -182,7 +182,7 @@ const descriptionProps = computed(() => hasDescription.value
 }
 
 .ylf-dialog__close:focus-visible {
-  outline: var(--ylf-ring-width, 2px) solid var(--ylf-ring-color, var(--ylf-c-brand, #2563eb));
+  outline: var(--ylf-ring-width, 2px) solid var(--ylf-ring-color, var(--ylf-c-brand, #006aeb));
   outline-offset: 2px;
 }
 

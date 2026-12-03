@@ -92,7 +92,7 @@ function onClick(e: MouseEvent) {
 <style>
 .ylf-button {
   --_radius: var(--ylf-control-radius, var(--ylf-radius, 14px));
-  --_fill: var(--ylf-c-brand, #2563eb);
+  --_fill: var(--ylf-c-brand, #006aeb);
 
   box-sizing: border-box;
   max-width: 100%;
@@ -131,11 +131,11 @@ function onClick(e: MouseEvent) {
 }
 
 .ylf-button:focus-visible {
-  outline: var(--ylf-ring-width, 2px) solid var(--ylf-ring-color, var(--ylf-c-brand, #2563eb));
+  outline: var(--ylf-ring-width, 2px) solid var(--ylf-ring-color, var(--ylf-c-brand, #006aeb));
   outline-offset: 4px;
   box-shadow:
-    0 0 0 3px var(--ylf-c-brand-soft, #eff6ff),
-    0 0 0 5px var(--ylf-ring-color, var(--ylf-c-brand, #2563eb));
+    0 0 0 3px var(--ylf-c-brand-soft, #f0f7ff),
+    0 0 0 5px var(--ylf-ring-color, var(--ylf-c-brand, #006aeb));
 }
 
 /* --- sizes --- */
@@ -194,18 +194,18 @@ function onClick(e: MouseEvent) {
 /* Opt-in brand entrance; everyday primary actions keep their solid appearance. */
 .ylf-button--hero {
   color: var(--ylf-hero-foreground, #fff);
-  background: var(--ylf-hero-background, linear-gradient(115deg, #2563eb, #0f74b8 58%, #0369a1));
+  background: var(--ylf-hero-background, linear-gradient(115deg, #006aeb, #005ed6 58%, #0051bd));
   border-color: var(--ylf-hero-border, rgb(255 255 255 / 0.16));
-  box-shadow: var(--ylf-hero-shadow, inset 0 1px 0 rgb(255 255 255 / 0.24), 0 12px 26px -14px rgb(3 105 161 / 0.58));
+  box-shadow: var(--ylf-hero-shadow, inset 0 1px 0 rgb(255 255 255 / 0.24), 0 12px 26px -14px rgb(0 81 189 / 0.58));
 }
 
 @media (hover: hover) and (pointer: fine) {
   .ylf-button--hero:hover:not(.is-disabled, .is-loading, :disabled) {
-    background: var(--ylf-hero-background-hover, linear-gradient(115deg, #1d4ed8, #096ba9 58%, #075985));
+    background: var(--ylf-hero-background-hover, linear-gradient(115deg, #0057c7, #004db3 58%, #004199));
     box-shadow: var(
       --ylf-hero-shadow-hover,
       inset 0 1px 0 rgb(255 255 255 / 0.3),
-      0 14px 30px -14px rgb(3 105 161 / 0.58)
+      0 14px 30px -14px rgb(0 81 189 / 0.58)
     );
     transform: translateY(var(--ylf-hover-lift, -1px));
   }
@@ -214,13 +214,13 @@ function onClick(e: MouseEvent) {
 .ylf-button--hero:focus-visible {
   outline: var(--ylf-ring-width, 2px) solid var(--ylf-hero-foreground, #fff);
   outline-offset: 3px;
-  box-shadow: 0 0 0 5px var(--ylf-hero-end, #0369a1);
+  box-shadow: 0 0 0 5px var(--ylf-hero-end, #0051bd);
 }
 
 /* --- primary：晴空蓝实色（主操作，单色不花） --- */
 .ylf-button--primary {
   color: var(--ylf-c-text-on-accent, #fff);
-  background: var(--ylf-c-brand, #2563eb);
+  background: var(--ylf-c-brand, #006aeb);
   border-color: color-mix(in srgb, var(--_fill) 85%, #000);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.22),
@@ -230,7 +230,7 @@ function onClick(e: MouseEvent) {
 
 @media (hover: hover) and (pointer: fine) {
   .ylf-button--primary:hover:not(.is-disabled, .is-loading, :disabled) {
-    background: var(--ylf-c-brand-hover, #1d4ed8);
+    background: var(--ylf-c-brand-hover, #0057c7);
     transform: translateY(var(--ylf-hover-lift, -1px));
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.22),
@@ -242,23 +242,25 @@ function onClick(e: MouseEvent) {
 /* 强调色来自共享上下文；实色上的文字与填充色成组维护。 */
 .ylf-button--accent,
 .ylf-button--aurora {
-  --_fill: var(--ylf-accent, var(--ylf-c-brand, #2563eb));
-  --_color: var(--ylf-accent, var(--ylf-c-brand, #2563eb));
-  --_soft: var(--ylf-accent-soft, var(--ylf-c-brand-soft, #eff6ff));
-  --_text: var(--ylf-accent-text, var(--ylf-c-brand, #2563eb));
+  --_fill: var(--ylf-accent, var(--ylf-c-brand, #006aeb));
+  --_color: var(--ylf-accent, var(--ylf-c-brand, #006aeb));
+  --_soft: var(--ylf-accent-soft, var(--ylf-c-brand-soft, #f0f7ff));
+  --_text: var(--ylf-accent-text, var(--ylf-c-brand, #006aeb));
 
   color: var(--ylf-accent-on, var(--ylf-c-text-on-accent, #fff));
-  background: var(--ylf-accent, var(--ylf-c-brand, #2563eb));
-  border-color: color-mix(in srgb, var(--_fill) 82%, #000);
+  background: var(--ylf-accent, var(--ylf-c-brand, #006aeb));
+  border-color: color-mix(in srgb, var(--_fill) 85%, #000);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.2),
-    0 2px 0 color-mix(in srgb, var(--_fill) 78%, #000);
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 2px 0 color-mix(in srgb, var(--_fill) 80%, #000),
+    0 6px 14px -6px color-mix(in srgb, var(--_fill) 32%, transparent);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .ylf-button--accent:hover:not(.is-disabled, .is-loading, :disabled),
   .ylf-button--aurora:hover:not(.is-disabled, .is-loading, :disabled) {
-    background: var(--ylf-accent-hover, var(--ylf-c-brand-hover, #1d4ed8));
+    background: var(--ylf-accent-hover, var(--ylf-c-brand-hover, #0057c7));
+    transform: translateY(var(--ylf-hover-lift, -1px));
   }
 }
 
@@ -266,23 +268,23 @@ function onClick(e: MouseEvent) {
 .ylf-button--secondary {
   color: var(--ylf-c-text, #0f172a);
   background: var(--ylf-c-surface, #fff);
-  border-color: var(--ylf-c-border-strong, #cbd5e1);
+  border-color: var(--ylf-c-border-control, #7d8ca0);
   box-shadow: var(--ylf-shadow-control);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .ylf-button--secondary:hover:not(.is-disabled, .is-loading, :disabled) {
-    color: var(--ylf-c-brand, #2563eb);
-    border-color: var(--ylf-c-brand, #2563eb);
+    color: var(--ylf-c-brand, #006aeb);
+    border-color: var(--ylf-c-brand, #006aeb);
     transform: translateY(var(--ylf-hover-lift, -1px));
   }
 }
 
 /* --- soft：柔色填充 --- */
 .ylf-button--soft {
-  color: var(--ylf-c-brand, #2563eb);
-  background: var(--ylf-c-brand-soft, #eff6ff);
-  border-color: color-mix(in srgb, var(--ylf-c-brand, #2563eb) 12%, transparent);
+  color: var(--ylf-c-brand, #006aeb);
+  background: var(--ylf-c-brand-soft, #f0f7ff);
+  border-color: color-mix(in srgb, var(--ylf-c-brand, #006aeb) 12%, transparent);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -300,14 +302,14 @@ function onClick(e: MouseEvent) {
 
 @media (hover: hover) and (pointer: fine) {
   .ylf-button--ghost:hover:not(.is-disabled, .is-loading, :disabled) {
-    color: var(--ylf-c-brand, #2563eb);
-    background: var(--ylf-c-brand-soft, #eff6ff);
+    color: var(--ylf-c-brand, #006aeb);
+    background: var(--ylf-c-brand-soft, #f0f7ff);
   }
 }
 
 .ylf-button--ghost[aria-pressed='true'] {
-  color: var(--ylf-c-brand, #2563eb);
-  background: var(--ylf-c-brand-soft, #eff6ff);
+  color: var(--ylf-c-brand, #006aeb);
+  background: var(--ylf-c-brand-soft, #f0f7ff);
 }
 
 /* --- 语义色 --- */
@@ -316,7 +318,7 @@ function onClick(e: MouseEvent) {
   --_soft: var(--ylf-status-success-soft, var(--ylf-c-bg-soft, #f1f5f9));
   --_text: var(--ylf-status-success-text, #166534);
 
-  color: var(--ylf-status-success-on, #124324);
+  color: var(--ylf-status-success-on, #052e16);
   background: var(--ylf-status-success, #22c55e);
 }
 
@@ -330,25 +332,28 @@ function onClick(e: MouseEvent) {
 }
 
 .ylf-button--danger {
-  --_color: var(--ylf-status-danger, #ff6b4a);
+  --_color: var(--ylf-status-danger, #dc2626);
   --_soft: var(--ylf-status-danger-soft, var(--ylf-c-bg-soft, #f1f5f9));
-  --_text: var(--ylf-status-danger-text, #9a3412);
+  --_text: var(--ylf-status-danger-text, #b91c1c);
 
-  color: var(--ylf-status-danger-on, #551b0a);
-  background: var(--ylf-status-danger, #ff6b4a);
+  color: var(--ylf-status-danger-on, #fff);
+  background: var(--ylf-status-danger, #dc2626);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .ylf-button--success:hover:not(.is-disabled, .is-loading, :disabled) {
-    background: var(--ylf-status-success-hover, #4ade80);
+    background: var(--ylf-status-success-hover, #18a84e);
+    transform: translateY(var(--ylf-hover-lift, -1px));
   }
 
   .ylf-button--warning:hover:not(.is-disabled, .is-loading, :disabled) {
     background: var(--ylf-status-warning-hover, #eab308);
+    transform: translateY(var(--ylf-hover-lift, -1px));
   }
 
   .ylf-button--danger:hover:not(.is-disabled, .is-loading, :disabled) {
-    background: var(--ylf-status-danger-hover, #ff856b);
+    background: var(--ylf-status-danger-hover, #b91c1c);
+    transform: translateY(var(--ylf-hover-lift, -1px));
   }
 }
 
@@ -374,7 +379,7 @@ function onClick(e: MouseEvent) {
     .is-soft,
     .is-outline
   ):focus-visible {
-  outline: var(--ylf-ring-width, 2px) solid var(--ylf-ring-color, var(--ylf-c-brand, #2563eb));
+  outline: var(--ylf-ring-width, 2px) solid var(--ylf-ring-color, var(--ylf-c-brand, #006aeb));
   outline-offset: 3px;
 }
 

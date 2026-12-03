@@ -48,7 +48,7 @@ watch(checked, () => {
   display: inline-grid;
   place-items: center;
   padding: 0;
-  border: 2px solid var(--ylf-c-border-strong, #cbd5e1);
+  border: 2px solid var(--ylf-c-border-control, #7d8ca0);
   border-radius: 7px;
   background: var(--ylf-c-surface, #fff);
   box-shadow: var(--ylf-shadow-control);
@@ -65,14 +65,14 @@ watch(checked, () => {
 
 @media (hover: hover) and (pointer: fine) {
   .ylf-checkbox:hover:not([data-disabled]) {
-    border-color: var(--ylf-c-brand, #2563eb);
+    border-color: var(--ylf-c-brand, #006aeb);
   }
 }
 
 .ylf-checkbox:focus-visible {
-  outline: var(--ylf-ring-width, 2px) solid var(--ylf-ring-color, var(--ylf-c-brand, #2563eb));
+  outline: var(--ylf-ring-width, 2px) solid var(--ylf-ring-color, var(--ylf-c-brand, #006aeb));
   outline-offset: 3px;
-  box-shadow: 0 0 0 3px var(--ylf-c-brand-soft, #eff6ff);
+  box-shadow: 0 0 0 3px var(--ylf-c-brand-soft, #f0f7ff);
 }
 
 .ylf-checkbox:active:not([data-disabled]) {
@@ -88,8 +88,8 @@ watch(checked, () => {
 
 .ylf-checkbox[data-state='checked'],
 .ylf-checkbox[data-state='indeterminate'] {
-  background: var(--ylf-c-brand, #2563eb);
-  border-color: var(--ylf-c-brand, #2563eb);
+  background: var(--ylf-c-brand, #006aeb);
+  border-color: var(--ylf-c-brand, #006aeb);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
 

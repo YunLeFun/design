@@ -92,7 +92,7 @@ const viewport = useTemplateRef<HTMLElement>('viewport')
   line-height: 1.5;
   color: var(--ylf-c-text, #0f172a);
   background: var(--ylf-c-surface, #fff);
-  border: 1px solid var(--ylf-c-border-strong, #cbd5e1);
+  border: 1px solid var(--ylf-c-border-control, #7d8ca0);
   border-radius: var(--ylf-control-radius, var(--ylf-radius, 14px));
   box-shadow: var(--ylf-shadow-control);
   cursor: pointer;
@@ -107,22 +107,22 @@ const viewport = useTemplateRef<HTMLElement>('viewport')
 
 @media (hover: hover) and (pointer: fine) {
   .ylf-select__trigger:hover:not([data-disabled]) {
-    border-color: var(--ylf-c-brand, #2563eb);
+    border-color: var(--ylf-c-brand, #006aeb);
   }
 }
 
 .ylf-select__trigger[data-state='open'] {
-  border-color: var(--ylf-c-brand, #2563eb);
+  border-color: var(--ylf-c-brand, #006aeb);
   box-shadow:
     var(--ylf-shadow-control),
-    0 0 0 3px var(--ylf-c-brand-soft, #eff6ff);
+    0 0 0 3px var(--ylf-c-brand-soft, #f0f7ff);
 }
 
 .ylf-select__trigger:focus-visible {
-  outline: var(--ylf-ring-width, 2px) solid var(--ylf-ring-color, var(--ylf-c-brand, #2563eb));
+  outline: var(--ylf-ring-width, 2px) solid var(--ylf-ring-color, var(--ylf-c-brand, #006aeb));
   outline-offset: 2px;
-  border-color: var(--ylf-c-brand, #2563eb);
-  box-shadow: 0 0 0 3px var(--ylf-c-brand-soft, #eff6ff);
+  border-color: var(--ylf-c-brand, #006aeb);
+  box-shadow: 0 0 0 3px var(--ylf-c-brand-soft, #f0f7ff);
 }
 
 .ylf-select__trigger[data-disabled] {
@@ -223,9 +223,9 @@ const viewport = useTemplateRef<HTMLElement>('viewport')
 }
 
 .ylf-select__item[data-highlighted] {
-  background: var(--ylf-c-brand-soft, #eff6ff);
-  color: var(--ylf-c-brand, #2563eb);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ylf-c-brand, #2563eb) 12%, transparent);
+  background: var(--ylf-c-brand-soft, #f0f7ff);
+  color: var(--ylf-c-brand, #006aeb);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ylf-c-brand, #006aeb) 12%, transparent);
 }
 
 .ylf-select__item[data-disabled] {
@@ -235,7 +235,7 @@ const viewport = useTemplateRef<HTMLElement>('viewport')
 
 .ylf-select__check {
   display: inline-flex;
-  color: var(--ylf-c-brand, #2563eb);
+  color: var(--ylf-c-brand, #006aeb);
 }
 
 .ylf-select__check :where(svg, i, span) {

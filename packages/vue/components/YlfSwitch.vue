@@ -49,7 +49,7 @@ const checked = defineModel<boolean>({ default: false })
   background: var(--ylf-c-bg-mute, #e2e8f0);
   box-shadow:
     var(--ylf-shadow-inset),
-    inset 0 0 0 1px var(--ylf-c-edge, rgba(30, 64, 115, 0.12));
+    inset 0 0 0 1px var(--ylf-c-border-control, #7d8ca0);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   transition:
@@ -63,11 +63,11 @@ const checked = defineModel<boolean>({ default: false })
 }
 
 .ylf-switch:focus-visible {
-  outline: var(--ylf-ring-width, 2px) solid var(--ylf-ring-color, var(--ylf-c-brand, #2563eb));
+  outline: var(--ylf-ring-width, 2px) solid var(--ylf-ring-color, var(--ylf-c-brand, #006aeb));
   outline-offset: 2px;
   box-shadow:
-    0 0 0 3px var(--ylf-c-brand-soft, #eff6ff),
-    0 0 0 5px var(--ylf-ring-color, var(--ylf-c-brand, #2563eb));
+    0 0 0 3px var(--ylf-c-brand-soft, #f0f7ff),
+    0 0 0 5px var(--ylf-ring-color, var(--ylf-c-brand, #006aeb));
 }
 
 .ylf-switch[data-disabled] {
@@ -77,13 +77,14 @@ const checked = defineModel<boolean>({ default: false })
 
 /* on 态：晴空蓝主色 */
 .ylf-switch[data-state='checked'] {
-  background: var(--ylf-c-brand, #2563eb);
+  background: var(--ylf-c-brand, #006aeb);
+  box-shadow: var(--ylf-shadow-inset);
 }
 
 /* 选中的强调轨道，前景与填充色成组。 */
 .ylf-switch--accent[data-state='checked'],
 .ylf-switch--aurora[data-state='checked'] {
-  background: var(--ylf-accent, var(--ylf-c-brand, #2563eb));
+  background: var(--ylf-accent, var(--ylf-c-brand, #006aeb));
 }
 
 .ylf-switch:active:not([data-disabled]) {

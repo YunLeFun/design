@@ -24,7 +24,11 @@ export declare const ylfTokens: {
     readonly light: Readonly<Record<'base' | 'hover' | 'soft' | 'text' | 'on', string>>
     readonly dark: Readonly<Record<'soft' | 'text', string>>
   }>>
-  readonly statusMap: Readonly<Record<YlfStatus, Exclude<YlfAccentTone, 'blue'>>>
+  readonly statusMap: Readonly<Record<Exclude<YlfStatus, 'danger'>, Exclude<YlfAccentTone, 'blue'>>>
+  readonly statusColors: Readonly<Record<'danger', {
+    readonly light: Readonly<Record<'base' | 'hover' | 'soft' | 'text' | 'on', string>>
+    readonly dark: Readonly<Record<'soft' | 'text', string>>
+  }>>
   readonly neutrals: {
     readonly light: Readonly<Record<string, string>>
     readonly dark: Readonly<Record<string, string>>

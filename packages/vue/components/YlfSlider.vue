@@ -73,7 +73,7 @@ const model = defineModel<number[]>({
   position: absolute;
   height: 100%;
   border-radius: var(--ylf-radius-pill, 999px);
-  background: var(--ylf-c-brand, #2563eb);
+  background: var(--ylf-c-brand, #006aeb);
 }
 
 .ylf-slider__thumb {
@@ -83,7 +83,7 @@ const model = defineModel<number[]>({
   height: 18px;
   border-radius: 50%;
   background: var(--ylf-c-surface, #fff);
-  border: 2px solid var(--ylf-c-brand, #2563eb);
+  border: 2px solid var(--ylf-c-brand, #006aeb);
   box-shadow: var(--ylf-shadow-sm, 0 2px 8px -2px rgba(15, 23, 42, 0.12));
   cursor: grab;
   transition:
@@ -93,20 +93,20 @@ const model = defineModel<number[]>({
 
 @media (hover: hover) and (pointer: fine) {
   .ylf-slider__thumb:hover {
-    box-shadow: 0 0 0 6px var(--ylf-c-brand-soft, #eff6ff);
+    box-shadow: 0 0 0 6px var(--ylf-c-brand-soft, #f0f7ff);
   }
 }
 
 .ylf-slider__thumb:focus-visible {
-  outline: var(--ylf-ring-width, 2px) solid var(--ylf-ring-color, var(--ylf-c-brand, #2563eb));
+  outline: var(--ylf-ring-width, 2px) solid var(--ylf-ring-color, var(--ylf-c-brand, #006aeb));
   outline-offset: 2px;
-  box-shadow: 0 0 0 4px var(--ylf-c-brand-soft, #eff6ff);
+  box-shadow: 0 0 0 4px var(--ylf-c-brand-soft, #f0f7ff);
 }
 
 .ylf-slider__thumb:active {
   cursor: grabbing;
   scale: 1.2;
-  box-shadow: 0 0 0 6px var(--ylf-c-brand-soft, #eff6ff);
+  box-shadow: 0 0 0 6px var(--ylf-c-brand-soft, #f0f7ff);
 }
 
 @media (pointer: coarse) {

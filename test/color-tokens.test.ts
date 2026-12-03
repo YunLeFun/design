@@ -599,10 +599,15 @@ describe.each([
     }
   })
 
+  it('keeps interactive control borders at least 3:1 against surfaces (WCAG 1.4.11)', () => {
+    for (const background of ['--ylf-c-surface', '--ylf-c-bg', '--ylf-c-surface-raised']) {
+      expect(contrast(color(tokens, '--ylf-c-border-control'), color(tokens, background)), `--ylf-c-border-control on ${background}`).toBeGreaterThanOrEqual(3)
+    }
+  })
+
   it.each([
     ['success', 'green'],
     ['warning', 'sun'],
-    ['danger', 'coral'],
     ['info', 'cyan'],
   ])('%s shares the %s palette and readable foregrounds', (status, tone) => {
     const prefix = `--ylf-status-${status}`
@@ -616,13 +621,44 @@ describe.each([
       expect(contrast(color(tokens, foreground), color(tokens, background)), `${foreground} on ${background}`).toBeGreaterThanOrEqual(4.5)
     }
   })
+
+  it('keeps danger distinct from coral events with readable foregrounds across fills and surfaces', () => {
+    expect(color(tokens, '--ylf-status-danger')).not.toBe(color(tokens, '--ylf-accent-coral'))
+    for (const [foreground, background] of [
+      ['--ylf-status-danger-on', '--ylf-status-danger'],
+      ['--ylf-status-danger-on', '--ylf-status-danger-hover'],
+      ['--ylf-status-danger-text', '--ylf-status-danger-soft'],
+      ['--ylf-status-danger-text', '--ylf-c-surface'],
+      ['--ylf-status-danger-text', '--ylf-c-bg'],
+      ['--ylf-c-text', '--ylf-status-danger-soft'],
+      ['--ylf-c-text-2', '--ylf-status-danger-soft'],
+    ]) {
+      expect(contrast(color(tokens, foreground), color(tokens, background)), `${foreground} on ${background}`).toBeGreaterThanOrEqual(4.5)
+    }
+  })
+})
+
+describe('light-mode solid hover direction', () => {
+  it('consistently darkens solid accent and status fills on hover in light mode', () => {
+    for (const prefix of [
+      '--ylf-accent-blue',
+      '--ylf-accent-sun',
+      '--ylf-accent-cyan',
+      '--ylf-accent-coral',
+      '--ylf-accent-pink',
+      '--ylf-accent-green',
+      '--ylf-status-danger',
+    ]) {
+      expect(luminance(color(light, `${prefix}-hover`)), `${prefix}-hover should be darker than ${prefix}`).toBeLessThan(luminance(color(light, prefix)))
+    }
+  })
 })
 
 describe.each([
   { name: 'admin light', tokens: adminLight, base: light },
   { name: 'admin dark', tokens: adminDark, base: dark },
 ])('$name profile contrast', ({ tokens, base }) => {
-  it('keeps foreground, muted and placeholder text readable on all admin surfaces', () => {
+  it('keeps foreground, muted, placeholder and control borders readable on all admin surfaces', () => {
     const merged = {
       ...base,
       ...tokens,
@@ -635,6 +671,7 @@ describe.each([
     ]) {
       for (const foreground of ['--ylf-admin-fg', '--ylf-admin-muted', '--ylf-admin-placeholder'])
         expect(contrast(color(merged, foreground), color(merged, background)), `${foreground} on ${background}`).toBeGreaterThanOrEqual(4.5)
+      expect(contrast(color(merged, '--ylf-admin-border-control'), color(merged, background)), `--ylf-admin-border-control on ${background}`).toBeGreaterThanOrEqual(3)
     }
   })
 })
@@ -643,7 +680,7 @@ describe.each([
   { name: 'editor light', tokens: editorLight, base: light },
   { name: 'editor dark', tokens: editorDark, base: dark },
 ])('$name profile contrast', ({ tokens, base }) => {
-  it('keeps foreground, muted and accent readable on editor surfaces', () => {
+  it('keeps foreground, muted, accent and control borders readable on editor surfaces', () => {
     const merged = {
       ...base,
       ...tokens,
@@ -658,6 +695,8 @@ describe.each([
       for (const foreground of ['--ylf-editor-fg', '--ylf-editor-muted'])
         expect(contrast(color(merged, foreground), color(merged, background)), `${foreground} on ${background}`).toBeGreaterThanOrEqual(4.5)
     }
+    for (const background of ['--ylf-editor-field', '--ylf-editor-panel', '--ylf-editor-chrome'])
+      expect(contrast(color(merged, '--ylf-editor-border-control'), color(merged, background)), `--ylf-editor-border-control on ${background}`).toBeGreaterThanOrEqual(3)
     expect(contrast(color(merged, '--ylf-editor-accent'), color(merged, '--ylf-editor-panel'))).toBeGreaterThanOrEqual(4.5)
   })
 })

@@ -250,12 +250,12 @@ function reset() {
   background: var(--ylf-editor-selection);
 }
 .editor-playground :deep(.preview-button) {
-  background: var(--ylf-c-brand, #2563eb);
+  background: var(--ylf-c-brand, #006aeb);
   color: var(--ylf-c-text-on-accent, #ffffff);
   border-color: transparent;
 }
 .editor-playground :deep(.preview-button:hover) {
-  background: var(--ylf-c-brand-hover, #1d4ed8);
+  background: var(--ylf-c-brand-hover, #0057c7);
 }
 .editor-playground :deep(.editor-segmented) {
   padding: 2px;

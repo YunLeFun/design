@@ -184,7 +184,7 @@ function createCards(ctx: Context) {
       title: ctx.english ? 'Clear sky' : '晴空蓝',
       description: ctx.english ? 'Clear actions and light surfaces.' : '清晰的主操作，搭配轻盈表面。',
       tone: 'blue',
-      colors: ['#2563eb', '#93c5fd', '#eff6ff'],
+      colors: ['#006aeb', '#73c5ff', '#f0f7ff'],
     },
     {
       id: 'mint',

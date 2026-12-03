@@ -222,7 +222,7 @@ const totalDuration = computed(() => props.scenes.reduce((total, scene) => total
   font-weight: 600;
   line-height: 1.4;
   letter-spacing: -0.04em;
-  color: #2563eb;
+  color: #006aeb;
   overflow-wrap: anywhere;
 }
 .preview-copy {
@@ -242,7 +242,7 @@ const totalDuration = computed(() => props.scenes.reduce((total, scene) => total
   font-variant-numeric: tabular-nums;
 }
 .story-preview {
-  border-top: 3px solid #2563eb;
+  border-top: 3px solid #006aeb;
 }
 .preview-caption {
   max-width: 100%;

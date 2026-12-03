@@ -186,7 +186,7 @@ async function open(event: MouseEvent, target: AiPromptTarget) {
   --_border: var(--ylf-ai-border, var(--ylf-c-border, #e2e8f0));
   --_surface: var(--ylf-ai-surface, var(--ylf-c-surface, #fff));
   --_soft: var(--ylf-ai-background, var(--ylf-c-bg-soft, #f1f5f9));
-  --_brand: var(--ylf-ai-accent, var(--ylf-c-brand, #2563eb));
+  --_brand: var(--ylf-ai-accent, var(--ylf-c-brand, #006aeb));
   color: var(--_ink);
   container: ylf-ai / inline-size;
 }

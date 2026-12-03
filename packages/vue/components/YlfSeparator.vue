@@ -45,13 +45,13 @@ withDefaults(defineProps<{
 }
 
 .ylf-separator--brand {
-  background: var(--ylf-c-brand, #2563eb);
+  background: var(--ylf-c-brand, #006aeb);
 }
 
 .ylf-separator--accent {
   --_separator-size: 2px;
 
-  background: var(--ylf-accent, var(--ylf-c-brand, #2563eb));
+  background: var(--ylf-accent, var(--ylf-c-brand, #006aeb));
 }
 
 .ylf-separator--spectrum {
@@ -60,14 +60,14 @@ withDefaults(defineProps<{
   border-radius: var(--ylf-radius-pill, 999px);
   background: linear-gradient(
     90deg,
-    var(--ylf-spectrum-stops, var(--ylf-palette-blue, #2563eb), var(--ylf-palette-sun, #facc15))
+    var(--ylf-spectrum-stops, var(--ylf-palette-blue, #006aeb), var(--ylf-palette-sun, #facc15))
   );
 }
 
 .ylf-separator--spectrum.ylf-separator--vertical {
   background: linear-gradient(
     180deg,
-    var(--ylf-spectrum-stops, var(--ylf-palette-blue, #2563eb), var(--ylf-palette-sun, #facc15))
+    var(--ylf-spectrum-stops, var(--ylf-palette-blue, #006aeb), var(--ylf-palette-sun, #facc15))
   );
 }
 </style>

@@ -57,14 +57,14 @@ withDefaults(defineProps<{
 
 /* Focus stays inside the target so it cannot overlap a neighboring state. */
 .ylf-navigation-link:focus-visible {
-  outline: var(--ylf-ring-width, 2px) solid var(--ylf-ring-color, var(--ylf-c-brand, #2563eb));
+  outline: var(--ylf-ring-width, 2px) solid var(--ylf-ring-color, var(--ylf-c-brand, #006aeb));
   outline-offset: -2px;
   box-shadow: none;
 }
 
 .ylf-navigation-link[data-active] {
   background: var(--_ylf-nav-active-bg, transparent);
-  color: var(--ylf-c-brand, #2563eb);
+  color: var(--ylf-c-brand, #006aeb);
 }
 
 .ylf-navigation-link[data-active]::after {
@@ -81,7 +81,7 @@ withDefaults(defineProps<{
 
 .ylf-navigation-link[data-active]:hover {
   background: var(--ylf-c-bg-soft, #f1f5f9);
-  color: var(--ylf-c-brand, #2563eb);
+  color: var(--ylf-c-brand, #006aeb);
 }
 
 @media (prefers-reduced-motion: reduce) {

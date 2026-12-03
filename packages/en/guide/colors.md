@@ -18,7 +18,7 @@ The preview starts and resets to sky blue. Accent color and style change buttons
 
 | Color            | Raw value | Role                                                        |
 | ---------------- | --------- | ----------------------------------------------------------- |
-| Sky blue `blue`  | `#2563eb` | Default accent, brand, primary actions, links and selection |
+| Sky blue `blue`  | `#006aeb` | Default accent, brand, primary actions, links and selection |
 | Sun yellow `sun` | `#facc15` | Featured content, recommendations and playful emphasis      |
 | Cyan `cyan`      | `#06b6d4` | Tools and discovery                                         |
 | Coral `coral`    | `#ff6b4a` | Events and participation                                    |
@@ -60,12 +60,12 @@ Solid accents remain vivid in both themes. Sky blue brightens with the dark bran
 | ------------------ | ---------------- | ---------------------- | ------------------------- |
 | Success `success`  | Green `green`    | `--ylf-status-success` | `--ylf-status-success-on` |
 | Warning `warning`  | Sun yellow `sun` | `--ylf-status-warning` | `--ylf-status-warning-on` |
-| Error `danger`     | Coral `coral`    | `--ylf-status-danger`  | `--ylf-status-danger-on`  |
+| Error `danger`     | Dedicated red    | `--ylf-status-danger`  | `--ylf-status-danger-on`  |
 | Information `info` | Cyan `cyan`      | `--ylf-status-info`    | `--ylf-status-info-on`    |
 
-Status tokens alias accent groups and also supply `-hover`, `-soft` and `-text`. Buttons/badges pair solid with `-on`; notice panels pair `-soft` with `-text`. Legacy `--ylf-c-success / warning / danger / info` remain text aliases. Migrate solid fills to `--ylf-status-*` with `-on`.
+Success, warning and information alias their matching accent groups, while danger uses a dedicated semantic red (`#dc2626`) so destructive or error states stay distinct from coral event accents and sun yellow warnings. All status tokens supply `-hover`, `-soft` and `-text`, and light-mode solid fills consistently darken on hover. Buttons/badges pair solid with `-on`; notice panels pair `-soft` with `-text`. Legacy `--ylf-c-success / warning / danger / info` remain text aliases. Migrate solid fills to `--ylf-status-*` with `-on`.
 
-Sky blue uses white text in light mode and dark blue text in dark mode. Other fills pair with darker hues: brown on yellow, teal on cyan, ochre on coral, berry on pink and dark green on green. Do not apply white text uniformly to bright fills. Text pairs for solids, hovers and soft surfaces are checked at 4.5:1 or higher.
+Sky blue uses white text in light mode and dark blue text in dark mode; danger red keeps white text in both themes. Other fills pair with darker hues: brown on yellow, teal on cyan, ochre on coral, berry on pink and dark green on green. Do not apply white text uniformly to bright fills. Text pairs for solids, hovers and soft surfaces are checked at 4.5:1 or higher.
 
 Status badges retain explicit words alongside a check, exclamation, cross or information symbol. These decorative symbols do not duplicate the screen reader label.
 

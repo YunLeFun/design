@@ -44,7 +44,7 @@ const viewBox = `0 0 ${mark.width || icons.width || 16} ${mark.height || icons.h
   flex: none;
   display: grid;
   place-items: center;
-  color: var(--ylf-c-brand, #2563eb);
+  color: var(--ylf-c-brand, #006aeb);
 }
 
 .ylf-logo__mark svg {

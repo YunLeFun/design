@@ -104,7 +104,7 @@
     --td-border-level-1-color: var(--ylf-admin-border, var(--ylf-c-border));
     --td-component-stroke: var(--ylf-admin-border, var(--ylf-c-border));
     --td-border-level-2-color: var(--ylf-admin-border-strong, var(--ylf-c-border-strong));
-    --td-component-border: var(--ylf-admin-border-strong, var(--ylf-c-border-strong));
+    --td-component-border: var(--ylf-admin-border-control, var(--ylf-c-border-control));
     --td-mask-active: var(--ylf-c-overlay);
     --td-mask-disabled: color-mix(in srgb, var(--ylf-c-surface) 60%, transparent);
     --td-mask-background: var(--ylf-c-panel);

@@ -18,7 +18,7 @@ const model = defineModel<string>({ default: '' })
   min-width: 0;
   height: var(--ylf-control-h, 44px);
   padding: 0 14px;
-  border: 1px solid var(--ylf-c-border-strong, #cbd5e1);
+  border: 1px solid var(--ylf-c-border-control, #7d8ca0);
   border-radius: var(--ylf-control-radius, var(--ylf-radius, 14px));
   background: var(--ylf-c-surface, #fff);
   color: var(--ylf-c-text, #0f172a);
@@ -32,17 +32,17 @@ const model = defineModel<string>({ default: '' })
   color: var(--ylf-c-placeholder, var(--ylf-c-text-3, #5a697e));
 }
 .ylf-input:hover:not(:disabled, :read-only) {
-  border-color: var(--ylf-c-brand, #2563eb);
+  border-color: var(--ylf-c-brand, #006aeb);
 }
 .ylf-input:focus-visible {
-  outline: var(--ylf-ring-width, 2px) solid var(--ylf-ring-color, var(--ylf-c-brand, #2563eb));
+  outline: var(--ylf-ring-width, 2px) solid var(--ylf-ring-color, var(--ylf-c-brand, #006aeb));
   outline-offset: 2px;
 }
 .ylf-input[aria-invalid='true'] {
-  border-color: var(--ylf-status-danger-text, #9a3412);
+  border-color: var(--ylf-status-danger-text, #b91c1c);
 }
 .ylf-input[aria-invalid='true']:focus-visible {
-  outline-color: var(--ylf-status-danger-text, #9a3412);
+  outline-color: var(--ylf-status-danger-text, #b91c1c);
 }
 .ylf-input:disabled {
   opacity: var(--ylf-disabled-opacity, 0.48);

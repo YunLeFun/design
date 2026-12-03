@@ -18,7 +18,7 @@ outline: deep
 
 | 色彩           | 原始值    | 角色                                   |
 | -------------- | --------- | -------------------------------------- |
-| 晴空蓝 `blue`  | `#2563eb` | 默认强调、品牌、主操作、链接与选中状态 |
+| 晴空蓝 `blue`  | `#006aeb` | 默认强调、品牌、主操作、链接与选中状态 |
 | 明黄 `sun`     | `#facc15` | 精选、推荐、趣味强调                   |
 | 青色 `cyan`    | `#06b6d4` | 工具与探索内容                         |
 | 珊瑚橙 `coral` | `#ff6b4a` | 活动与参与入口                         |
@@ -56,16 +56,16 @@ Button、Badge、Card、Switch、Progress、Separator
 
 ## 状态也来自同一套色板
 
-| 状态           | 共享色组       | 实色填充               | 填充上的文字              |
-| -------------- | -------------- | ---------------------- | ------------------------- |
-| 成功 `success` | 鲜绿 `green`   | `--ylf-status-success` | `--ylf-status-success-on` |
-| 提醒 `warning` | 明黄 `sun`     | `--ylf-status-warning` | `--ylf-status-warning-on` |
-| 错误 `danger`  | 珊瑚橙 `coral` | `--ylf-status-danger`  | `--ylf-status-danger-on`  |
-| 信息 `info`    | 青色 `cyan`    | `--ylf-status-info`    | `--ylf-status-info-on`    |
+| 状态           | 共享色组     | 实色填充               | 填充上的文字              |
+| -------------- | ------------ | ---------------------- | ------------------------- |
+| 成功 `success` | 鲜绿 `green` | `--ylf-status-success` | `--ylf-status-success-on` |
+| 提醒 `warning` | 明黄 `sun`   | `--ylf-status-warning` | `--ylf-status-warning-on` |
+| 错误 `danger`  | 独立警戒红   | `--ylf-status-danger`  | `--ylf-status-danger-on`  |
+| 信息 `info`    | 青色 `cyan`  | `--ylf-status-info`    | `--ylf-status-info-on`    |
 
-状态 token 是强调色组的语义别名，同时提供 `-hover`、`-soft`、`-text`。按钮和徽标共用实色与 `-on`；提示面板可使用 `-soft` 搭配 `-text`。旧 `--ylf-c-success / warning / danger / info` 作为文字色别名保留，实色背景请迁移到对应的 `--ylf-status-*`，并搭配 `-on`。
+成功、提醒和信息复用对应强调色组，错误使用独立的警戒红（`#dc2626`），避免与珊瑚橙的活动入口混淆，并保持与明黄提醒的清晰区分。所有状态 token 同时提供 `-hover`、`-soft`、`-text`；浅色模式下实色悬停统一加深。按钮和徽标共用实色与 `-on`；提示面板可使用 `-soft` 搭配 `-text`。旧 `--ylf-c-success / warning / danger / info` 作为文字色别名保留，实色背景请迁移到对应的 `--ylf-status-*`，并搭配 `-on`。
 
-晴空蓝实底在浅色主题使用白字，深色主题使用深蓝字。其他色组根据底色选择同色相的深色：明黄配深棕、青色配深青、珊瑚橙配深赭、桃粉配深莓、鲜绿配深绿。亮色底上不统一使用白字；所有实色、悬停色和浅底的配套文字都通过至少 4.5:1 的对比度检查。
+晴空蓝实底在浅色主题使用白字，深色主题使用深蓝字；错误警戒红在明暗主题下均使用白字。其他强调色组根据底色选择同色相的深色：明黄配深棕、青色配深青、珊瑚橙配深赭、桃粉配深莓、鲜绿配深绿。亮色底上不统一使用白字；所有实色、悬停色和浅底的配套文字都通过至少 4.5:1 的对比度检查。
 
 状态徽标附带勾、感叹号、叉或信息符号，并保留明确的状态文字。图形是装饰性辅助，屏幕阅读器只读取标签文字。
 

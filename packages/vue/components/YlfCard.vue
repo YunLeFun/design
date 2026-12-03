@@ -66,12 +66,12 @@ withDefaults(defineProps<{
 
 .ylf-card--accent,
 .ylf-card--gradient {
-  border-top: 3px solid var(--ylf-accent, var(--ylf-c-brand, #2563eb));
+  border-top: 3px solid var(--ylf-accent, var(--ylf-c-brand, #006aeb));
 }
 
 .ylf-card--tinted {
-  background: var(--ylf-accent-soft, var(--ylf-c-brand-soft, #eff6ff));
-  border-color: color-mix(in srgb, var(--ylf-accent, var(--ylf-c-brand, #2563eb)) 35%, var(--ylf-c-surface, #fff));
+  background: var(--ylf-accent-soft, var(--ylf-c-brand-soft, #f0f7ff));
+  border-color: color-mix(in srgb, var(--ylf-accent, var(--ylf-c-brand, #006aeb)) 35%, var(--ylf-c-surface, #fff));
   box-shadow: none;
 }
 

@@ -101,9 +101,9 @@ const open = defineModel<boolean>('open', { default: false })
 }
 
 .ylf-menu__item[data-highlighted] {
-  background: var(--ylf-c-brand-soft, #eff6ff);
-  color: var(--ylf-c-brand, #2563eb);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ylf-c-brand, #2563eb) 12%, transparent);
+  background: var(--ylf-c-brand-soft, #f0f7ff);
+  color: var(--ylf-c-brand, #006aeb);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ylf-c-brand, #006aeb) 12%, transparent);
 }
 
 .ylf-menu__item[data-disabled] {

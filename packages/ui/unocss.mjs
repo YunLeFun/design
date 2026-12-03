@@ -121,6 +121,7 @@ export function presetYunlefun() {
         border: {
           DEFAULT: 'var(--ylf-c-border)',
           strong: 'var(--ylf-c-border-strong)',
+          control: 'var(--ylf-c-border-control)',
           edge: 'var(--ylf-c-edge)',
         },
       },

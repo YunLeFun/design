@@ -97,8 +97,8 @@ const model = defineModel<string | string[]>()
 }
 
 .ylf-accordion__trigger[data-state='open'] {
-  color: var(--ylf-c-brand, #2563eb);
-  background: color-mix(in srgb, var(--ylf-c-brand-soft, #eff6ff) 60%, transparent);
+  color: var(--ylf-c-brand, #006aeb);
+  background: color-mix(in srgb, var(--ylf-c-brand-soft, #f0f7ff) 60%, transparent);
 }
 
 .ylf-accordion__trigger[data-disabled] {
@@ -109,7 +109,7 @@ const model = defineModel<string | string[]>()
 .ylf-accordion__trigger:focus-visible {
   outline: var(--ylf-ring-width, 2px) solid transparent;
   outline-offset: -2px;
-  box-shadow: inset 0 0 0 var(--ylf-ring-width, 2px) var(--ylf-ring-color, var(--ylf-c-brand, #2563eb));
+  box-shadow: inset 0 0 0 var(--ylf-ring-width, 2px) var(--ylf-ring-color, var(--ylf-c-brand, #006aeb));
 }
 
 .ylf-accordion__chevron {
