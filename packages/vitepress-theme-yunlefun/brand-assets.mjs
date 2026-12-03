@@ -67,6 +67,10 @@ export function renderBrandAssets(mark, palette) {
   const app = typeof mark === 'string'
     ? icons.icons[mark.replace('-mark', '-app-icon')]
     : undefined
+  const appBody = app?.body.replace(
+    /^<path fill="#[\da-f]{3,8}"( d="M0 0h\d+v\d+H0z"\/>)/i,
+    `<path fill="${palette.light}"$1`,
+  )
   return {
     mark: svg(viewBox, icon.body),
     light: svg(viewBox, `<g color="${palette.light}">${icon.body}</g>`),
@@ -74,7 +78,7 @@ export function renderBrandAssets(mark, palette) {
     favicon: svg('0 0 32 32', `<style>:root{color:${palette.light}}@media(prefers-color-scheme:dark){:root{color:${palette.dark}}}</style>${fit(32, 2, 'inherit')}`),
     raster: svg('0 0 32 32', fit(32, 2, palette.light)),
     app: app
-      ? svg(`0 0 ${app.width || icons.width || 16} ${app.height || icons.height || 16}`, app.body)
+      ? svg(`0 0 ${app.width || icons.width || 16} ${app.height || icons.height || 16}`, appBody)
       : svg('0 0 512 512', `<path fill="${palette.background}" d="M0 0h512v512H0z"/>${fit(512, 64, palette.dark)}`),
   }
 }
