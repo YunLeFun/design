@@ -18,7 +18,7 @@ const model = defineModel<string>({ default: '' })
   min-width: 0;
   height: var(--ylf-control-h, 44px);
   padding: 0 14px;
-  border: 1px solid var(--ylf-c-border-control, #7d8ca0);
+  border: 1px solid var(--ylf-c-border-control, #cbd5e1);
   border-radius: var(--ylf-control-radius, var(--ylf-radius, 14px));
   background: var(--ylf-c-surface, #fff);
   color: var(--ylf-c-text, #0f172a);
@@ -26,23 +26,28 @@ const model = defineModel<string>({ default: '' })
   font-size: var(--ylf-control-font-size, 0.9375rem);
   line-height: 1.5;
   box-shadow: var(--ylf-shadow-control);
-  transition: border-color var(--ylf-duration-fast, 160ms) var(--ylf-ease-standard, cubic-bezier(0.2, 0, 0, 1));
+  transition:
+    border-color var(--ylf-duration-fast, 160ms) var(--ylf-ease-standard, cubic-bezier(0.2, 0, 0, 1)),
+    box-shadow var(--ylf-duration-fast, 160ms) var(--ylf-ease-standard, cubic-bezier(0.2, 0, 0, 1));
 }
 .ylf-input::placeholder {
   color: var(--ylf-c-placeholder, var(--ylf-c-text-3, #5a697e));
 }
 .ylf-input:hover:not(:disabled, :read-only) {
-  border-color: var(--ylf-c-brand, #006aeb);
+  border-color: color-mix(in srgb, var(--ylf-c-brand, #006aeb) 52%, var(--ylf-c-border-control, #cbd5e1));
 }
 .ylf-input:focus-visible {
-  outline: var(--ylf-ring-width, 2px) solid var(--ylf-ring-color, var(--ylf-c-brand, #006aeb));
-  outline-offset: 2px;
+  border-color: var(--ylf-ring-color, var(--ylf-c-brand, #006aeb));
+  box-shadow: var(--ylf-shadow-focus);
+  outline: var(--ylf-ring-width, 2px) solid transparent;
 }
 .ylf-input[aria-invalid='true'] {
   border-color: var(--ylf-status-danger-text, #b91c1c);
 }
 .ylf-input[aria-invalid='true']:focus-visible {
-  outline-color: var(--ylf-status-danger-text, #b91c1c);
+  border-color: var(--ylf-status-danger-text, #b91c1c);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ylf-status-danger-text, #b91c1c) 14%, transparent);
+  outline: var(--ylf-ring-width, 2px) solid transparent;
 }
 .ylf-input:disabled {
   opacity: var(--ylf-disabled-opacity, 0.48);

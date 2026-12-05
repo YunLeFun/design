@@ -35,7 +35,8 @@
     --ylf-admin-placeholder: #656e7b;
     --ylf-admin-border: #e1e5eb;
     --ylf-admin-border-strong: #c7cdd6;
-    --ylf-admin-border-control: #7d8ca0;
+    --ylf-admin-border-control: #c7cdd6;
+    --ylf-admin-border-indicator: #7d8ca0;
   }
 
   .dark,
@@ -49,7 +50,8 @@
     --ylf-admin-placeholder: #929cac;
     --ylf-admin-border: #303641;
     --ylf-admin-border-strong: #4d5869;
-    --ylf-admin-border-control: #6a7587;
+    --ylf-admin-border-control: #4d5869;
+    --ylf-admin-border-indicator: #6a7587;
   }
 
   [data-ylf-admin-theme='light'] {
@@ -62,7 +64,8 @@
     --ylf-admin-placeholder: #656e7b;
     --ylf-admin-border: #e1e5eb;
     --ylf-admin-border-strong: #c7cdd6;
-    --ylf-admin-border-control: #7d8ca0;
+    --ylf-admin-border-control: #c7cdd6;
+    --ylf-admin-border-indicator: #7d8ca0;
     --ylf-c-brand: var(--ylf-palette-blue);
     --ylf-c-brand-hover: #0057c7;
     --ylf-c-brand-active: #0047a6;
@@ -113,13 +116,14 @@
     --ylf-c-edge: rgba(30, 64, 115, 0.12);
     --ylf-c-overlay: rgba(13, 17, 32, 0.45);
     --ylf-ring-color: var(--ylf-c-brand);
+    --ylf-ring-soft: color-mix(in srgb, var(--ylf-ring-color) 16%, transparent);
+    --ylf-shadow-focus: 0 0 0 3px var(--ylf-ring-soft);
     --ylf-glass-bg: rgba(255, 255, 255, 0.82);
     --ylf-glass-border: rgba(255, 255, 255, 0.7);
     --ylf-shadow-sm: 0 2px 8px -2px rgba(15, 23, 42, 0.12);
     --ylf-shadow: 0 10px 28px -8px rgba(15, 23, 42, 0.16);
     --ylf-shadow-lg: 0 22px 56px -14px rgba(15, 23, 42, 0.22);
-    --ylf-shadow-control:
-      inset 0 1px 0 var(--ylf-c-highlight), 0 1px 2px rgba(15, 23, 42, 0.06), 0 3px 6px -4px rgba(15, 23, 42, 0.16);
+    --ylf-shadow-control: inset 0 1px 0 var(--ylf-c-highlight), 0 1px 2px rgba(15, 23, 42, 0.05);
     --ylf-shadow-inset: inset 0 1px 3px rgba(15, 23, 42, 0.08);
     --ylf-shadow-panel:
       inset 0 1px 0 var(--ylf-c-highlight), 0 0 0 1px var(--ylf-c-edge), 0 8px 16px -8px rgba(15, 23, 42, 0.14),
@@ -138,7 +142,8 @@
     --ylf-admin-placeholder: #929cac;
     --ylf-admin-border: #303641;
     --ylf-admin-border-strong: #4d5869;
-    --ylf-admin-border-control: #6a7587;
+    --ylf-admin-border-control: #4d5869;
+    --ylf-admin-border-indicator: #6a7587;
     --ylf-c-brand: #38acff;
     --ylf-c-brand-hover: #73c5ff;
     --ylf-c-brand-active: #1a95f0;
@@ -189,13 +194,14 @@
     --ylf-c-edge: rgba(2, 6, 15, 0.55);
     --ylf-c-overlay: rgba(2, 6, 15, 0.72);
     --ylf-ring-color: var(--ylf-c-brand);
+    --ylf-ring-soft: color-mix(in srgb, var(--ylf-ring-color) 16%, transparent);
+    --ylf-shadow-focus: 0 0 0 3px var(--ylf-ring-soft);
     --ylf-glass-bg: rgba(20, 29, 43, 0.9);
     --ylf-glass-border: rgba(56, 172, 255, 0.18);
     --ylf-shadow-sm: 0 2px 10px -2px rgba(2, 6, 15, 0.55);
     --ylf-shadow: 0 12px 30px -8px rgba(2, 6, 15, 0.6);
     --ylf-shadow-lg: 0 24px 60px -14px rgba(2, 6, 15, 0.65);
-    --ylf-shadow-control:
-      inset 0 1px 0 var(--ylf-c-highlight), 0 1px 2px rgba(2, 6, 15, 0.3), 0 4px 8px -4px rgba(2, 6, 15, 0.35);
+    --ylf-shadow-control: inset 0 1px 0 var(--ylf-c-highlight), 0 1px 2px rgba(2, 6, 15, 0.28);
     --ylf-shadow-inset: inset 0 1px 4px rgba(2, 6, 15, 0.4);
     --ylf-shadow-panel:
       inset 0 1px 0 var(--ylf-c-highlight), 0 0 0 1px var(--ylf-c-edge), 0 10px 20px -8px rgba(2, 6, 15, 0.4),
@@ -228,6 +234,7 @@
     --ylf-c-border: var(--ylf-admin-border);
     --ylf-c-border-strong: var(--ylf-admin-border-strong);
     --ylf-c-border-control: var(--ylf-admin-border-control);
+    --ylf-c-border-indicator: var(--ylf-admin-border-indicator);
     --ylf-font-body: var(--ylf-admin-font);
     --ylf-radius: var(--ylf-admin-radius);
     --ylf-radius-sm: var(--ylf-radius-xs, 6px);

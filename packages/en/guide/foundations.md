@@ -28,15 +28,17 @@ Night backgrounds have lower blue saturation while retaining a brightness ladder
 
 Materials distinguish content, controls and overlays. Light/dark details are maintained together rather than duplicated in each component.
 
-| Token                    | Purpose                                                  |
-| ------------------------ | -------------------------------------------------------- |
-| `--ylf-c-surface-raised` | Slightly brighter content groups                         |
-| `--ylf-c-surface-inset`  | Recesses for segmented controls and toolbars             |
-| `--ylf-c-highlight`      | Thin top highlights                                      |
-| `--ylf-c-panel`          | Highly opaque overlays for readable content              |
-| `--ylf-c-border-control` | Interactive control borders (WCAG 1.4.11 ≥ 3:1 contrast) |
-| `--ylf-c-edge`           | Contact edges                                            |
-| `--ylf-overlay-blur`     | Softened modal backdrops                                 |
+| Token                      | Purpose                                                                   |
+| -------------------------- | ------------------------------------------------------------------------- |
+| `--ylf-c-surface-raised`   | Slightly brighter content groups                                          |
+| `--ylf-c-surface-inset`    | Recesses for segmented controls and toolbars                              |
+| `--ylf-c-highlight`        | Thin top highlights                                                       |
+| `--ylf-c-panel`            | Highly opaque overlays for readable content                               |
+| `--ylf-c-border-control`   | Soft border for inputs, selects and secondary buttons                     |
+| `--ylf-c-border-indicator` | Indicator borders for checkboxes, radios and switches (WCAG 1.4.11 ≥ 3:1) |
+| `--ylf-shadow-focus`       | Unified soft focus halo for form and selection controls                   |
+| `--ylf-c-edge`             | Contact edges                                                             |
+| `--ylf-overlay-blur`       | Softened modal backdrops                                                  |
 
 Use `glass` for brand scenes with visible backgrounds such as clouds. Use `panel` for sustained reading or interaction. Decorative light carries no text or status meaning.
 

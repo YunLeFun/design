@@ -221,21 +221,22 @@ function onClick(e: MouseEvent) {
 .ylf-button--primary {
   color: var(--ylf-c-text-on-accent, #fff);
   background: var(--ylf-c-brand, #006aeb);
-  border-color: color-mix(in srgb, var(--_fill) 85%, #000);
+  border-color: var(--ylf-c-brand-hover, #0057c7);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.22),
-    0 2px 0 color-mix(in srgb, var(--_fill) 80%, #000),
-    0 6px 14px -6px color-mix(in srgb, var(--_fill) 40%, transparent);
+    0 1px 2px color-mix(in srgb, var(--ylf-c-brand-active, #0047a6) 24%, transparent),
+    0 6px 14px -6px color-mix(in srgb, var(--_fill) 42%, transparent);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .ylf-button--primary:hover:not(.is-disabled, .is-loading, :disabled) {
     background: var(--ylf-c-brand-hover, #0057c7);
+    border-color: var(--ylf-c-brand-active, #0047a6);
     transform: translateY(var(--ylf-hover-lift, -1px));
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.22),
-      0 3px 0 color-mix(in srgb, var(--_fill) 80%, #000),
-      0 8px 18px -6px color-mix(in srgb, var(--_fill) 35%, transparent);
+      inset 0 1px 0 rgba(255, 255, 255, 0.24),
+      0 2px 4px color-mix(in srgb, var(--ylf-c-brand-active, #0047a6) 26%, transparent),
+      0 8px 18px -6px color-mix(in srgb, var(--_fill) 38%, transparent);
   }
 }
 
@@ -249,11 +250,11 @@ function onClick(e: MouseEvent) {
 
   color: var(--ylf-accent-on, var(--ylf-c-text-on-accent, #fff));
   background: var(--ylf-accent, var(--ylf-c-brand, #006aeb));
-  border-color: color-mix(in srgb, var(--_fill) 85%, #000);
+  border-color: var(--ylf-accent-hover, var(--ylf-c-brand-hover, #0057c7));
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.22),
-    0 2px 0 color-mix(in srgb, var(--_fill) 80%, #000),
-    0 6px 14px -6px color-mix(in srgb, var(--_fill) 32%, transparent);
+    0 1px 2px color-mix(in srgb, var(--_fill) 24%, transparent),
+    0 6px 14px -6px color-mix(in srgb, var(--_fill) 34%, transparent);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -268,7 +269,7 @@ function onClick(e: MouseEvent) {
 .ylf-button--secondary {
   color: var(--ylf-c-text, #0f172a);
   background: var(--ylf-c-surface, #fff);
-  border-color: var(--ylf-c-border-control, #7d8ca0);
+  border-color: var(--ylf-c-border-control, #cbd5e1);
   box-shadow: var(--ylf-shadow-control);
 }
 

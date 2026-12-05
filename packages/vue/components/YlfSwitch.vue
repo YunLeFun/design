@@ -49,7 +49,7 @@ const checked = defineModel<boolean>({ default: false })
   background: var(--ylf-c-bg-mute, #e2e8f0);
   box-shadow:
     var(--ylf-shadow-inset),
-    inset 0 0 0 1px var(--ylf-c-border-control, #7d8ca0);
+    inset 0 0 0 1px var(--ylf-c-border-indicator, #7d8ca0);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   transition:

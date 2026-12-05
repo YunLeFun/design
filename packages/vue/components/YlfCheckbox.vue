@@ -48,7 +48,7 @@ watch(checked, () => {
   display: inline-grid;
   place-items: center;
   padding: 0;
-  border: 2px solid var(--ylf-c-border-control, #7d8ca0);
+  border: 2px solid var(--ylf-c-border-indicator, #7d8ca0);
   border-radius: 7px;
   background: var(--ylf-c-surface, #fff);
   box-shadow: var(--ylf-shadow-control);

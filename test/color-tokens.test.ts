@@ -599,9 +599,9 @@ describe.each([
     }
   })
 
-  it('keeps interactive control borders at least 3:1 against surfaces (WCAG 1.4.11)', () => {
+  it('keeps interactive indicator borders at least 3:1 against surfaces (WCAG 1.4.11)', () => {
     for (const background of ['--ylf-c-surface', '--ylf-c-bg', '--ylf-c-surface-raised']) {
-      expect(contrast(color(tokens, '--ylf-c-border-control'), color(tokens, background)), `--ylf-c-border-control on ${background}`).toBeGreaterThanOrEqual(3)
+      expect(contrast(color(tokens, '--ylf-c-border-indicator'), color(tokens, background)), `--ylf-c-border-indicator on ${background}`).toBeGreaterThanOrEqual(3)
     }
   })
 
@@ -671,7 +671,7 @@ describe.each([
     ]) {
       for (const foreground of ['--ylf-admin-fg', '--ylf-admin-muted', '--ylf-admin-placeholder'])
         expect(contrast(color(merged, foreground), color(merged, background)), `${foreground} on ${background}`).toBeGreaterThanOrEqual(4.5)
-      expect(contrast(color(merged, '--ylf-admin-border-control'), color(merged, background)), `--ylf-admin-border-control on ${background}`).toBeGreaterThanOrEqual(3)
+      expect(contrast(color(merged, '--ylf-admin-border-indicator'), color(merged, background)), `--ylf-admin-border-indicator on ${background}`).toBeGreaterThanOrEqual(3)
     }
   })
 })
@@ -696,7 +696,7 @@ describe.each([
         expect(contrast(color(merged, foreground), color(merged, background)), `${foreground} on ${background}`).toBeGreaterThanOrEqual(4.5)
     }
     for (const background of ['--ylf-editor-field', '--ylf-editor-panel', '--ylf-editor-chrome'])
-      expect(contrast(color(merged, '--ylf-editor-border-control'), color(merged, background)), `--ylf-editor-border-control on ${background}`).toBeGreaterThanOrEqual(3)
+      expect(contrast(color(merged, '--ylf-editor-border-indicator'), color(merged, background)), `--ylf-editor-border-indicator on ${background}`).toBeGreaterThanOrEqual(3)
     expect(contrast(color(merged, '--ylf-editor-accent'), color(merged, '--ylf-editor-panel'))).toBeGreaterThanOrEqual(4.5)
   })
 })

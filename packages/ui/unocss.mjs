@@ -65,6 +65,10 @@ export function presetYunlefun() {
         { 'box-shadow': 'var(--ylf-shadow-control)' },
       ],
       [
+        'shadow-focus',
+        { 'box-shadow': 'var(--ylf-shadow-focus)' },
+      ],
+      [
         'shadow-panel',
         { 'box-shadow': 'var(--ylf-shadow-panel)' },
       ],
@@ -122,6 +126,7 @@ export function presetYunlefun() {
           DEFAULT: 'var(--ylf-c-border)',
           strong: 'var(--ylf-c-border-strong)',
           control: 'var(--ylf-c-border-control)',
+          indicator: 'var(--ylf-c-border-indicator)',
           edge: 'var(--ylf-c-edge)',
         },
       },

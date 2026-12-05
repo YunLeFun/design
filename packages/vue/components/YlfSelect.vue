@@ -92,7 +92,7 @@ const viewport = useTemplateRef<HTMLElement>('viewport')
   line-height: 1.5;
   color: var(--ylf-c-text, #0f172a);
   background: var(--ylf-c-surface, #fff);
-  border: 1px solid var(--ylf-c-border-control, #7d8ca0);
+  border: 1px solid var(--ylf-c-border-control, #cbd5e1);
   border-radius: var(--ylf-control-radius, var(--ylf-radius, 14px));
   box-shadow: var(--ylf-shadow-control);
   cursor: pointer;
@@ -107,22 +107,19 @@ const viewport = useTemplateRef<HTMLElement>('viewport')
 
 @media (hover: hover) and (pointer: fine) {
   .ylf-select__trigger:hover:not([data-disabled]) {
-    border-color: var(--ylf-c-brand, #006aeb);
+    border-color: color-mix(in srgb, var(--ylf-c-brand, #006aeb) 52%, var(--ylf-c-border-control, #cbd5e1));
   }
 }
 
 .ylf-select__trigger[data-state='open'] {
   border-color: var(--ylf-c-brand, #006aeb);
-  box-shadow:
-    var(--ylf-shadow-control),
-    0 0 0 3px var(--ylf-c-brand-soft, #f0f7ff);
+  box-shadow: var(--ylf-shadow-control), var(--ylf-shadow-focus);
 }
 
 .ylf-select__trigger:focus-visible {
-  outline: var(--ylf-ring-width, 2px) solid var(--ylf-ring-color, var(--ylf-c-brand, #006aeb));
-  outline-offset: 2px;
-  border-color: var(--ylf-c-brand, #006aeb);
-  box-shadow: 0 0 0 3px var(--ylf-c-brand-soft, #f0f7ff);
+  outline: var(--ylf-ring-width, 2px) solid transparent;
+  border-color: var(--ylf-ring-color, var(--ylf-c-brand, #006aeb));
+  box-shadow: var(--ylf-shadow-focus);
 }
 
 .ylf-select__trigger[data-disabled] {

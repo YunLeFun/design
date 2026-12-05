@@ -108,7 +108,7 @@ function selectFocusedRadio(event: KeyboardEvent) {
   height: 20px;
   display: inline-grid;
   place-items: center;
-  border: 2px solid var(--ylf-c-border-control, #7d8ca0);
+  border: 2px solid var(--ylf-c-border-indicator, #7d8ca0);
   border-radius: 50%;
   background: var(--ylf-c-surface, #fff);
   box-shadow: var(--ylf-shadow-control);

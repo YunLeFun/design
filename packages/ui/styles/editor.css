@@ -37,7 +37,8 @@
     --ylf-editor-fg: #292a2e;
     --ylf-editor-muted: #5c5d65;
     --ylf-editor-border: rgb(25 25 30 / 13%);
-    --ylf-editor-border-control: #82848d;
+    --ylf-editor-border-control: #c9cad0;
+    --ylf-editor-border-indicator: #82848d;
     --ylf-editor-accent: var(--ylf-c-brand, #006aeb);
     --ylf-editor-selection: color-mix(in srgb, var(--ylf-editor-accent) 10%, transparent);
     --ylf-editor-shadow: 0 1px 3px rgb(0 0 0 / 8%), 0 10px 28px -8px rgb(0 0 0 / 18%);
@@ -53,7 +54,8 @@
     --ylf-editor-fg: #eeeef0;
     --ylf-editor-muted: #b1b1b8;
     --ylf-editor-border: rgb(255 255 255 / 11%);
-    --ylf-editor-border-control: #82848d;
+    --ylf-editor-border-control: #4d4f58;
+    --ylf-editor-border-indicator: #82848d;
     --ylf-editor-accent: var(--ylf-c-brand, #38acff);
     --ylf-editor-selection: color-mix(in srgb, var(--ylf-editor-accent) 16%, transparent);
     --ylf-editor-shadow: 0 1px 3px rgb(0 0 0 / 20%), 0 10px 28px -8px rgb(0 0 0 / 40%);
@@ -68,7 +70,8 @@
     --ylf-editor-fg: #292a2e;
     --ylf-editor-muted: #5c5d65;
     --ylf-editor-border: rgb(25 25 30 / 13%);
-    --ylf-editor-border-control: #82848d;
+    --ylf-editor-border-control: #c9cad0;
+    --ylf-editor-border-indicator: #82848d;
     --ylf-editor-accent: var(--ylf-c-brand, #006aeb);
     --ylf-editor-selection: color-mix(in srgb, var(--ylf-editor-accent) 10%, transparent);
     --ylf-editor-shadow: 0 1px 3px rgb(0 0 0 / 8%), 0 10px 28px -8px rgb(0 0 0 / 18%);
@@ -122,13 +125,14 @@
     --ylf-c-edge: rgba(30, 64, 115, 0.12);
     --ylf-c-overlay: rgba(13, 17, 32, 0.45);
     --ylf-ring-color: var(--ylf-c-brand);
+    --ylf-ring-soft: color-mix(in srgb, var(--ylf-ring-color) 16%, transparent);
+    --ylf-shadow-focus: 0 0 0 3px var(--ylf-ring-soft);
     --ylf-glass-bg: rgba(255, 255, 255, 0.82);
     --ylf-glass-border: rgba(255, 255, 255, 0.7);
     --ylf-shadow-sm: 0 2px 8px -2px rgba(15, 23, 42, 0.12);
     --ylf-shadow: 0 10px 28px -8px rgba(15, 23, 42, 0.16);
     --ylf-shadow-lg: 0 22px 56px -14px rgba(15, 23, 42, 0.22);
-    --ylf-shadow-control:
-      inset 0 1px 0 var(--ylf-c-highlight), 0 1px 2px rgba(15, 23, 42, 0.06), 0 3px 6px -4px rgba(15, 23, 42, 0.16);
+    --ylf-shadow-control: inset 0 1px 0 var(--ylf-c-highlight), 0 1px 2px rgba(15, 23, 42, 0.05);
     --ylf-shadow-inset: inset 0 1px 3px rgba(15, 23, 42, 0.08);
     --ylf-shadow-panel:
       inset 0 1px 0 var(--ylf-c-highlight), 0 0 0 1px var(--ylf-c-edge), 0 8px 16px -8px rgba(15, 23, 42, 0.14),
@@ -146,7 +150,8 @@
     --ylf-editor-fg: #eeeef0;
     --ylf-editor-muted: #b1b1b8;
     --ylf-editor-border: rgb(255 255 255 / 11%);
-    --ylf-editor-border-control: #82848d;
+    --ylf-editor-border-control: #4d4f58;
+    --ylf-editor-border-indicator: #82848d;
     --ylf-editor-accent: var(--ylf-c-brand, #38acff);
     --ylf-editor-selection: color-mix(in srgb, var(--ylf-editor-accent) 16%, transparent);
     --ylf-editor-shadow: 0 1px 3px rgb(0 0 0 / 20%), 0 10px 28px -8px rgb(0 0 0 / 40%);
@@ -200,13 +205,14 @@
     --ylf-c-edge: rgba(2, 6, 15, 0.55);
     --ylf-c-overlay: rgba(2, 6, 15, 0.72);
     --ylf-ring-color: var(--ylf-c-brand);
+    --ylf-ring-soft: color-mix(in srgb, var(--ylf-ring-color) 16%, transparent);
+    --ylf-shadow-focus: 0 0 0 3px var(--ylf-ring-soft);
     --ylf-glass-bg: rgba(20, 29, 43, 0.9);
     --ylf-glass-border: rgba(56, 172, 255, 0.18);
     --ylf-shadow-sm: 0 2px 10px -2px rgba(2, 6, 15, 0.55);
     --ylf-shadow: 0 12px 30px -8px rgba(2, 6, 15, 0.6);
     --ylf-shadow-lg: 0 24px 60px -14px rgba(2, 6, 15, 0.65);
-    --ylf-shadow-control:
-      inset 0 1px 0 var(--ylf-c-highlight), 0 1px 2px rgba(2, 6, 15, 0.3), 0 4px 8px -4px rgba(2, 6, 15, 0.35);
+    --ylf-shadow-control: inset 0 1px 0 var(--ylf-c-highlight), 0 1px 2px rgba(2, 6, 15, 0.28);
     --ylf-shadow-inset: inset 0 1px 4px rgba(2, 6, 15, 0.4);
     --ylf-shadow-panel:
       inset 0 1px 0 var(--ylf-c-highlight), 0 0 0 1px var(--ylf-c-edge), 0 10px 20px -8px rgba(2, 6, 15, 0.4),
@@ -240,6 +246,7 @@
     --ylf-c-border: var(--ylf-editor-border);
     --ylf-c-border-strong: var(--ylf-editor-border);
     --ylf-c-border-control: var(--ylf-editor-border-control);
+    --ylf-c-border-indicator: var(--ylf-editor-border-indicator);
     --ylf-c-brand-soft: var(--ylf-editor-selection);
     --ylf-shadow-panel: var(--ylf-editor-shadow);
     --ylf-font-body: var(--ylf-editor-font);

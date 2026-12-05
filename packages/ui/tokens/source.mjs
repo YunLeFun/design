@@ -165,7 +165,8 @@ export const ylfNeutrals = {
     'text-on-accent': '#ffffff',
     'border': '#e2e8f0',
     'border-strong': '#cbd5e1',
-    'border-control': '#7d8ca0',
+    'border-control': '#cbd5e1',
+    'border-indicator': '#7d8ca0',
     'overlay': 'rgba(13, 17, 32, 0.45)',
   },
   dark: {
@@ -185,7 +186,8 @@ export const ylfNeutrals = {
     'text-on-accent': '#0f172a',
     'border': '#24324a',
     'border-strong': '#36486a',
-    'border-control': '#64748b',
+    'border-control': '#36486a',
+    'border-indicator': '#64748b',
     'overlay': 'rgba(2, 6, 15, 0.72)',
   },
 }
@@ -218,7 +220,7 @@ export const ylfShadow = {
     'shadow-sm': '0 2px 8px -2px rgba(15, 23, 42, 0.12)',
     'shadow': '0 10px 28px -8px rgba(15, 23, 42, 0.16)',
     'shadow-lg': '0 22px 56px -14px rgba(15, 23, 42, 0.22)',
-    'shadow-control': 'inset 0 1px 0 var(--ylf-c-highlight), 0 1px 2px rgba(15, 23, 42, 0.06), 0 3px 6px -4px rgba(15, 23, 42, 0.16)',
+    'shadow-control': 'inset 0 1px 0 var(--ylf-c-highlight), 0 1px 2px rgba(15, 23, 42, 0.05)',
     'shadow-inset': 'inset 0 1px 3px rgba(15, 23, 42, 0.08)',
     'shadow-panel': 'inset 0 1px 0 var(--ylf-c-highlight), 0 0 0 1px var(--ylf-c-edge), 0 8px 16px -8px rgba(15, 23, 42, 0.14), 0 28px 64px -20px rgba(24, 52, 102, 0.24)',
     'glow-brand': '0 6px 18px -8px rgba(0, 106, 235, 0.35)',
@@ -228,7 +230,7 @@ export const ylfShadow = {
     'shadow-sm': '0 2px 10px -2px rgba(2, 6, 15, 0.55)',
     'shadow': '0 12px 30px -8px rgba(2, 6, 15, 0.6)',
     'shadow-lg': '0 24px 60px -14px rgba(2, 6, 15, 0.65)',
-    'shadow-control': 'inset 0 1px 0 var(--ylf-c-highlight), 0 1px 2px rgba(2, 6, 15, 0.3), 0 4px 8px -4px rgba(2, 6, 15, 0.35)',
+    'shadow-control': 'inset 0 1px 0 var(--ylf-c-highlight), 0 1px 2px rgba(2, 6, 15, 0.28)',
     'shadow-inset': 'inset 0 1px 4px rgba(2, 6, 15, 0.4)',
     'shadow-panel': 'inset 0 1px 0 var(--ylf-c-highlight), 0 0 0 1px var(--ylf-c-edge), 0 10px 20px -8px rgba(2, 6, 15, 0.4), 0 32px 72px -18px rgba(2, 6, 15, 0.6)',
     'glow-brand': '0 6px 18px -8px rgba(56, 172, 255, 0.3)',
@@ -296,6 +298,8 @@ export const ylfFocusAndControls = {
   'ring-width': '2px',
   'ring-offset': '2px',
   'ring-color': 'var(--ylf-c-brand)',
+  'ring-soft': 'color-mix(in srgb, var(--ylf-ring-color) 16%, transparent)',
+  'shadow-focus': '0 0 0 3px var(--ylf-ring-soft)',
   'disabled-opacity': '0.48',
   'control-h-sm': '34px',
   'control-h': '44px',
@@ -431,7 +435,8 @@ export const ylfProfileTokens = {
       'placeholder': '#656e7b',
       'border': '#e1e5eb',
       'border-strong': '#c7cdd6',
-      'border-control': '#7d8ca0',
+      'border-control': '#c7cdd6',
+      'border-indicator': '#7d8ca0',
     },
     dark: {
       'bg': '#111318',
@@ -443,7 +448,8 @@ export const ylfProfileTokens = {
       'placeholder': '#929cac',
       'border': '#303641',
       'border-strong': '#4d5869',
-      'border-control': '#6a7587',
+      'border-control': '#4d5869',
+      'border-indicator': '#6a7587',
     },
   },
   editor: {
@@ -474,7 +480,8 @@ export const ylfProfileTokens = {
       'fg': '#292a2e',
       'muted': '#5c5d65',
       'border': 'rgb(25 25 30 / 13%)',
-      'border-control': '#82848d',
+      'border-control': '#c9cad0',
+      'border-indicator': '#82848d',
       'accent': 'var(--ylf-c-brand, #006aeb)',
       'selection': 'color-mix(in srgb, var(--ylf-editor-accent) 10%, transparent)',
       'shadow': '0 1px 3px rgb(0 0 0 / 8%), 0 10px 28px -8px rgb(0 0 0 / 18%)',
@@ -488,7 +495,8 @@ export const ylfProfileTokens = {
       'fg': '#eeeef0',
       'muted': '#b1b1b8',
       'border': 'rgb(255 255 255 / 11%)',
-      'border-control': '#82848d',
+      'border-control': '#4d4f58',
+      'border-indicator': '#82848d',
       'accent': 'var(--ylf-c-brand, #38acff)',
       'selection': 'color-mix(in srgb, var(--ylf-editor-accent) 16%, transparent)',
       'shadow': '0 1px 3px rgb(0 0 0 / 20%), 0 10px 28px -8px rgb(0 0 0 / 40%)',
@@ -631,6 +639,8 @@ export function buildThemeDerivedTokens(mode) {
   tokens['--ylf-c-edge'] = neutrals.edge
   tokens['--ylf-c-overlay'] = neutrals.overlay
   tokens['--ylf-ring-color'] = 'var(--ylf-c-brand)'
+  tokens['--ylf-ring-soft'] = 'color-mix(in srgb, var(--ylf-ring-color) 16%, transparent)'
+  tokens['--ylf-shadow-focus'] = '0 0 0 3px var(--ylf-ring-soft)'
 
   for (const key of ['glass-bg', 'glass-border'])
     tokens[`--ylf-${key}`] = ylfGlass[mode][key]
