@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
-import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
 import process from 'node:process'
@@ -47,7 +47,12 @@ try {
   ])
     assert.ok(files.includes(`package/${file}`), `Missing package file: ${file}`)
 
-  for (const version of ['1.6.4', '2.0.0-alpha.17', '2.0.0-alpha.19']) {
+  for (const version of [
+    '1.6.4',
+    '2.0.0-alpha.17',
+    '2.0.0-alpha.19',
+    '2.0.0-alpha.21',
+  ]) {
     const cwd = resolve(directory, version)
     const mermaid = version === '1.6.4'
     await mkdir(resolve(cwd, 'docs/.vitepress/theme'), { recursive: true })
@@ -89,6 +94,11 @@ export default Theme
     ], cwd)
     run(process.execPath, ['node_modules/vitepress/bin/vitepress.js', 'build', 'docs'], cwd)
     const html = await readFile(resolve(cwd, 'docs/.vitepress/dist/index.html'), 'utf8')
+    // A trailing prefixed declaration can make Lightning CSS drop the standard property.
+    const assets = resolve(cwd, 'docs/.vitepress/dist/assets')
+    const styles = (await readdir(assets)).filter(file => file.endsWith('.css'))
+    const css = await Promise.all(styles.map(file => readFile(resolve(assets, file), 'utf8')))
+    assert.match(css.join('\n'), /\.ylf-workbench-bar\s*\{(?:[^}]*;)?\s*backdrop-filter:\s*var\(--ylf-glass-chrome-blur\)/, `Missing standard workbench blur on VitePress ${version}`)
     assert.ok(html.includes(mermaid ? 'data-icon="site"' : 'data-icon="ylf:design-mark"'), `Missing brand mark on VitePress ${version}`)
     if (mermaid)
       assert.ok(html.includes('<div class="mermaid">'), `Missing Mermaid component on VitePress ${version}`)

@@ -28,7 +28,7 @@ export default Theme
 
 ## 工作台预览
 
-从 0.5.0 起，可在 `style.css` 之后导入 `vitepress-theme-yunlefun/workbench.css`。导航和桌面搜索自动使用共享材质。预览窗口只在顶栏启用模糊，内容面板保持实底。
+在 `style.css` 之后导入 `vitepress-theme-yunlefun/workbench.css`。使用 VitePress 2 的站点请升级到 0.5.1，以便在压缩 CSS 后保留标准的 `backdrop-filter`。导航和桌面搜索自动使用共享材质。预览窗口只在顶栏启用模糊，内容面板保持实底。
 
 ```html
 <section class="ylf-workbench ylf-workbench-window">

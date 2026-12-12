@@ -35,8 +35,8 @@
   padding: 12px 18px;
   border-bottom: 1px solid var(--ylf-c-border);
   background: var(--ylf-glass-chrome-bg);
-  backdrop-filter: var(--ylf-glass-chrome-blur);
   -webkit-backdrop-filter: var(--ylf-glass-chrome-blur);
+  backdrop-filter: var(--ylf-glass-chrome-blur);
   box-shadow: var(--ylf-glass-highlight);
 }
 
