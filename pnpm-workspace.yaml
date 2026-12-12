@@ -63,6 +63,7 @@ overrides:
   brace-expansion@5: 5.0.12
   browserslist: 4.29.6
   cross-spawn@<7.1.0: 7.1.2
+  css-what@<8.1.0: 8.1.0
   devalue: 6.0.3
   electron-to-chromium: 1.5.492
   eslint-plugin-jsdoc: 65.5.1
