@@ -6,6 +6,18 @@ outline: deep
 
 本页跟踪从各应用自有样式迁移到云乐坊设计系统的边界。设计系统更新、npm 发布、应用升级和线上部署是不同步骤。
 
+## 悬浮控件与工作台 {#glass}
+
+一起升级 `@yunlefun/ui@0.4.0`、`@yunlefun/vue@0.10.1` 和 `vitepress-theme-yunlefun@0.5.0`。原有 `--ylf-glass-bg`、`--ylf-glass-blur` 和 UnoCSS 的 `ylf-glass` 继续可用。使用 `Record<YlfStatus, …>` 穷举状态的应用需要补充 `draft`。
+
+| 位置                 | UnoCSS              | CSS 背景与滤镜                                                            |
+| -------------------- | ------------------- | ------------------------------------------------------------------------- |
+| 吸顶导航、悬浮工具栏 | `ylf-glass-chrome`  | `--ylf-glass-chrome-bg`、`--ylf-glass-chrome-blur`                        |
+| 独立菜单、命令面板   | `ylf-glass-popover` | `--ylf-glass-popover-bg`、`--ylf-glass-popover-blur`                      |
+| 媒体上的小型控件     | `ylf-glass-hud`     | `--ylf-glass-hud-bg`、`--ylf-glass-hud-blur`，搭配 `--ylf-glass-hud-text` |
+
+借鉴 [Apple 的分层建议](https://developer.apple.com/videos/play/wwdc2025/219/)，每个悬浮区域只在容器上做一次背景模糊。按钮使用填色反馈，正文、列表和表单保持实底。舞台用 `--ylf-c-stage`。系统要求减少透明度、增强对比度、使用强制颜色，或浏览器不支持背景模糊时，这三组变量自动切换到实底并关闭滤镜。减少动态效果单独控制动效。
+
 ## 当前状态
 
 | 范围                         | 状态                                                           |

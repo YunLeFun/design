@@ -167,11 +167,12 @@ const viewport = useTemplateRef<HTMLElement>('viewport')
   max-width: var(--reka-select-content-available-width);
   max-height: var(--reka-select-content-available-height);
   padding: 6px;
-  background: var(--ylf-c-panel, var(--ylf-c-surface, #fff));
+  background: var(--ylf-glass-popover-bg, var(--ylf-c-surface, #fff));
   border: 1px solid var(--ylf-c-border, #e2e8f0);
   border-radius: var(--ylf-radius, 14px);
-  box-shadow: var(--ylf-shadow-panel, var(--ylf-shadow-lg, 0 22px 56px -14px rgba(15, 23, 42, 0.22)));
-  backdrop-filter: var(--ylf-glass-blur, saturate(160%) blur(16px));
+  box-shadow: var(--ylf-glass-shadow, var(--ylf-shadow-panel));
+  -webkit-backdrop-filter: var(--ylf-glass-popover-blur, none);
+  backdrop-filter: var(--ylf-glass-popover-blur, none);
   transform-origin: var(--reka-select-content-transform-origin);
 }
 

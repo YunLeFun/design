@@ -6,25 +6,32 @@ html {
   background: color-mix(in srgb, var(--ylf-c-brand) 20%, transparent);
 }
 :root .VPNav .VPNavBar.has-sidebar .content-body {
-  background: color-mix(in srgb, var(--ylf-c-bg) 92%, transparent);
-  backdrop-filter: blur(12px);
+  background: var(--ylf-glass-chrome-bg);
+  -webkit-backdrop-filter: var(--ylf-glass-chrome-blur);
+  backdrop-filter: var(--ylf-glass-chrome-blur);
+  box-shadow: var(--ylf-glass-highlight);
 }
 @media (max-width: 959px) {
   .VPNavBar:not(.home) .content-body {
-    background: color-mix(in srgb, var(--ylf-c-bg) 92%, transparent);
-    backdrop-filter: blur(12px);
+    background: var(--ylf-glass-chrome-bg);
+    -webkit-backdrop-filter: var(--ylf-glass-chrome-blur);
+    backdrop-filter: var(--ylf-glass-chrome-blur);
+    box-shadow: var(--ylf-glass-highlight);
   }
 }
 /* 窄于 960px 时 VitePress 导航不固定、随页面滚走，按滚动位置切换底色只会在回到顶部时闪一下。 */
 @media (min-width: 960px) {
   .VPNav .VPNavBar:not(.has-sidebar):not(.home.top) {
-    background: color-mix(in srgb, var(--ylf-c-bg) 92%, transparent);
-    backdrop-filter: blur(12px);
+    background: var(--ylf-glass-chrome-bg);
+    -webkit-backdrop-filter: var(--ylf-glass-chrome-blur);
+    backdrop-filter: var(--ylf-glass-chrome-blur);
+    box-shadow: var(--ylf-glass-highlight);
   }
 }
 @media (min-width: 960px) {
   .VPNav .VPNavBar:not(.has-sidebar):not(.home.top) .content-body {
     background: transparent;
+    -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
 }
@@ -213,9 +220,8 @@ html {
 .VPMenu {
   border: 1px solid var(--ylf-c-border);
   border-radius: var(--ylf-radius);
-  background: var(--ylf-c-panel);
+  background: var(--ylf-c-surface);
   box-shadow: var(--ylf-shadow);
-  backdrop-filter: blur(12px);
 }
 .VPSidebar {
   border-right: 1px solid var(--ylf-c-border);
@@ -223,6 +229,11 @@ html {
 .VPDocAsideOutline .content {
   border-left-color: var(--ylf-c-border);
 }
-.VPLocalSearchBox .shell {
-  backdrop-filter: blur(12px);
+@media (min-width: 768px) {
+  .VPLocalSearchBox .shell {
+    background: var(--ylf-glass-popover-bg);
+    -webkit-backdrop-filter: var(--ylf-glass-popover-blur);
+    backdrop-filter: var(--ylf-glass-popover-blur);
+    box-shadow: var(--ylf-glass-shadow);
+  }
 }

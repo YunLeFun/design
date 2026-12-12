@@ -20,9 +20,10 @@ withDefaults(defineProps<{
   justify-content: space-around;
   gap: 4px;
   padding: 8px 6px;
-  background: var(--ylf-bottom-menu-c-bg, var(--ylf-glass-bg, rgba(255, 255, 255, 0.82)));
-  -webkit-backdrop-filter: var(--ylf-glass-blur, saturate(160%) blur(16px));
-  backdrop-filter: var(--ylf-glass-blur, saturate(160%) blur(16px));
+  background: var(--ylf-bottom-menu-c-bg, var(--ylf-glass-chrome-bg, var(--ylf-c-surface, #fff)));
+  -webkit-backdrop-filter: var(--ylf-glass-chrome-blur, none);
+  backdrop-filter: var(--ylf-glass-chrome-blur, none);
+  box-shadow: var(--ylf-glass-highlight, none);
   border-top: 1px solid var(--ylf-c-border, #e2e8f0);
 }
 

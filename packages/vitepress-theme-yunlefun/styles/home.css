@@ -55,11 +55,20 @@
   box-shadow: var(--ylf-shadow-control);
   transition:
     border-color var(--ylf-duration-fast),
-    background-color var(--ylf-duration-fast);
+    background-color var(--ylf-duration-fast),
+    box-shadow var(--ylf-duration-fast),
+    transform var(--ylf-duration-fast);
 }
-.VPFeature:hover {
+.VPFeature.link:hover {
   border-color: var(--ylf-c-brand);
   background: var(--ylf-c-surface-raised);
+  box-shadow: var(--ylf-glass-highlight), var(--ylf-shadow-sm);
+  transform: translateY(var(--ylf-hover-lift, -1px));
+}
+@media (prefers-reduced-motion: reduce) {
+  .VPFeature.link:hover {
+    transform: none;
+  }
 }
 .VPFeature .icon {
   display: inline-flex;

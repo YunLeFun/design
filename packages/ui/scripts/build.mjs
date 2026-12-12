@@ -19,6 +19,7 @@ import {
   ylfInteractionAndMotion,
   ylfLayout,
   ylfNeutrals,
+  ylfOpaqueGlass,
   ylfPalette,
   ylfProfileTokens,
   ylfRadius,
@@ -227,6 +228,14 @@ function buildToneBlocks(baseIndent = '  ') {
   return blocks
 }
 
+function glassFallbacks(selectors) {
+  const block = formatBlock(selectors, prefixMap('--ylf-', ylfOpaqueGlass), '    ')
+  return [
+    `  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {\n${block}\n  }`,
+    `  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {\n${block}\n  }`,
+  ]
+}
+
 function renderTokensCss() {
   const light = buildBaseLightTokens()
   const dark = buildBaseDarkTokens()
@@ -238,6 +247,10 @@ function renderTokensCss() {
     wrapLayer('ylf.tokens', [
       formatBlock(LIGHT_BASE_SELECTORS, light, '  '),
       formatBlock(DARK_BASE_SELECTORS, dark, '  '),
+      ...glassFallbacks([
+        ...LIGHT_BASE_SELECTORS,
+        ...DARK_BASE_SELECTORS,
+      ]),
       `  @media (prefers-reduced-motion: reduce) {\n${formatBlock(REDUCED_MOTION_SELECTORS, reduced, '    ')}\n  }`,
       ...buildToneBlocks('  '),
     ]),
@@ -266,6 +279,10 @@ function renderCssVarsScss() {
     wrapLayer('ylf.tokens', [
       formatBlock(LIGHT_BASE_SELECTORS, light, '  '),
       formatBlock(DARK_BASE_SELECTORS, dark, '  '),
+      ...glassFallbacks([
+        ...LIGHT_BASE_SELECTORS,
+        ...DARK_BASE_SELECTORS,
+      ]),
       `  @media (prefers-reduced-motion: reduce) {\n${formatBlock(REDUCED_MOTION_SELECTORS, reduced, '    ')}\n  }`,
       ...buildToneBlocks('  '),
     ]),
@@ -332,6 +349,7 @@ function renderAdminCss() {
         `[data-ylf-profile='admin']`,
         `[data-ylf-profile='admin'] :is(.light, .dark, .ylf-theme-light, .ylf-theme-dark, [data-ylf-admin-theme])`,
       ], semanticProfile, '  '),
+      ...glassFallbacks(['[data-ylf-admin-theme]', `[data-ylf-profile='admin']`]),
     ]),
   ].join('\n\n')}\n`
 }
@@ -390,6 +408,7 @@ function renderEditorCss() {
         `[data-ylf-profile='editor']`,
         `[data-ylf-profile='editor'] :is(.light, .dark, .ylf-theme-light, .ylf-theme-dark, [data-ylf-editor-theme])`,
       ], semanticProfile, '  '),
+      ...glassFallbacks(['[data-ylf-editor-theme]', `[data-ylf-profile='editor']`]),
     ]),
   ].join('\n\n')}\n`
 }
@@ -767,6 +786,22 @@ function toDtcgTokens() {
     ]),
   )
 
+  const glass = {}
+  for (const [mode, values] of Object.entries(ylfGlass)) {
+    glass[mode] = {}
+    for (const [name, value] of Object.entries(values)) {
+      let type = 'color'
+      if (name.endsWith('-blur'))
+        type = 'other'
+      else if (name.endsWith('-shadow') || name.endsWith('-highlight'))
+        type = 'shadow'
+      const alias = value.match(/^var\(--ylf-(glass-[\w-]+)\)$/)
+      glass[mode][name] = wrap(type, alias
+        ? `{glass.${mode}.${alias[1]}}`
+        : value)
+    }
+  }
+
   const accent = {
     blue: {
       light: {
@@ -838,15 +873,7 @@ function toDtcgTokens() {
       light: mapGroup(ylfNeutrals.light, 'color'),
       dark: mapGroup(ylfNeutrals.dark, 'color'),
     },
-    glass: {
-      light: {
-        'glass-bg': wrap('color', ylfGlass.light['glass-bg']),
-        'glass-border': wrap('color', ylfGlass.light['glass-border']),
-        'glass-blur': wrap('other', ylfGlass.light['glass-blur']),
-        'overlay-blur': wrap('other', ylfGlass.light['overlay-blur']),
-      },
-      dark: mapGroup(ylfGlass.dark, 'color'),
-    },
+    glass,
     radius: mapGroup(ylfRadius, 'dimension'),
     shadow: {
       light: mapGroup(ylfShadow.light, 'shadow'),

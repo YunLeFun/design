@@ -26,6 +26,20 @@ import 'vitepress-theme-yunlefun/style.css'
 export default Theme
 ```
 
+## 工作台预览
+
+从 0.5.0 起，可在 `style.css` 之后导入 `vitepress-theme-yunlefun/workbench.css`。导航和桌面搜索自动使用共享材质。预览窗口只在顶栏启用模糊，内容面板保持实底。
+
+```html
+<section class="ylf-workbench ylf-workbench-window">
+  <header class="ylf-workbench-bar">
+    编辑预览
+    <span class="ylf-status-pill ylf-status-pill--draft">草稿</span>
+  </header>
+  <div class="ylf-workbench-stage">预览区</div>
+</section>
+```
+
 ## 站点配置
 
 `.vitepress/config.ts`：

@@ -79,8 +79,21 @@ export function presetYunlefun() {
           'backdrop-filter': 'var(--ylf-glass-blur)',
           '-webkit-backdrop-filter': 'var(--ylf-glass-blur)',
           'border': '1px solid var(--ylf-glass-border)',
+          'box-shadow': 'var(--ylf-glass-shadow)',
         },
       ],
+      ...['chrome', 'popover', 'hud'].map(role => [
+        `ylf-glass-${role}`,
+        {
+          'background': `var(--ylf-glass-${role}-bg)`,
+          '-webkit-backdrop-filter': `var(--ylf-glass-${role}-blur)`,
+          'backdrop-filter': `var(--ylf-glass-${role}-blur)`,
+          'box-shadow': role === 'chrome'
+            ? 'var(--ylf-glass-highlight)'
+            : 'var(--ylf-glass-shadow)',
+          ...role === 'hud' && { color: 'var(--ylf-glass-hud-text)' },
+        },
+      ]),
     ],
     theme: {
       colors: {
@@ -105,11 +118,13 @@ export function presetYunlefun() {
         warning: statusColors.warning,
         danger: statusColors.danger,
         info: statusColors.info,
+        draft: statusColors.draft,
         surface: {
           DEFAULT: 'var(--ylf-c-surface)',
           raised: 'var(--ylf-c-surface-raised)',
           inset: 'var(--ylf-c-surface-inset)',
           panel: 'var(--ylf-c-panel)',
+          stage: 'var(--ylf-c-stage)',
         },
         bg: {
           DEFAULT: 'var(--ylf-c-bg)',

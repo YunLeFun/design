@@ -27,7 +27,7 @@ export const ylfStatusMap = /** @type {const} */ ({
   info: 'cyan',
 })
 
-// Dedicated semantic status colors that stay distinct from category accents (e.g. danger vs coral events).
+// Dedicated semantic status colors that stay distinct from category accents (e.g. danger vs coral events, draft vs brand).
 export const ylfStatusColors = {
   danger: {
     light: {
@@ -42,9 +42,28 @@ export const ylfStatusColors = {
       text: '#fca5a5',
     },
   },
+  draft: {
+    light: {
+      base: '#6d4aff',
+      hover: '#5b37e8',
+      soft: '#f3f0ff',
+      text: '#5b37e8',
+      on: '#ffffff',
+    },
+    dark: {
+      soft: '#231b42',
+      text: '#c4b5fd',
+    },
+  },
 }
 
-export const ylfStatuses = /** @type {const} */ (['success', 'warning', 'danger', 'info'])
+export const ylfStatuses = /** @type {const} */ ([
+  'success',
+  'warning',
+  'danger',
+  'info',
+  'draft',
+])
 
 export const ylfProfiles = /** @type {const} */ (['consumer', 'admin', 'editor'])
 
@@ -167,6 +186,7 @@ export const ylfNeutrals = {
     'border-strong': '#cbd5e1',
     'border-control': '#cbd5e1',
     'border-indicator': '#7d8ca0',
+    'stage': '#0f172a',
     'overlay': 'rgba(13, 17, 32, 0.45)',
   },
   dark: {
@@ -188,6 +208,7 @@ export const ylfNeutrals = {
     'border-strong': '#36486a',
     'border-control': '#36486a',
     'border-indicator': '#64748b',
+    'stage': '#060a12',
     'overlay': 'rgba(2, 6, 15, 0.72)',
   },
 }
@@ -195,14 +216,41 @@ export const ylfNeutrals = {
 export const ylfGlass = {
   light: {
     'glass-bg': 'rgba(255, 255, 255, 0.82)',
+    'glass-chrome-bg': 'var(--ylf-glass-bg)',
+    'glass-popover-bg': 'rgba(255, 255, 255, 0.94)',
+    'glass-hud-bg': 'rgba(15, 23, 42, 0.88)',
+    'glass-hud-text': '#f8fafc',
     'glass-border': 'rgba(255, 255, 255, 0.7)',
+    'glass-highlight': 'inset 0 1px 0 rgba(255, 255, 255, 0.85)',
+    'glass-shadow': 'inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 8px 24px -12px rgba(15, 23, 42, 0.14)',
     'glass-blur': 'saturate(160%) blur(16px)',
+    'glass-chrome-blur': 'var(--ylf-glass-blur)',
+    'glass-popover-blur': 'saturate(140%) blur(20px)',
+    'glass-hud-blur': 'saturate(115%) blur(8px)',
     'overlay-blur': 'saturate(85%) blur(10px)',
   },
   dark: {
     'glass-bg': 'rgba(20, 29, 43, 0.9)',
+    'glass-chrome-bg': 'var(--ylf-glass-bg)',
+    'glass-popover-bg': 'rgba(20, 29, 43, 0.96)',
+    'glass-hud-bg': 'rgba(6, 10, 18, 0.92)',
     'glass-border': 'rgba(56, 172, 255, 0.18)',
+    'glass-highlight': 'inset 0 1px 0 rgba(186, 214, 255, 0.16)',
+    'glass-shadow': 'inset 0 1px 0 rgba(186, 214, 255, 0.16), 0 12px 32px -12px rgba(2, 6, 15, 0.55)',
   },
+}
+
+// Panels are slightly translucent. Use the opaque surface and keep HUD text on a dark stage.
+export const ylfOpaqueGlass = {
+  'glass-bg': 'var(--ylf-c-surface)',
+  'glass-chrome-bg': 'var(--ylf-c-surface)',
+  'glass-popover-bg': 'var(--ylf-c-surface)',
+  'glass-hud-bg': 'var(--ylf-c-stage)',
+  'glass-blur': 'none',
+  'glass-chrome-blur': 'none',
+  'glass-popover-blur': 'none',
+  'glass-hud-blur': 'none',
+  'overlay-blur': 'none',
 }
 
 export const ylfRadius = {
@@ -397,6 +445,7 @@ export const ylfCompat = {
     'c-warning': 'var(--ylf-status-warning-text)',
     'c-danger': 'var(--ylf-status-danger-text)',
     'c-info': 'var(--ylf-status-info-text)',
+    'c-draft': 'var(--ylf-status-draft-text)',
     'gradient-brand': 'linear-gradient(var(--ylf-c-brand), var(--ylf-c-brand))',
     'glow-aurora': 'var(--ylf-shadow-sm)',
     'glow-aurora-hover': 'var(--ylf-shadow-sm)',
@@ -635,6 +684,7 @@ export function buildThemeDerivedTokens(mode) {
   tokens['--ylf-c-text-on-accent'] = neutrals['text-on-accent']
   tokens['--ylf-c-bg-mute'] = neutrals['bg-mute']
   tokens['--ylf-c-panel'] = neutrals.panel
+  tokens['--ylf-c-stage'] = neutrals.stage
   tokens['--ylf-c-highlight'] = neutrals.highlight
   tokens['--ylf-c-edge'] = neutrals.edge
   tokens['--ylf-c-overlay'] = neutrals.overlay
@@ -642,7 +692,7 @@ export function buildThemeDerivedTokens(mode) {
   tokens['--ylf-ring-soft'] = 'color-mix(in srgb, var(--ylf-ring-color) 16%, transparent)'
   tokens['--ylf-shadow-focus'] = '0 0 0 3px var(--ylf-ring-soft)'
 
-  for (const key of ['glass-bg', 'glass-border'])
+  for (const key of Object.keys(ylfGlass.dark))
     tokens[`--ylf-${key}`] = ylfGlass[mode][key]
 
   for (const [key, value] of Object.entries(ylfShadow[mode]))

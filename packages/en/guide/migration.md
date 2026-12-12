@@ -12,6 +12,14 @@ The spacing and state rules validated on the main site now live in `YlfNavigatio
 
 After release, upgrade to a pinned package version, wrap existing `NuxtLink` instances with `YlfNavigationLink as-child`, replace the site-switch trigger, then remove local navigation CSS. Preserve routing, menu contents, authentication slots and drawer behavior. Recheck adjacent current/focus states, focus restoration, themes and mobile layout.
 
+## Floating controls and workbenches {#glass}
+
+Upgrade to `@yunlefun/ui@0.4.0`, `@yunlefun/vue@0.10.1` and `vitepress-theme-yunlefun@0.5.0` together. The existing `--ylf-glass-bg`, `--ylf-glass-blur` and UnoCSS `ylf-glass` remain available. Add `draft` to exhaustive `Record<YlfStatus, …>` mappings.
+
+Use `ylf-glass-chrome` for floating navigation, `ylf-glass-popover` for standalone menus and `ylf-glass-hud` for small controls over media. Each UnoCSS rule pairs the corresponding `--ylf-glass-<role>-bg` and `--ylf-glass-<role>-blur` tokens. Use `--ylf-glass-hud-text` over the dark HUD and `--ylf-c-stage` for the stage.
+
+Apply a single backdrop filter to the container, following [Apple’s layering guidance](https://developer.apple.com/videos/play/wwdc2025/219/). Keep text, lists and forms opaque. Reduced transparency, higher contrast, forced colors and browsers without filter support all select opaque backgrounds and disable blur. Reduced motion controls animations separately.
+
 ## Current status {#当前状态}
 
 | Scope                             | Status                                                                                              |

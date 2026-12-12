@@ -13,6 +13,7 @@
     --ylf-c-warning: var(--ylf-status-warning-text);
     --ylf-c-danger: var(--ylf-status-danger-text);
     --ylf-c-info: var(--ylf-status-info-text);
+    --ylf-c-draft: var(--ylf-status-draft-text);
     --ylf-aurora-sky: var(--ylf-accent-cyan);
     --ylf-aurora-iris: var(--ylf-accent-coral);
     --ylf-aurora-pink: var(--ylf-accent-pink);
@@ -35,6 +36,7 @@
     --ylf-c-warning: var(--ylf-status-warning-text);
     --ylf-c-danger: var(--ylf-status-danger-text);
     --ylf-c-info: var(--ylf-status-info-text);
+    --ylf-c-draft: var(--ylf-status-draft-text);
     --ylf-gradient-brand: linear-gradient(var(--ylf-c-brand), var(--ylf-c-brand));
     --ylf-glow-aurora: var(--ylf-shadow-sm);
     --ylf-glow-aurora-hover: var(--ylf-shadow-sm);

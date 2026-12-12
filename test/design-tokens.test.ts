@@ -152,7 +152,18 @@ describe('design token single source of truth', () => {
       'pink',
       'green',
     ])
-    expect(ylfStatuses).toEqual(['success', 'warning', 'danger', 'info'])
+    expect(ylfStatuses).toEqual([
+      'success',
+      'warning',
+      'danger',
+      'info',
+      'draft',
+    ])
+    expect(dtcg.status.draft.text.$value).toBe('#5b37e8')
+    expect(dtcg.neutral.light.stage.$value).toBe('#0f172a')
+    expect(dtcg.neutral.dark.stage.$value).toBe('#060a12')
+    expect(dtcg.glass.light['glass-highlight'].$type).toBe('shadow')
+    expect(dtcg.glass.dark['glass-shadow'].$type).toBe('shadow')
     expect(ylfProfiles).toEqual(['consumer', 'admin', 'editor'])
     expect(ylfTokens.light['--ylf-c-brand']).toBe('var(--ylf-palette-blue)')
     expect(ylfTokens.compat.dark['--ylf-c-primary']).toBe('var(--ylf-c-brand)')
@@ -169,6 +180,53 @@ describe('design token single source of truth', () => {
     expect(preset.theme.zIndex['ylf-modal']).toBe('var(--ylf-z-modal)')
     expect(preset.rules.some(([name]) => name === 'bg-brand-gradient')).toBe(true)
     expect(preset.rules.some(([name]) => name === 'bg-aurora')).toBe(false)
+  })
+
+  it('exports consistent glass roles across CSS, JSON and UnoCSS', async () => {
+    const { tokensJson } = await renderArtifacts()
+    const { glass } = JSON.parse(tokensJson)
+    const rules = Object.fromEntries(presetYunlefun().rules)
+    for (const role of ['chrome', 'popover', 'hud']) {
+      const prefix = `glass-${role}`
+      const rule = rules[`ylf-${prefix}`]
+      expect(rule.background).toBe(`var(--ylf-${prefix}-bg)`)
+      expect(rule['backdrop-filter']).toBe(`var(--ylf-${prefix}-blur)`)
+      expect(rule['-webkit-backdrop-filter']).toBe(rule['backdrop-filter'])
+      expect(glass.light[`${prefix}-blur`].$type).toBe('other')
+      for (const mode of ['light', 'dark'] as const) {
+        expect(glass[mode][`${prefix}-bg`].$type).toBe('color')
+        expect(ylfTokens[mode][`--ylf-${prefix}-bg`]).toBeDefined()
+      }
+    }
+    expect(glass.dark['glass-chrome-bg'].$value).toBe('{glass.dark.glass-bg}')
+    expect(rules['ylf-glass-hud'].color).toBe('var(--ylf-glass-hud-text)')
+  })
+
+  it('uses opaque surfaces and disables filters even inside independently themed profiles', async () => {
+    const { distFiles } = await renderArtifacts()
+    for (const file of ['index', 'tokens', 'admin', 'editor']) {
+      const css = distFiles[`dist/${file}.css`]
+      for (const condition of [
+        '@supports not',
+        'prefers-reduced-transparency:reduce',
+        'prefers-contrast:more',
+        'forced-colors:active',
+      ]) {
+        expect(css).toContain(condition)
+        const block = css.slice(css.indexOf(condition)).split('}')[0]
+        expect(block).toContain('--ylf-glass-chrome-bg:var(--ylf-c-surface)')
+        expect(block).toContain('--ylf-glass-popover-bg:var(--ylf-c-surface)')
+        expect(block).toContain('--ylf-glass-hud-bg:var(--ylf-c-stage)')
+        for (const key of [
+          'glass',
+          'overlay',
+          'glass-chrome',
+          'glass-popover',
+          'glass-hud',
+        ])
+          expect(block).toContain(`--ylf-${key}-blur:none`)
+      }
+    }
   })
 
   it('keeps the legacy SCSS entrypoint compilable for downstream Sass consumers', () => {

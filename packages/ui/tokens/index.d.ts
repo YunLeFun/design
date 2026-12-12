@@ -1,5 +1,5 @@
 export type YlfAccentTone = 'blue' | 'sun' | 'cyan' | 'coral' | 'pink' | 'green'
-export type YlfStatus = 'success' | 'warning' | 'danger' | 'info'
+export type YlfStatus = 'success' | 'warning' | 'danger' | 'info' | 'draft'
 export type YlfProfile = 'consumer' | 'admin' | 'editor'
 export type YlfCloudShape = 'billow' | 'heap' | 'bank' | 'puff' | 'wisp'
 
@@ -24,8 +24,8 @@ export declare const ylfTokens: {
     readonly light: Readonly<Record<'base' | 'hover' | 'soft' | 'text' | 'on', string>>
     readonly dark: Readonly<Record<'soft' | 'text', string>>
   }>>
-  readonly statusMap: Readonly<Record<Exclude<YlfStatus, 'danger'>, Exclude<YlfAccentTone, 'blue'>>>
-  readonly statusColors: Readonly<Record<'danger', {
+  readonly statusMap: Readonly<Record<Exclude<YlfStatus, 'danger' | 'draft'>, Exclude<YlfAccentTone, 'blue'>>>
+  readonly statusColors: Readonly<Record<'danger' | 'draft', {
     readonly light: Readonly<Record<'base' | 'hover' | 'soft' | 'text' | 'on', string>>
     readonly dark: Readonly<Record<'soft' | 'text', string>>
   }>>

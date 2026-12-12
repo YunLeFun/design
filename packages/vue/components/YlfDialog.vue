@@ -115,11 +115,9 @@ const descriptionProps = computed(() => hasDescription.value
   padding: 28px;
   transform: translate(-50%, -50%);
   border-radius: var(--ylf-panel-radius, var(--ylf-radius-lg, 20px));
-  background: var(--ylf-c-panel, var(--ylf-c-surface, #fff));
+  background: var(--ylf-c-surface, #fff);
   border: 1px solid var(--ylf-c-border, #e2e8f0);
   box-shadow: var(--ylf-shadow-panel, var(--ylf-shadow-lg, 0 22px 56px -14px rgba(15, 23, 42, 0.22)));
-  -webkit-backdrop-filter: var(--ylf-glass-blur, saturate(160%) blur(16px));
-  backdrop-filter: var(--ylf-glass-blur, saturate(160%) blur(16px));
 }
 
 .ylf-dialog__content[data-state='closed'] {

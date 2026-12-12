@@ -1,4 +1,4 @@
-/* Optional surfaces distilled from the Icons preview workbench. Import after style.css. */
+/* Optional workbench surfaces and chrome primitives shared by Icons, Studio, and tool docs. Import after style.css. */
 .ylf-workbench {
   --ylf-workbench-grid-size: 24px;
   --ylf-workbench-grid-line: color-mix(in srgb, var(--ylf-c-border-strong) 48%, transparent);
@@ -15,6 +15,34 @@
   border-radius: var(--ylf-radius);
   background-color: var(--ylf-c-surface);
   box-shadow: var(--ylf-shadow-control);
+}
+
+.ylf-workbench-window {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--ylf-c-border-strong);
+  border-radius: var(--ylf-radius-lg, 20px);
+  background-color: var(--ylf-c-surface);
+  box-shadow: var(--ylf-shadow-panel, var(--ylf-shadow-control));
+}
+
+.ylf-workbench-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--ylf-c-border);
+  background: var(--ylf-glass-chrome-bg);
+  backdrop-filter: var(--ylf-glass-chrome-blur);
+  -webkit-backdrop-filter: var(--ylf-glass-chrome-blur);
+  box-shadow: var(--ylf-glass-highlight);
+}
+
+.ylf-workbench-stage {
+  background-color: var(--ylf-c-stage);
+  color: var(--ylf-glass-hud-text);
 }
 
 .ylf-workbench-grid {
@@ -34,4 +62,54 @@
     transparent 0
   );
   background-size: var(--ylf-workbench-checker-size) var(--ylf-workbench-checker-size);
+}
+
+.ylf-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border: 1px solid transparent;
+  border-radius: var(--ylf-radius-pill, 999px);
+  font-family: var(--ylf-font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.ylf-status-pill--brand {
+  border-color: color-mix(in srgb, var(--ylf-c-brand) 30%, transparent);
+  background: var(--ylf-c-brand-soft);
+  color: var(--ylf-c-brand);
+}
+
+.ylf-status-pill--draft {
+  border-color: color-mix(in srgb, var(--ylf-status-draft-text) 30%, transparent);
+  background: var(--ylf-status-draft-soft);
+  color: var(--ylf-status-draft-text);
+}
+
+.ylf-status-pill--warning {
+  border-color: color-mix(in srgb, var(--ylf-status-warning-text) 30%, transparent);
+  background: var(--ylf-status-warning-soft);
+  color: var(--ylf-status-warning-text);
+}
+
+.ylf-status-pill--info {
+  border-color: color-mix(in srgb, var(--ylf-status-info-text) 30%, transparent);
+  background: var(--ylf-status-info-soft);
+  color: var(--ylf-status-info-text);
+}
+
+.ylf-status-pill--success {
+  border-color: color-mix(in srgb, var(--ylf-status-success-text) 30%, transparent);
+  background: var(--ylf-status-success-soft);
+  color: var(--ylf-status-success-text);
+}
+
+.ylf-status-pill--danger {
+  border-color: color-mix(in srgb, var(--ylf-status-danger-text) 30%, transparent);
+  background: var(--ylf-status-danger-soft);
+  color: var(--ylf-status-danger-text);
 }

@@ -546,6 +546,22 @@ describe.each([
   { name: 'light', tokens: light },
   { name: 'dark', tokens: dark },
 ])('$name color tokens', ({ tokens }) => {
+  it('keeps glass labels readable against the worst black or white backdrop', () => {
+    for (const role of ['chrome', 'popover', 'hud']) {
+      const rgba = color(tokens, `--ylf-glass-${role}-bg`).match(/[\d.]+/g)!.map(Number)
+      const hud = role === 'hud'
+      const backdrop = hud || tokens === dark
+        ? 255
+        : 0
+      const fill = rgba.slice(0, 3).map(channel => Math.round(channel * rgba[3] + backdrop * (1 - rgba[3])))
+      const background = `#${fill.map(channel => channel.toString(16).padStart(2, '0')).join('')}`
+      for (const text of hud
+        ? ['--ylf-glass-hud-text']
+        : ['--ylf-c-text', '--ylf-c-text-2'])
+        expect(contrast(color(tokens, text), background), `${text} on ${role}`).toBeGreaterThanOrEqual(4.5)
+    }
+  })
+
   it('keeps reading text readable across the surface hierarchy', () => {
     for (const background of [
       '--ylf-c-bg',
