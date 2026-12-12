@@ -17,10 +17,10 @@ Top-level Settings keeps a predictable section order ("overview at the top level
 
 ## Icon and row visual specification
 
-| Level | Component | Metrics | Semantics |
-| --- | --- | --- | --- |
-| Top-level entry | `SettingsIconBadge` | `29 × 29 pt` continuous rounded badge (`r = 7`), containing a `17 × 17 pt` solid `.fill` white SF Symbol, `12 pt` spacing | One focal symbol per badge with gradient semantic tint; label and optional subtitle top-align automatically at accessibility Dynamic Type sizes |
-| Child row | `SupportMenuLabel` | Frameless `20 pt` outlined SF Symbol or `24 × 24 pt` brand mark, `36 pt` minimum row height | Standard actions follow `.tint` / `.primary`, secondary subtitles use `.subheadline`, external links show trailing `arrow.up.right`, destructive actions use `.red` |
+| Level           | Component           | Metrics                                                                                                                   | Semantics                                                                                                                                                           |
+| --------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Top-level entry | `SettingsIconBadge` | `29 × 29 pt` continuous rounded badge (`r = 7`), containing a `17 × 17 pt` solid `.fill` white SF Symbol, `12 pt` spacing | One focal symbol per badge with gradient semantic tint; label and optional subtitle top-align automatically at accessibility Dynamic Type sizes                     |
+| Child row       | `SupportMenuLabel`  | Frameless `20 pt` outlined SF Symbol or `24 × 24 pt` brand mark, `36 pt` minimum row height                               | Standard actions follow `.tint` / `.primary`, secondary subtitles use `.subheadline`, external links show trailing `arrow.up.right`, destructive actions use `.red` |
 
 ## Unified YunLeFun account loop
 
