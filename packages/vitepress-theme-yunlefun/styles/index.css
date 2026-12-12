@@ -229,8 +229,9 @@ html {
 .VPDocAsideOutline .content {
   border-left-color: var(--ylf-c-border);
 }
-@media (min-width: 768px) {
-  .VPLocalSearchBox .shell {
+/* Match the VitePress dialog breakpoint and outrank its lazy-loaded scoped shell style. */
+@media (min-width: 48rem) {
+  :root .VPLocalSearchBox .shell {
     background: var(--ylf-glass-popover-bg);
     -webkit-backdrop-filter: var(--ylf-glass-popover-blur);
     backdrop-filter: var(--ylf-glass-popover-blur);

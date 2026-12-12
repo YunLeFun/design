@@ -8,7 +8,7 @@ outline: deep
 
 ## 悬浮控件与工作台 {#glass}
 
-一起升级 `@yunlefun/ui@0.4.0`、`@yunlefun/vue@0.10.1` 和 `vitepress-theme-yunlefun@0.5.1`。原有 `--ylf-glass-bg`、`--ylf-glass-blur` 和 UnoCSS 的 `ylf-glass` 继续可用。使用 `Record<YlfStatus, …>` 穷举状态的应用需要补充 `draft`。
+一起升级 `@yunlefun/ui@0.4.0`、`@yunlefun/vue@0.10.1` 和 `vitepress-theme-yunlefun@0.5.2`。原有 `--ylf-glass-bg`、`--ylf-glass-blur` 和 UnoCSS 的 `ylf-glass` 继续可用。使用 `Record<YlfStatus, …>` 穷举状态的应用需要补充 `draft`。
 
 | 位置                 | UnoCSS              | CSS 背景与滤镜                                                            |
 | -------------------- | ------------------- | ------------------------------------------------------------------------- |

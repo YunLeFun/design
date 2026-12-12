@@ -113,6 +113,12 @@ describe('shared VitePress theme config', () => {
     expect(css).toMatch(/\.dark \.ylf-home-sky__cloud \{[^}]*filter: drop-shadow/)
   })
 
+  it('keeps the desktop search background when VitePress loads its scoped styles on demand', async () => {
+    const css = await readFile(resolve(import.meta.dirname, '../packages/vitepress-theme-yunlefun/styles/index.css'), 'utf8')
+    // VitePress injects .shell[data-v-…] after the theme. An equally specific rule loses on first open.
+    expect(css).toMatch(/@media \(min-width: 48rem\)\s*\{\s*:root \.VPLocalSearchBox \.shell \{[^}]*background: var\(--ylf-glass-popover-bg\);[^}]*;\s*backdrop-filter: var\(--ylf-glass-popover-blur\);/)
+  })
+
   it('only switches the nav surface on scroll where VitePress fixes the nav', async () => {
     const styles = resolve(import.meta.dirname, '../packages/vitepress-theme-yunlefun/styles')
     const strip = (source: string) => source.replace(/\/\*[\s\S]*?\*\//g, '')

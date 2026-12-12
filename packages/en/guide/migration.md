@@ -14,7 +14,7 @@ After release, upgrade to a pinned package version, wrap existing `NuxtLink` ins
 
 ## Floating controls and workbenches {#glass}
 
-Upgrade to `@yunlefun/ui@0.4.0`, `@yunlefun/vue@0.10.1` and `vitepress-theme-yunlefun@0.5.1` together. The existing `--ylf-glass-bg`, `--ylf-glass-blur` and UnoCSS `ylf-glass` remain available. Add `draft` to exhaustive `Record<YlfStatus, …>` mappings.
+Upgrade to `@yunlefun/ui@0.4.0`, `@yunlefun/vue@0.10.1` and `vitepress-theme-yunlefun@0.5.2` together. The existing `--ylf-glass-bg`, `--ylf-glass-blur` and UnoCSS `ylf-glass` remain available. Add `draft` to exhaustive `Record<YlfStatus, …>` mappings.
 
 Use `ylf-glass-chrome` for floating navigation, `ylf-glass-popover` for standalone menus and `ylf-glass-hud` for small controls over media. Each UnoCSS rule pairs the corresponding `--ylf-glass-<role>-bg` and `--ylf-glass-<role>-blur` tokens. Use `--ylf-glass-hud-text` over the dark HUD and `--ylf-c-stage` for the stage.
 
