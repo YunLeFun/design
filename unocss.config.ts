@@ -2,7 +2,7 @@ import {
   defineConfig,
   presetAttributify,
   presetIcons,
-  presetUno,
+  presetWind4,
   transformerDirectives,
   transformerVariantGroup,
 } from 'unocss'
@@ -15,7 +15,9 @@ export default defineConfig({
     'bg-base': 'bg-white dark:bg-hex-1a1a1a',
   },
   presets: [
-    presetUno(),
+    presetWind4({
+      preflights: { reset: false },
+    }),
     presetAttributify(),
     presetIcons({
       scale: 1.2,

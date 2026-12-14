@@ -4,7 +4,7 @@ outline: deep
 
 # Registry 分发
 
-云乐坊 Registry 使用 `shadcn-vue` 的 schema 与 CLI，把需要业务方取得源码并继续修改的组件分发到真实 Vue 项目。稳定基础组件仍优先通过 npm 包统一维护，Registry 不会替代 `@yunlefun/vue`。
+云乐坊 Registry 遵循开放的 `shadcn-vue` Registry JSON schema，把需要业务方取得源码并继续修改的组件分发到真实 Vue 项目；除 `shadcn-vue` CLI 外，任意兼容该 schema 的客户端或下载脚本均可按 `files[].target` 与 `dependencies` 安装。稳定基础组件仍优先通过 npm 包统一维护，Registry 不会替代 `@yunlefun/vue`。
 
 当前基础链路已达到发布就绪状态：
 
@@ -23,14 +23,16 @@ outline: deep
 安装 Button：
 
 ```bash
-pnpm dlx shadcn-vue@2.8.2 add https://design.yunle.fun/r/ylf-button.json
+pnpm dlx shadcn-vue add https://design.yunle.fun/r/ylf-button.json
 ```
 
 安装 Dialog：
 
 ```bash
-pnpm dlx shadcn-vue@2.8.2 add https://design.yunle.fun/r/ylf-dialog.json
+pnpm dlx shadcn-vue add https://design.yunle.fun/r/ylf-dialog.json
 ```
+
+> 产物遵循开放的 shadcn Registry JSON 协议，除 `shadcn-vue` CLI 外，任意兼容该 schema 的通用 CLI（如 `shadcn`）、自定义 `fetch` 安装脚本或 AI 编码助手均可按 `files[].target` 与 `dependencies` 拉取写入。
 
 两个组件都会通过 `registryDependencies` 自动安装 `ylf-tokens`（零 Sass 原生 CSS）。在应用入口加载一次：
 
@@ -98,7 +100,7 @@ packages/vue/components/YlfDialog.vue ─────────→ ylf-dialog.
 
 ## 发布门槛
 
-1. `shadcn-vue 2.8.2` 能构建全部 item，并通过 schema 检查。
+1. `pnpm registry:build` 能从权威源码构建全部 item，且产物符合 shadcn Registry JSON schema。
 2. Button 与 Dialog 均可从 URL 独立安装到全新 Vue + Vite 项目。
 3. npm 依赖、共享 token、Portal、类型检查和生产构建全部通过。
 4. Dialog 始终具有可访问名称；缺少描述时不保留空的 `aria-describedby`。

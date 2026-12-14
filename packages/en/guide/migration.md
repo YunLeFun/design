@@ -6,6 +6,11 @@ outline: deep
 
 This page tracks migration from application specific styles to YunLeFun Design. System changes, npm publication, dependency upgrades and deployment are separate steps.
 
+## `@yunlefun/ui@0.5.0`: native UnoCSS Wind4 preset & font stack {#unocss-wind4}
+
+- **`@yunlefun/ui/unocss` converges on UnoCSS Wind4**: `presetYunlefun()` now emits Wind4 theme keys (`colors`, `radius`, `font`, `shadow`) and `z-ylf-*` rules directly, dropping legacy Wind3 keys (`borderRadius`, `fontFamily`, `boxShadow`, `zIndex`). Applications using `presetWind4()` can pass `presetYunlefun()` directly after upgrading to `@yunlefun/ui@^0.5.0` and delete any local Wind4 theme adapters. Radius classes use the canonical `rounded-ylf-2xs` / `xs` / `sm` / `rounded-ylf` / `lg` / `xl` / `pill` scale (no `rounded-ylf-md`).
+- **System Latin fonts first**: `--ylf-font-heading`, `--ylf-font-body`, and `--ylf-font-ui` order system Latin fonts (`-apple-system`, `BlinkMacSystemFont`, `'Segoe UI'`, `Roboto`) ahead of CJK fallbacks, with `system-ui` placed after `'Segoe UI'`.
+
 ## Site navigation extraction (2026-10-04) {#站点导航回流-2026-10-04}
 
 The spacing and state rules validated on the main site now live in `YlfNavigation`, `YlfNavigationLink` and `YlfNavigationTrigger`; see [Navigation](/en/vue/components/navigation/). This is new Design source, not a published npm release. The main site still uses its local implementation.

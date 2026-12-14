@@ -1,4 +1,4 @@
-import { ylfAccentTones, ylfStatuses, ylfZIndex } from './tokens/source.mjs'
+import { ylfAccentTones, ylfRadius, ylfStatuses, ylfZIndex } from './tokens/source.mjs'
 
 function accentColorEntry(tone) {
   return {
@@ -32,6 +32,36 @@ export function presetYunlefun() {
     statusColorEntry(status),
   ]))
   const zIndex = Object.fromEntries(Object.keys(ylfZIndex).map(key => [`ylf-${key}`, `var(--ylf-z-${key})`]))
+  const zIndexRules = Object.entries(zIndex).map(([name, value]) => [
+    `z-${name}`,
+    { 'z-index': value },
+  ])
+  const radius = Object.fromEntries(
+    Object.keys(ylfRadius).map(key => [
+      key === 'DEFAULT'
+        ? 'ylf'
+        : `ylf-${key}`,
+      key === 'DEFAULT'
+        ? 'var(--ylf-radius)'
+        : `var(--ylf-radius-${key})`,
+    ]),
+  )
+  const font = {
+    mono: 'var(--ylf-font-mono)',
+    display: 'var(--ylf-font-display)',
+    wordmark: 'var(--ylf-font-wordmark)',
+    heading: 'var(--ylf-font-heading)',
+    body: 'var(--ylf-font-body)',
+    ui: 'var(--ylf-font-ui)',
+  }
+  const shadow = {
+    'soft-sm': 'var(--ylf-shadow-sm)',
+    'soft': 'var(--ylf-shadow)',
+    'soft-lg': 'var(--ylf-shadow-lg)',
+    'control': 'var(--ylf-shadow-control)',
+    'focus': 'var(--ylf-shadow-focus)',
+    'panel': 'var(--ylf-shadow-panel)',
+  }
 
   return {
     name: 'unocss-preset-yunlefun',
@@ -48,30 +78,7 @@ export function presetYunlefun() {
         'bg-spectrum',
         { 'background-image': 'linear-gradient(90deg, var(--ylf-spectrum-stops))' },
       ],
-      [
-        'shadow-soft-sm',
-        { 'box-shadow': 'var(--ylf-shadow-sm)' },
-      ],
-      [
-        'shadow-soft',
-        { 'box-shadow': 'var(--ylf-shadow)' },
-      ],
-      [
-        'shadow-soft-lg',
-        { 'box-shadow': 'var(--ylf-shadow-lg)' },
-      ],
-      [
-        'shadow-control',
-        { 'box-shadow': 'var(--ylf-shadow-control)' },
-      ],
-      [
-        'shadow-focus',
-        { 'box-shadow': 'var(--ylf-shadow-focus)' },
-      ],
-      [
-        'shadow-panel',
-        { 'box-shadow': 'var(--ylf-shadow-panel)' },
-      ],
+      ...zIndexRules,
       [
         'ylf-glass',
         {
@@ -145,24 +152,9 @@ export function presetYunlefun() {
           edge: 'var(--ylf-c-edge)',
         },
       },
-      borderRadius: {
-        'ylf-2xs': 'var(--ylf-radius-2xs)',
-        'ylf-xs': 'var(--ylf-radius-xs)',
-        'ylf-sm': 'var(--ylf-radius-sm)',
-        'ylf': 'var(--ylf-radius)',
-        'ylf-lg': 'var(--ylf-radius-lg)',
-        'ylf-xl': 'var(--ylf-radius-xl)',
-        'ylf-pill': 'var(--ylf-radius-pill)',
-      },
-      fontFamily: {
-        mono: 'var(--ylf-font-mono)',
-        display: 'var(--ylf-font-display)',
-        wordmark: 'var(--ylf-font-wordmark)',
-        heading: 'var(--ylf-font-heading)',
-        body: 'var(--ylf-font-body)',
-        ui: 'var(--ylf-font-ui)',
-      },
-      zIndex,
+      radius,
+      font,
+      shadow,
     },
   }
 }

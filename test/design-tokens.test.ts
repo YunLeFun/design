@@ -1,8 +1,9 @@
 import type { Preset } from 'unocss'
-import type { Theme } from 'unocss/preset-uno'
+import type { Theme } from 'unocss/preset-wind4'
 import { access, readdir, readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { compile } from 'sass'
+import { createGenerator, presetWind4 } from 'unocss'
 import { describe, expect, it } from 'vitest'
 import { renderArtifacts } from '../packages/ui/scripts/build.mjs'
 import {
@@ -175,11 +176,38 @@ describe('design token single source of truth', () => {
     expect(preset.theme.colors.primary).toBe('var(--ylf-c-brand)')
     expect((preset.theme.colors.danger as Record<string, string>).DEFAULT).toBe('var(--ylf-status-danger-text)')
     expect((preset.theme.colors.danger as Record<string, string>).base).toBe('var(--ylf-status-danger)')
-    expect(preset.theme.fontFamily.mono).toBe('var(--ylf-font-mono)')
-    expect(preset.theme.borderRadius['ylf-xs']).toBe('var(--ylf-radius-xs)')
-    expect(preset.theme.zIndex['ylf-modal']).toBe('var(--ylf-z-modal)')
+    expect(preset.theme.font.mono).toBe('var(--ylf-font-mono)')
+    expect(preset.theme.radius['ylf-xs']).toBe('var(--ylf-radius-xs)')
+    expect(preset.rules.some(([name]) => name === 'z-ylf-modal')).toBe(true)
     expect(preset.rules.some(([name]) => name === 'bg-brand-gradient')).toBe(true)
     expect(preset.rules.some(([name]) => name === 'bg-aurora')).toBe(false)
+    expect('ylf-md' in preset.theme.radius).toBe(false)
+  })
+
+  it('supports UnoCSS Wind4 preset natively without adapters', async () => {
+    const sample = 'rounded-ylf rounded-ylf-sm rounded-ylf-lg rounded-ylf-pill font-heading shadow-panel ring-1 z-ylf-modal'
+    const uno = await createGenerator({
+      presets: [
+        presetWind4({
+          preflights: { reset: false },
+        }),
+        presetYunlefun(),
+      ],
+    })
+    const { css } = await uno.generate(sample, { preflights: true })
+    expect(css).toContain('.rounded-ylf')
+    expect(css).toContain('.rounded-ylf-sm')
+    expect(css).toContain('.rounded-ylf-lg')
+    expect(css).toContain('.rounded-ylf-pill')
+    expect(css).toContain('.font-heading')
+    expect(css).toContain('.shadow-panel')
+    expect(css).toContain('.ring-1')
+    expect(css).toContain('.z-ylf-modal')
+    expect(css).toContain('--ylf-shadow-panel')
+    expect(css).toContain('z-index:var(--ylf-z-modal)')
+
+    const invalid = await uno.generate('rounded-ylf-md', { preflights: false })
+    expect(invalid.css).not.toContain('.rounded-ylf-md')
   })
 
   it('exports consistent glass roles across CSS, JSON and UnoCSS', async () => {
@@ -234,6 +262,26 @@ describe('design token single source of truth', () => {
     expect(result.css).toContain('--ylf-c-brand')
     expect(result.css).toContain('--ylf-c-primary')
     expect(result.css).toContain('--ylf-z-modal')
+  })
+
+  it('orders system Latin fonts ahead of CJK fallbacks and places system-ui after Segoe UI', () => {
+    for (const token of ['--ylf-font-body', '--ylf-font-heading', '--ylf-font-ui'] as const) {
+      const value = ylfTokens.light[token]
+      expect(value).toBeDefined()
+      const appleIdx = value.indexOf('-apple-system')
+      const segoeIdx = value.indexOf('\'Segoe UI\'')
+      const robotoIdx = value.indexOf('Roboto')
+      const pingFangIdx = value.indexOf('\'PingFang SC\'')
+      const yaHeiIdx = value.indexOf('\'Microsoft YaHei\'')
+      const systemUiIdx = value.indexOf('system-ui')
+
+      expect(appleIdx).toBeGreaterThanOrEqual(0)
+      expect(segoeIdx).toBeGreaterThan(appleIdx)
+      expect(robotoIdx).toBeGreaterThan(segoeIdx)
+      expect(pingFangIdx).toBeGreaterThan(robotoIdx)
+      expect(yaHeiIdx).toBeGreaterThan(pingFangIdx)
+      expect(systemUiIdx).toBeGreaterThan(segoeIdx)
+    }
   })
 })
 

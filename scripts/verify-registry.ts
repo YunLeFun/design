@@ -3,7 +3,7 @@ import { execFile } from 'node:child_process'
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { createServer } from 'node:http'
 import { tmpdir } from 'node:os'
-import { dirname, resolve } from 'node:path'
+import { dirname, relative, resolve } from 'node:path'
 import process from 'node:process'
 import { fileURLToPath } from 'node:url'
 import { promisify } from 'node:util'
@@ -13,9 +13,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const pnpm = process.platform === 'win32'
   ? 'pnpm.cmd'
   : 'pnpm'
-const shadcnVue = resolve(root, `node_modules/.bin/shadcn-vue${process.platform === 'win32'
-  ? '.cmd'
-  : ''}`)
+const REGISTRY_ITEM_SCHEMA = 'https://shadcn-vue.com/schema/registry-item.json'
 const publicRegistryBaseUrl = 'https://design.yunle.fun/r'
 const legacyRemoteRegistryUrl = process.env.YLF_REGISTRY_URL
 const remoteRegistryBaseUrl = process.env.YLF_REGISTRY_BASE_URL
@@ -66,9 +64,6 @@ const payloadEntries = await Promise.all(
   ] as const),
 )
 const registryPayloads = new Map(payloadEntries)
-// Button and Dialog use inline SVG, so no external icon mapping is needed.
-// Keep local URL installation independent of shadcn's icon registry availability.
-registryPayloads.set('/r/icons/index.json', '{}')
 let localRegistryBaseUrl: string | undefined
 
 const server = remoteRegistryBaseUrl
@@ -137,6 +132,53 @@ createApp(App).mount('#app')
   },
 ]
 
+async function installRegistryItem(
+  url: string,
+  consumerDir: string,
+  visited = new Set<string>(),
+  dependencies = new Set<string>(),
+  installDependencies = true,
+) {
+  if (visited.has(url))
+    return
+  visited.add(url)
+
+  const response = await fetch(url)
+  if (!response.ok)
+    throw new Error(`Failed to fetch registry item ${url}: HTTP ${response.status}`)
+
+  const payload = await response.json() as {
+    $schema?: string
+    dependencies?: string[]
+    registryDependencies?: string[]
+    files?: Array<{ target?: string, content?: string }>
+  }
+  if (payload.$schema !== REGISTRY_ITEM_SCHEMA || !Array.isArray(payload.files))
+    throw new Error(`Invalid registry item payload from ${url}`)
+
+  for (const dependencyUrl of payload.registryDependencies ?? [])
+    await installRegistryItem(dependencyUrl, consumerDir, visited, dependencies, false)
+
+  for (const file of payload.files) {
+    if (typeof file.target !== 'string' || !file.target.startsWith('~/') || typeof file.content !== 'string')
+      throw new Error(`Invalid file entry in registry item ${url}`)
+
+    const destination = resolve(consumerDir, file.target.slice(2))
+    const rel = relative(consumerDir, destination)
+    if (rel.startsWith('..') || resolve(consumerDir, rel) !== destination)
+      throw new Error(`Refusing to write outside consumer directory: ${file.target}`)
+
+    await mkdir(dirname(destination), { recursive: true })
+    await writeFile(destination, file.content, 'utf8')
+  }
+
+  for (const dependency of payload.dependencies ?? [])
+    dependencies.add(dependency)
+
+  if (installDependencies && dependencies.size > 0)
+    await run(pnpm, ['add', ...dependencies], consumerDir)
+}
+
 try {
   if (server) {
     await new Promise<void>(resolveListening => server.listen(0, '127.0.0.1', resolveListening))
@@ -164,13 +206,13 @@ try {
             build: 'vue-tsc --noEmit && vite build',
           },
           dependencies: {
-            vue: '^3.5.46',
+            vue: '^3.5.47',
           },
           devDependencies: {
-            '@vitejs/plugin-vue': '^6.0.11',
+            '@vitejs/plugin-vue': '^6.1.1',
             'typescript': '6.0.3',
-            'vite': '^8.3.8',
-            'vue-tsc': '^3.3.14',
+            'vite': '^8.4.3',
+            'vue-tsc': '^3.4.1',
           },
         }, null, 2)}\n`),
         writeFile(resolve(consumer, 'index.html'), '<div id="app"></div><script type="module" src="/src/main.ts"></script>\n'),
@@ -203,9 +245,7 @@ export default defineConfig({ plugins: [vue()] })
       ])
 
       await run(pnpm, ['install'], consumer)
-      await run(shadcnVue, ['add', `${registryBaseUrl}/${registryFiles[definition.item]}`, '--yes'], consumer, localRegistryBaseUrl
-        ? { REGISTRY_URL: localRegistryBaseUrl }
-        : {})
+      await installRegistryItem(`${registryBaseUrl}/${registryFiles[definition.item]}`, consumer)
       await run(pnpm, ['build'], consumer)
 
       const installedComponent = await readFile(resolve(consumer, 'src/components/ui', definition.componentFile), 'utf8')

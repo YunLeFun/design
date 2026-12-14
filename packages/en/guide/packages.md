@@ -42,7 +42,7 @@ For SCSS, install `sass` and use `@use '@yunlefun/ui/styles'`. CSS and SCSS are 
 
 The base entry only loads tokens. Opt into `@yunlefun/ui/styles/fonts` for brand display fonts, or host fonts yourself. See [Typography](/en/guide/typography).
 
-`@yunlefun/ui/tokens.json` already exports W3C Design Tokens, while `@yunlefun/ui/tokens` and `@yunlefun/ui/unocss` share those exact definitions with JS/TS and UnoCSS toolchains without duplicating token tables.
+`@yunlefun/ui/tokens.json` already exports W3C Design Tokens, while `@yunlefun/ui/tokens` and `@yunlefun/ui/unocss` share those exact definitions with JS/TS and UnoCSS toolchains without duplicating token tables. `presetYunlefun()` targets UnoCSS Wind4 (`presetWind4`) natively, exposing `colors`, `radius` (`rounded-ylf-2xs` / `rounded-ylf-xs` / `rounded-ylf-sm` / `rounded-ylf` / `rounded-ylf-lg` / `rounded-ylf-xl` / `rounded-ylf-pill`, with no `ylf-md`), `font`, `shadow`, and `z-ylf-*` rules.
 
 ## `@yunlefun/vue`: Vue implementation {#yunlefun-vue-vue-组件实现}
 

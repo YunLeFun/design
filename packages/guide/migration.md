@@ -6,6 +6,11 @@ outline: deep
 
 本页跟踪从各应用自有样式迁移到云乐坊设计系统的边界。设计系统更新、npm 发布、应用升级和线上部署是不同步骤。
 
+## `@yunlefun/ui@0.5.0`：UnoCSS Wind4 原生预设与字体栈 {#unocss-wind4}
+
+- **`@yunlefun/ui/unocss` 原生收敛为 UnoCSS Wind4**：`presetYunlefun()` 直接输出 Wind4 主题键（`colors`、`radius`、`font`、`shadow`）与 `z-ylf-*` 规则，移除 Wind3 旧键（`borderRadius`、`fontFamily`、`boxShadow`、`zIndex`）。使用 `presetWind4()` 的消费项目升级到 `@yunlefun/ui@^0.5.0` 后，可直接传 `presetYunlefun()` 并删除本地 Wind4 兼容适配层；圆角统一使用唯一规范名 `rounded-ylf-2xs` / `xs` / `sm` / `rounded-ylf` / `lg` / `xl` / `pill`（无 `rounded-ylf-md`）。
+- **系统拉丁字体优先**：`--ylf-font-heading`、`--ylf-font-body` 与 `--ylf-font-ui` 调整为系统拉丁字体（`-apple-system`、`BlinkMacSystemFont`、`'Segoe UI'`、`Roboto`）优先于 CJK 回退字体，并将 `system-ui` 置于 `'Segoe UI'` 之后。
+
 ## 悬浮控件与工作台 {#glass}
 
 一起升级 `@yunlefun/ui@0.4.0`、`@yunlefun/vue@0.10.1` 和 `vitepress-theme-yunlefun@0.5.2`。原有 `--ylf-glass-bg`、`--ylf-glass-blur` 和 UnoCSS 的 `ylf-glass` 继续可用。使用 `Record<YlfStatus, …>` 穷举状态的应用需要补充 `draft`。

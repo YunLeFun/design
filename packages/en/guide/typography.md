@@ -15,12 +15,12 @@ Font roles are part of [Visual foundations](/en/guide/foundations). The main sit
 
 Maintained in [`tokens/source.mjs`](https://github.com/YunLeFun/design/blob/main/packages/ui/tokens/source.mjs) (built into CSS, SCSS, and `@yunlefun/ui/tokens`), consumed as `var(--ylf-font-*)`:
 
-| Token                 | Role                      | Description                                      |
-| --------------------- | ------------------------- | ------------------------------------------------ |
-| `--ylf-font-display`  | Brand display             | Baloo 2 + ZCOOL KuaiLe; opt in to webfonts       |
-| `--ylf-font-wordmark` | Brand name such as 云乐坊 | Currently matches display, independently tunable |
-| `--ylf-font-heading`  | Product headings          | System rounded sans serif; zero download         |
-| `--ylf-font-body`     | Body / UI                 | Inter + system Chinese; no webfont loading       |
+| Token                 | Role                      | Description                                               |
+| --------------------- | ------------------------- | --------------------------------------------------------- |
+| `--ylf-font-display`  | Brand display             | Baloo 2 + ZCOOL KuaiLe; opt in to webfonts                |
+| `--ylf-font-wordmark` | Brand name such as 云乐坊 | Currently matches display, independently tunable          |
+| `--ylf-font-heading`  | Product headings          | System rounded sans serif; zero download                  |
+| `--ylf-font-body`     | Body / UI                 | Inter + system Latin + system Chinese; no webfont loading |
 
 ## Why ZCOOL KuaiLe? {#为什么是-zcool-kuaile}
 
@@ -56,8 +56,10 @@ For each character, browsers choose the first family containing that glyph:
   'Hiragino Sans GB',
   'Microsoft YaHei', '微软雅黑', 'Source Han Sans SC', sans-serif;
 
-// Body / UI: no webfont loading
---ylf-font-body: 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
+// Body / UI: no webfont loading; system Latin precedes CJK fallback so Latin glyphs and password bullets stay crisp
+--ylf-font-body:
+  'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei',
+  system-ui, sans-serif;
 ```
 
 “YunLeFun” uses Baloo 2, “云乐坊” uses ZCOOL KuaiLe, and body text uses system fonts in both languages.

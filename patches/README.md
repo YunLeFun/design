@@ -11,6 +11,4 @@
 
 原始 `pnpm audit` 按已发布版本判断，可能报告上表中的漏洞。上游发布修复版后，应更新版本、移除对应补丁及 `scripts/audit-dependencies.mjs` 中的映射，并运行完整验收。
 
-`shadcn-vue@2.8.2` 的兼容补丁让 Registry 工具使用修复后的 Zod 4。它保留配置覆盖的可选字段，并使用 Zod 4 的错误和 JSON Schema 接口。上游支持 Zod 4 后可移除补丁。
-
 工具链使用 pnpm 12，CI 使用 Node 24 LTS 和 Corepack 0.36；TypeScript 升级到 6.0.3。TypeScript 7 尚无 Vue 类型检查和声明生成所需的兼容编译器 API，因此暂不采用。Nuxt 的 `cssnano` 暂定为仍具分阶段发布审批的 8.0.10，保持仓库的 `trustPolicy: no-downgrade`。

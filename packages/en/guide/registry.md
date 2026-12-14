@@ -4,7 +4,7 @@ outline: deep
 
 # Registry distribution {#registry-分发}
 
-YunLeFun Registry uses the shadcn-vue schema and CLI to distribute editable source to Vue applications. Stable foundations remain centrally maintained through npm; Registry complements `@yunlefun/vue`.
+YunLeFun Registry follows the open shadcn-vue Registry JSON schema to distribute editable source to Vue applications; besides the `shadcn-vue` CLI, any schema-compatible client or download script can install items from `files[].target` and `dependencies`. Stable foundations remain centrally maintained through npm; Registry complements `@yunlefun/vue`.
 
 The basic pipeline is ready for release:
 
@@ -23,14 +23,16 @@ The new `ylf-agent` item includes `YlfAgentStatus`, `YlfAgentCard`, `YlfAgentTas
 Install Button:
 
 ```bash
-pnpm dlx shadcn-vue@2.8.2 add https://design.yunle.fun/r/ylf-button.json
+pnpm dlx shadcn-vue add https://design.yunle.fun/r/ylf-button.json
 ```
 
 Install Dialog:
 
 ```bash
-pnpm dlx shadcn-vue@2.8.2 add https://design.yunle.fun/r/ylf-dialog.json
+pnpm dlx shadcn-vue add https://design.yunle.fun/r/ylf-dialog.json
 ```
+
+> Output follows the open shadcn Registry JSON specification: besides the `shadcn-vue` CLI, any schema-compatible CLI (such as `shadcn`), custom `fetch` installer, or AI coding assistant can fetch and write `files[].target` with `dependencies`.
 
 Both install `ylf-tokens` (zero-Sass native CSS) through `registryDependencies`. Load it once:
 
@@ -97,7 +99,7 @@ Button and Dialog reuse remote tokens through `registryDependencies`. They do no
 
 ## Release criteria {#发布门槛}
 
-1. shadcn-vue 2.8.2 builds every item and passes schema checks.
+1. `pnpm registry:build` builds every item from authoritative source and outputs valid shadcn Registry JSON schemas.
 2. Button and Dialog install independently by URL into fresh Vue + Vite projects.
 3. Dependencies, tokens, Portal, type checks and production builds pass.
 4. Dialogs retain accessible names and omit empty `aria-describedby` when no description exists.

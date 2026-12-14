@@ -290,9 +290,9 @@ export const ylfTypography = {
   fontFamily: {
     display: `'Baloo 2', 'ZCOOL KuaiLe', ui-rounded, 'Hiragino Maru Gothic ProN', 'Hiragino Maru Gothic Pro', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', '微软雅黑', 'Source Han Sans SC', sans-serif`,
     wordmark: 'var(--ylf-font-display)',
-    heading: `ui-rounded, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', '微软雅黑', 'Source Han Sans SC', system-ui, sans-serif`,
-    body: `'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif`,
-    ui: `-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif`,
+    heading: `ui-rounded, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', '微软雅黑', 'Source Han Sans SC', system-ui, sans-serif`,
+    body: `'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif`,
+    ui: `-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif`,
     mono: `'SFMono-Regular', Consolas, 'Liberation Mono', monospace`,
   },
   fontSize: {
@@ -461,7 +461,7 @@ export const ylfCompat = {
 export const ylfProfileTokens = {
   admin: {
     base: {
-      'font': 'var(--ylf-font-ui, -apple-system, BlinkMacSystemFont, \'Segoe UI\', \'PingFang SC\', \'Hiragino Sans GB\', \'Microsoft YaHei\', system-ui, sans-serif)',
+      'font': 'var(--ylf-font-ui, -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, \'PingFang SC\', \'Hiragino Sans GB\', \'Microsoft YaHei\', system-ui, sans-serif)',
       'control-sm': '28px',
       'control': '32px',
       'control-lg': '40px',
@@ -503,7 +503,7 @@ export const ylfProfileTokens = {
   },
   editor: {
     base: {
-      'font': 'var(--ylf-font-ui, -apple-system, BlinkMacSystemFont, \'Segoe UI\', \'PingFang SC\', \'Hiragino Sans GB\', \'Microsoft YaHei\', system-ui, sans-serif)',
+      'font': 'var(--ylf-font-ui, -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, \'PingFang SC\', \'Hiragino Sans GB\', \'Microsoft YaHei\', system-ui, sans-serif)',
       'text': '12px',
       'caption': '11px',
       'control-sm': '24px',

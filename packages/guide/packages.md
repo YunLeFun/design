@@ -42,7 +42,7 @@ import '@yunlefun/ui/patterns.css'
 
 基础入口只加载 token。需要品牌展示字体时再选择 `@yunlefun/ui/styles/fonts` 或自行托管字体；字体角色和加载方式见[字体规范](/guide/typography)。
 
-目前 `@yunlefun/ui/tokens.json` 已随构建输出标准的 W3C Design Tokens 格式，`@yunlefun/ui/tokens` 与 `@yunlefun/ui/unocss` 可直接在 UnoCSS 或多端工具链中消费，无需重复维护一份副本。
+目前 `@yunlefun/ui/tokens.json` 已随构建输出标准的 W3C Design Tokens 格式，`@yunlefun/ui/tokens` 与 `@yunlefun/ui/unocss` 可直接在 UnoCSS 或多端工具链中消费，无需重复维护一份副本。其中 `presetYunlefun()` 原生面向 UnoCSS Wind4（`presetWind4`），直接输出 `colors`、`radius`（`rounded-ylf-2xs` / `rounded-ylf-xs` / `rounded-ylf-sm` / `rounded-ylf` / `rounded-ylf-lg` / `rounded-ylf-xl` / `rounded-ylf-pill`，无 `ylf-md`）、`font`、`shadow` 与 `z-ylf-*` 层级规则。
 
 ## `@yunlefun/vue`：Vue 组件实现
 

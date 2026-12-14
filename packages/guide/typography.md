@@ -16,7 +16,7 @@
 | `--ylf-font-display`  | 品牌展示               | 圆体：Baloo 2 + ZCOOL KuaiLe，需要按需加载 webfont              |
 | `--ylf-font-wordmark` | 品牌字（如「云乐坊」） | 当前等同 `--ylf-font-display`，独立 token 便于单独调校字重/字距 |
 | `--ylf-font-heading`  | 产品标题               | 系统圆润无衬线，用于页面、区块和卡片标题，**零下载**            |
-| `--ylf-font-body`     | 正文 / UI              | Inter + 系统中文，**不加载任何 webfont**                        |
+| `--ylf-font-body`     | 正文 / UI              | Inter + 系统西文 + 系统中文，**不加载任何 webfont**             |
 
 ## 为什么是 ZCOOL KuaiLe？
 
@@ -52,8 +52,10 @@
   'Hiragino Sans GB',
   'Microsoft YaHei', '微软雅黑', 'Source Han Sans SC', sans-serif;
 
-// 正文 / UI —— 不触发任何 webfont
---ylf-font-body: 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
+// 正文 / UI —— 不触发任何 webfont；系统西文须排在中文字体前，避免拉丁字符与密码圆点落入中文字形
+--ylf-font-body:
+  'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei',
+  system-ui, sans-serif;
 ```
 
 于是「YunLeFun」走 Baloo 2、「云乐坊」走 ZCOOL KuaiLe，正文中英文都走系统字体。

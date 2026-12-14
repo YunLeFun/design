@@ -7,9 +7,9 @@ export interface YunlefunPreset {
   rules: Array<[string, Record<string, string>]>
   theme: {
     colors: YunlefunThemeColors
-    borderRadius: Record<string, string>
-    fontFamily: Record<string, string>
-    zIndex: Record<string, string>
+    radius: Record<string, string>
+    font: Record<string, string>
+    shadow: Record<string, string>
   }
 }
 

@@ -162,12 +162,14 @@
       'Hiragino Sans GB', 'Microsoft YaHei', '微软雅黑', 'Source Han Sans SC', sans-serif;
     --ylf-font-wordmark: var(--ylf-font-display);
     --ylf-font-heading:
-      ui-rounded, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', '微软雅黑', 'Source Han Sans SC', system-ui,
-      sans-serif;
-    --ylf-font-body: 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
+      ui-rounded, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'PingFang SC', 'Hiragino Sans GB',
+      'Microsoft YaHei', '微软雅黑', 'Source Han Sans SC', system-ui, sans-serif;
+    --ylf-font-body:
+      'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'PingFang SC', 'Hiragino Sans GB',
+      'Microsoft YaHei', system-ui, sans-serif;
     --ylf-font-ui:
-      -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui,
-      sans-serif;
+      -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei',
+      system-ui, sans-serif;
     --ylf-font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
     --ylf-text-2xs: 0.6875rem;
     --ylf-text-xs: 0.75rem;
