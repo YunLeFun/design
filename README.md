@@ -18,14 +18,14 @@
 
 ## 子包与目录
 
-| 包或目录             | 作用                                | 状态                                    |
-| -------------------- | ----------------------------------- | --------------------------------------- |
-| `@yunlefun/ui`       | 与 Vue 无关的 CSS / SCSS 和设计变量 | 共享样式包                              |
-| `@yunlefun/vue`      | `Ylf*` Vue 组件与 Nuxt 接入         | 共享组件包                              |
-| `@yunlefun/ui-utils` | DOM 工具，目前主要是元素预览        | 实验性源码，发布入口尚未完善            |
-| `@yunlefun/metadata` | 生成组件索引，支持文档导航和构建    | 源码公开，不发布到 npm                  |
-| `packages/css`       | 动画等样式示例                      | 普通目录，不是 npm 包                   |
-| Registry             | 从共享源码生成可复制条目            | 分发渠道，目前有 tokens、Button、Dialog |
+| 包或目录             | 作用                             | 状态                                             |
+| -------------------- | -------------------------------- | ------------------------------------------------ |
+| `@yunlefun/ui`       | CSS / SCSS、设计变量和云应用导航 | [样式与可选的 Vue 导航](./packages/ui/README.md) |
+| `@yunlefun/vue`      | `Ylf*` Vue 组件与 Nuxt 接入      | 共享组件包                                       |
+| `@yunlefun/ui-utils` | DOM 工具，目前主要是元素预览     | 实验性源码，发布入口尚未完善                     |
+| `@yunlefun/metadata` | 生成组件索引，支持文档导航和构建 | 源码公开，不发布到 npm                           |
+| `packages/css`       | 动画等样式示例                   | 普通目录，不是 npm 包                            |
+| Registry             | 从共享源码生成可复制条目         | 分发渠道，目前有 tokens、Button、Dialog          |
 
 `@yunlefun/design-monorepo` 设置了 `private: true` 以防止误发到 npm；这不限制仓库源码的 MIT 开源许可。源码中的新主题需要经过包发布和应用升级后才会进入业务站点。
 

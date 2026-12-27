@@ -37,7 +37,6 @@ minimumReleaseAgeExclude:
 
 trustPolicy: no-downgrade
 trustPolicyExclude:
-  - semver@6.3.1
   - undici-types@6.21.0
 
 strictPeerDependencies: false
@@ -64,6 +63,7 @@ overrides:
   brace-expansion@5: 5.0.12
   browserslist: 4.29.6
   cross-spawn@<7.1.0: 7.1.2
+  css-select@6: 7.0.0
   css-what@<8.1.0: 8.1.0
   devalue: 6.0.3
   electron-to-chromium: 1.5.492

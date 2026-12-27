@@ -32,12 +32,15 @@ try {
     dependencies: { '@yunlefun/ui': `file:./${archive}` },
   }))
   await run('pnpm', ['install', '--offline', '--ignore-scripts'], consumer)
-  const sassInstalled = await access(resolve(consumer, 'node_modules/sass')).then(() => true, () => false)
-  if (sassInstalled)
-    throw new Error('CSS-only consumers must not require Sass.')
+  for (const name of ['sass', 'vue', 'vue-router']) {
+    const installed = await access(resolve(consumer, 'node_modules', name)).then(() => true, () => false)
+    if (installed)
+      throw new Error(`CSS-only consumers must not require ${name}.`)
+  }
   await writeFile(resolve(consumer, 'index.html'), '<main class="ylf-theme-dark ylf-pattern-grid" data-ylf-tone="pink" data-ylf-profile="admin">共享设计基础</main><script type="module" src="/main.js"></script>')
   await writeFile(resolve(consumer, 'main.js'), [
     'import \'@yunlefun/ui/css\'',
+    'import \'@yunlefun/ui/navigation.css\'',
     'import \'@yunlefun/ui/tokens.css\'',
     'import \'@yunlefun/ui/compat.css\'',
     'import \'@yunlefun/ui/patterns.css\'',
@@ -57,6 +60,9 @@ try {
   await run(resolve(root, 'node_modules/.bin/vite'), ['build'], consumer)
   await run(process.execPath, ['--input-type=module', '-e', `
 import assert from 'node:assert/strict'
+import { navigationPayload } from '@yunlefun/ui/navigation'
+assert.equal(navigationPayload({ tabs: [] }, '/'), null)
+assert.ok(import.meta.resolve('@yunlefun/ui/navigation/vue').endsWith('/vue.mjs'))
 import { ylfTokens, ylfTokenNames } from '@yunlefun/ui/tokens'
 import { presetYunlefun } from '@yunlefun/ui/unocss'
 import tokensJson from '@yunlefun/ui/tokens.json' with { type: 'json' }
