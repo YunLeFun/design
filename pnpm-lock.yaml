@@ -361,6 +361,12 @@ importers:
       sass:
         specifier: ^1.109.0
         version: 1.109.0
+      vue:
+        specifier: ^3.5.47
+        version: 3.5.47(typescript@6.0.3)
+      vue-router:
+        specifier: 5.7.1
+        version: 5.7.1(@vue/compiler-sfc@3.5.47)(esbuild@0.28.2)(rolldown@1.4.0)(rollup@4.68.8)(vite@8.4.3(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.109.0)(stylus@0.64.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(vue@3.5.47(typescript@6.0.3))
 
   packages/utils: {}
 

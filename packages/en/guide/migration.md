@@ -6,6 +6,12 @@ outline: deep
 
 This page tracks migration from application specific styles to YunLeFun Design. System changes, npm publication, dependency upgrades and deployment are separate steps.
 
+## Cloud app navigation in `@yunlefun/ui@0.6.0` {#cloud-navigation}
+
+With Vue 3.5 and Vue Router 4 or 5, import `CloudNavigationBar` from `@yunlefun/ui/navigation/vue` and load `@yunlefun/ui/navigation.css` after your theme. Pass the tabs, menu and appearance in `config`. The web app keeps its controls visible until the iOS host confirms that it has installed the same navigation.
+
+Other frameworks can use `@yunlefun/ui/navigation` directly. All existing CSS imports still work. Vue dependencies are optional. [See the example](https://github.com/YunLeFun/design/blob/main/packages/ui/README.md)
+
 ## `@yunlefun/ui@0.5.0`: native UnoCSS Wind4 preset & font stack {#unocss-wind4}
 
 - **`@yunlefun/ui/unocss` converges on UnoCSS Wind4**: `presetYunlefun()` now emits Wind4 theme keys (`colors`, `radius`, `font`, `shadow`) and `z-ylf-*` rules directly, dropping legacy Wind3 keys (`borderRadius`, `fontFamily`, `boxShadow`, `zIndex`). Applications using `presetWind4()` can pass `presetYunlefun()` directly after upgrading to `@yunlefun/ui@^0.5.0` and delete any local Wind4 theme adapters. Radius classes use the canonical `rounded-ylf-2xs` / `xs` / `sm` / `rounded-ylf` / `lg` / `xl` / `pill` scale (no `rounded-ylf-md`).

@@ -6,6 +6,12 @@ outline: deep
 
 本页跟踪从各应用自有样式迁移到云乐坊设计系统的边界。设计系统更新、npm 发布、应用升级和线上部署是不同步骤。
 
+## `@yunlefun/ui@0.6.0` 云应用导航 {#cloud-navigation}
+
+在 Vue 3.5 与 Vue Router 4 或 5 项目中，从 `@yunlefun/ui/navigation/vue` 导入 `CloudNavigationBar`，并在主题样式后导入 `@yunlefun/ui/navigation.css`。将应用的标签、菜单和外观设置传入 `config`。网页和云乐坊 iOS 共用这份配置，宿主确认接管后才会隐藏网页导航。
+
+其他框架可以直接使用 `@yunlefun/ui/navigation`。原有 CSS 入口保持兼容，Vue 依赖可选。[查看接入示例](https://github.com/YunLeFun/design/blob/main/packages/ui/README.md)
+
 ## `@yunlefun/ui@0.5.0`：UnoCSS Wind4 原生预设与字体栈 {#unocss-wind4}
 
 - **`@yunlefun/ui/unocss` 原生收敛为 UnoCSS Wind4**：`presetYunlefun()` 直接输出 Wind4 主题键（`colors`、`radius`、`font`、`shadow`）与 `z-ylf-*` 规则，移除 Wind3 旧键（`borderRadius`、`fontFamily`、`boxShadow`、`zIndex`）。使用 `presetWind4()` 的消费项目升级到 `@yunlefun/ui@^0.5.0` 后，可直接传 `presetYunlefun()` 并删除本地 Wind4 兼容适配层；圆角统一使用唯一规范名 `rounded-ylf-2xs` / `xs` / `sm` / `rounded-ylf` / `lg` / `xl` / `pill`（无 `rounded-ylf-md`）。

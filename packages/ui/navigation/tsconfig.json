@@ -1,0 +1,9 @@
+{
+  "extends": "../../../tsconfig.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "declarationDir": "../dist/navigation",
+    "emitDeclarationOnly": true
+  },
+  "include": ["*.ts", "*.vue"]
+}
