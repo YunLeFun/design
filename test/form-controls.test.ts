@@ -41,6 +41,68 @@ describe('form controls', () => {
     expect(data.get('color')).toBe('sun')
   })
 
+  it('stays uncontrolled when modelValue is omitted, exposes input/focus, and never writes DOM value on re-renders', async () => {
+    const wrapper = mount({
+      components: { YlfInput },
+      data: () => ({
+        invalid: true,
+        size: 'md' as 'sm' | 'md',
+        appearance: 'field' as 'field' | 'inline',
+        readonly: false,
+      }),
+      template: `<form>
+        <YlfInput ref="field" type="password" name="password" :invalid="invalid" :size="size" :appearance="appearance" :readonly="readonly" aria-label="Password" />
+      </form>`,
+    }, { attachTo: document.body })
+    await flushPromises()
+    const input = wrapper.get<HTMLInputElement>('input[name="password"]')
+    const el = input.element
+    const fieldVm = wrapper.findComponent(YlfInput).vm as unknown as { input: HTMLInputElement | null, focus: () => void }
+    expect(fieldVm.input).toBe(el)
+    fieldVm.focus()
+    expect(document.activeElement).toBe(el)
+
+    // Simulate browser autofill setting DOM value directly without an input event.
+    const desc = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!
+    desc.set!.call(el, 'AutofilledSecret!')
+    const writes: string[] = []
+    Object.defineProperty(el, 'value', {
+      configurable: true,
+      get() {
+        return desc.get!.call(this)
+      },
+      set(v: string) {
+        writes.push(v)
+        return desc.set!.call(this, v)
+      },
+    })
+
+    await wrapper.setData({
+      invalid: false,
+      size: 'sm',
+      appearance: 'inline',
+      readonly: true,
+    })
+    await flushPromises()
+    expect(writes).toEqual([])
+    expect(el.value).toBe('AutofilledSecret!')
+    expect(new FormData(wrapper.element as HTMLFormElement).get('password')).toBe('AutofilledSecret!')
+  })
+
+  it('keeps the same DOM input element when a controlled v-model starts as undefined', async () => {
+    const wrapper = mount({
+      components: { YlfInput },
+      data: () => ({ draft: undefined as string | undefined }),
+      template: '<YlfInput v-model="draft" name="draft" aria-label="Draft" />',
+    })
+    const input = wrapper.get<HTMLInputElement>('input[name="draft"]')
+    const el = input.element
+    await input.setValue('hello')
+    await flushPromises()
+    expect(wrapper.vm.draft).toBe('hello')
+    expect(wrapper.get<HTMLInputElement>('input[name="draft"]').element).toBe(el)
+  })
+
   it('exposes checkbox mixed state and updates the public model', async () => {
     const wrapper = mount(YlfCheckbox, {
       props: { modelValue: 'indeterminate' },

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { computed, getCurrentInstance, useTemplateRef } from 'vue'
+
 withDefaults(defineProps<{
   /** Fit an editable value into a sentence. */
   appearance?: 'field' | 'inline'
@@ -6,14 +8,44 @@ withDefaults(defineProps<{
   invalid?: boolean
 }>(), { appearance: 'field', size: 'md', invalid: false })
 
-const model = defineModel<string>({ default: '' })
+const model = defineModel<string>()
+const instance = getCurrentInstance()
+const isControlled = computed(() => {
+  if (model.value !== undefined)
+    return true
+  const rawProps = instance?.vnode.props
+  return Boolean(rawProps && ('modelValue' in rawProps || 'model-value' in rawProps || 'onUpdate:modelValue' in rawProps || 'onUpdate:model-value' in rawProps))
+})
+const input = useTemplateRef<HTMLInputElement>('input')
+
+function focus() {
+  input.value?.focus()
+}
+
+defineExpose({ input, focus })
 </script>
 
 <template>
-  <input v-model="model" class="ylf-input" :data-size="size" :data-appearance="appearance" :aria-invalid="invalid || undefined">
+  <input
+    v-if="isControlled"
+    ref="input"
+    v-model="model"
+    class="ylf-input"
+    :data-size="size"
+    :data-appearance="appearance"
+    :aria-invalid="invalid || undefined"
+  >
+  <input
+    v-else
+    ref="input"
+    class="ylf-input"
+    :data-size="size"
+    :data-appearance="appearance"
+    :aria-invalid="invalid || undefined"
+  >
 </template>
 
-<style scoped>
+<style>
 .ylf-input {
   box-sizing: border-box;
   width: 100%;

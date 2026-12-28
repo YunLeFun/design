@@ -82,6 +82,7 @@ const options = [{ value: 'blue', label: '晴空蓝' }, { value: 'sun', label: '
 <template>
   <form>
     <YlfInput v-model="title" name="title" aria-label="Title" required />
+    <YlfInput type="password" name="secret" aria-label="Secret" />
     <YlfNavigation label="主导航" appearance="pill">
       <YlfNavigationLink href="/docs">帮助</YlfNavigationLink>
       <YlfNavigationLink active as-child><a href="/blog">博客</a></YlfNavigationLink>
