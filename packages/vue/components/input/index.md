@@ -4,6 +4,8 @@ title_zh: 输入框
 description: 复用原生输入行为，统一表单与紧凑工作台的输入框。
 ---
 
+用 `appearance="inline"` 在句中修改时间等短值。默认样式为 `field`。请提供可访问名称，并按预期内容限制字段宽度。
+
 `YlfInput` 保留原生输入行为，与 Select 共用一致的表面、圆角和密度。使用可见标签；错误信息通过 `aria-describedby` 关联到输入框。
 
 ## Props

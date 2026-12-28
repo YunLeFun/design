@@ -5,11 +5,14 @@ import { useNavigationIndicator } from './navigation-indicator'
 const props = withDefaults(defineProps<{
   /** Accessible name; distinguish multiple navigation landmarks on one page. */
   label: string
+  /** A compact group for primary navigation, or the original link underline. */
+  appearance?: 'underline' | 'pill'
   orientation?: 'horizontal' | 'vertical'
   /** Move the shared underline between current links in horizontal navigation. */
   animated?: boolean
 }>(), {
   orientation: 'horizontal',
+  appearance: 'underline',
   animated: true,
 })
 
@@ -19,15 +22,15 @@ const indicator = useNavigationIndicator(root, {
     .filter(link => link.closest('.ylf-navigation') === element),
   active: link => link.hasAttribute('data-active'),
   attributes: ['data-active'],
-  enabled: () => props.animated && props.orientation === 'horizontal',
+  enabled: () => props.animated && props.appearance === 'underline' && props.orientation === 'horizontal',
 })
 </script>
 
 <template>
-  <nav ref="root" class="ylf-navigation" :aria-label="label" :data-orientation="orientation" :data-indicator="indicator ? '' : undefined">
+  <nav ref="root" class="ylf-navigation" :aria-label="label" :data-orientation="orientation" :data-appearance="appearance" :data-indicator="indicator ? '' : undefined">
     <slot />
     <span
-      v-if="indicator"
+      v-if="indicator && appearance === 'underline'"
       class="ylf-navigation__indicator"
       aria-hidden="true"
       :style="{ transform: `translate(${indicator.x}px, ${indicator.y}px)` }"
@@ -74,6 +77,29 @@ const indicator = useNavigationIndicator(root, {
   flex-wrap: nowrap;
   align-items: stretch;
   gap: var(--ylf-space-1, 4px);
+}
+
+.ylf-navigation[data-appearance='pill'][data-orientation='horizontal'] {
+  --_ylf-nav-indicator: none;
+  --_ylf-nav-active-bg: var(--ylf-c-surface, #fff);
+  --_ylf-nav-active-shadow: var(--ylf-shadow-control, none);
+  --_ylf-nav-active-weight: 600;
+  --_ylf-nav-radius: var(--ylf-radius-pill, 999px);
+  --_ylf-nav-height: 36px;
+  --_ylf-nav-padding-block: var(--ylf-space-1, 4px);
+  --_ylf-nav-gap: var(--ylf-space-1_5, 6px);
+
+  box-sizing: border-box;
+  gap: var(--ylf-space-1, 4px);
+  padding: var(--ylf-space-1, 4px);
+  background: var(--ylf-c-surface-inset, #edf2f8);
+  border-radius: var(--_ylf-nav-radius);
+}
+
+@media (pointer: coarse) {
+  .ylf-navigation[data-appearance='pill'][data-orientation='horizontal'] {
+    --_ylf-nav-height: var(--ylf-touch-target, 44px);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,14 +1,16 @@
 <script setup lang="ts">
 withDefaults(defineProps<{
+  /** Fit an editable value into a sentence. */
+  appearance?: 'field' | 'inline'
   size?: 'sm' | 'md'
   invalid?: boolean
-}>(), { size: 'md', invalid: false })
+}>(), { appearance: 'field', size: 'md', invalid: false })
 
 const model = defineModel<string>({ default: '' })
 </script>
 
 <template>
-  <input v-model="model" class="ylf-input" :data-size="size" :aria-invalid="invalid || undefined">
+  <input v-model="model" class="ylf-input" :data-size="size" :data-appearance="appearance" :aria-invalid="invalid || undefined">
 </template>
 
 <style scoped>
@@ -29,6 +31,17 @@ const model = defineModel<string>({ default: '' })
   transition:
     border-color var(--ylf-duration-fast, 160ms) var(--ylf-ease-standard, cubic-bezier(0.2, 0, 0, 1)),
     box-shadow var(--ylf-duration-fast, 160ms) var(--ylf-ease-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+.ylf-input[data-appearance='inline'] {
+  width: auto;
+  max-width: 100%;
+  vertical-align: middle;
+  font-variant-numeric: tabular-nums;
+  font-weight: 550;
+  color: var(--ylf-c-brand, #006aeb);
+  background: var(--ylf-c-brand-soft, #f0f7ff);
+  border-color: transparent;
+  box-shadow: none;
 }
 .ylf-input::placeholder {
   color: var(--ylf-c-placeholder, var(--ylf-c-text-3, #5a697e));

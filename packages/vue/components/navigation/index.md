@@ -4,6 +4,8 @@ title_zh: 站点导航
 description: 有呼吸感的站点导航，区分当前位置、悬停和键盘焦点，支持路由链接与站点切换。
 ---
 
+横向 `YlfNavigation` 设置 `appearance="pill"` 后，当前页面以独立底色和阴影显示。默认 `underline` 保留下划线动画，垂直导航仍使用原有布局。
+
 `YlfNavigation` 组织链接，`YlfNavigationLink` 标记当前页面，`YlfNavigationTrigger` 为站点切换等下拉菜单提供统一入口。适合官网、内容站和应用页头；页内面板切换请使用 Tabs。
 
 ## 间距与状态

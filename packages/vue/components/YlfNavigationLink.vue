@@ -31,11 +31,11 @@ withDefaults(defineProps<{
   align-items: center;
   justify-content: var(--_ylf-nav-justify, center);
   min-width: 60px;
-  min-height: var(--ylf-touch-target, 44px);
-  gap: var(--ylf-space-2, 8px);
-  padding: var(--ylf-space-2, 8px) var(--ylf-space-4, 16px);
+  min-height: var(--_ylf-nav-height, var(--ylf-touch-target, 44px));
+  gap: var(--_ylf-nav-gap, var(--ylf-space-2, 8px));
+  padding: var(--_ylf-nav-padding-block, var(--ylf-space-2, 8px)) var(--ylf-space-4, 16px);
   border: 1px solid transparent;
-  border-radius: var(--ylf-radius-sm, 10px);
+  border-radius: var(--_ylf-nav-radius, var(--ylf-radius-sm, 10px));
   background: transparent;
   color: var(--ylf-c-text-2, #475569);
   font-family: var(--ylf-font-body, inherit);
@@ -50,9 +50,11 @@ withDefaults(defineProps<{
     color var(--ylf-duration-fast, 160ms) var(--ylf-ease-standard, cubic-bezier(0.2, 0, 0, 1));
 }
 
-.ylf-navigation-link:hover:not(:disabled) {
-  background: var(--ylf-c-bg-soft, #f1f5f9);
-  color: var(--ylf-c-text, #0f172a);
+@media (hover: hover) and (pointer: fine) {
+  .ylf-navigation-link:hover:not(:disabled, [data-active]) {
+    background: var(--ylf-c-bg-soft, #f1f5f9);
+    color: var(--ylf-c-text, #0f172a);
+  }
 }
 
 /* Focus stays inside the target so it cannot overlap a neighboring state. */
@@ -64,6 +66,8 @@ withDefaults(defineProps<{
 
 .ylf-navigation-link[data-active] {
   background: var(--_ylf-nav-active-bg, transparent);
+  box-shadow: var(--_ylf-nav-active-shadow, none);
+  font-weight: var(--_ylf-nav-active-weight, 500);
   color: var(--ylf-c-brand, #006aeb);
 }
 
@@ -77,11 +81,6 @@ withDefaults(defineProps<{
   border-radius: var(--ylf-radius-pill, 999px);
   background: currentColor;
   content: '';
-}
-
-.ylf-navigation-link[data-active]:hover {
-  background: var(--ylf-c-bg-soft, #f1f5f9);
-  color: var(--ylf-c-brand, #006aeb);
 }
 
 @media (prefers-reduced-motion: reduce) {

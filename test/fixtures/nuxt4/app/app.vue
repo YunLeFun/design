@@ -10,6 +10,7 @@ const viewOptions = [
 
 <template>
   <main>
+    <YlfComposer label="消息" />
     <YlfButton>Nuxt 4 ready</YlfButton>
     <YlfButton variant="accent" tone="coral">
       开始体验

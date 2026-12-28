@@ -6,6 +6,10 @@ outline: deep
 
 This page tracks migration from application specific styles to YunLeFun Design. System changes, npm publication, dependency upgrades and deployment are separate steps.
 
+## Composer and inline controls in `@yunlefun/vue@0.11.0` {#composer}
+
+Use [Composer](/en/vue/components/composer/) for editable messages. Keep the draft and send action in the application. Replace navigation indicator overrides with `appearance="pill"` on horizontal `YlfNavigation`. `YlfInput` and `YlfSelect` accept `appearance="inline"` for short edits in a sentence. Existing form and navigation defaults remain available.
+
 ## Cloud app navigation in `@yunlefun/ui@0.6.0` {#cloud-navigation}
 
 With Vue 3.5 and Vue Router 4 or 5, import `CloudNavigationBar` from `@yunlefun/ui/navigation/vue` and load `@yunlefun/ui/navigation.css` after your theme. Pass the tabs, menu and appearance in `config`. The web app keeps its controls visible until the iOS host confirms that it has installed the same navigation.

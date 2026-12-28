@@ -6,6 +6,10 @@ outline: deep
 
 本页跟踪从各应用自有样式迁移到云乐坊设计系统的边界。设计系统更新、npm 发布、应用升级和线上部署是不同步骤。
 
+## `@yunlefun/vue@0.11.0` 消息输入与句内编辑 {#composer}
+
+[消息输入栏](/vue/components/composer/) 复用多行编辑、输入法处理和发送状态，应用负责草稿与提交。横向 `YlfNavigation` 使用 `appearance="pill"` 后可移除对内部下划线变量的覆盖。`YlfInput` 和 `YlfSelect` 支持 `appearance="inline"`，适合直接在句中编辑短值。原有表单和导航默认外观保持兼容。
+
 ## `@yunlefun/ui@0.6.0` 云应用导航 {#cloud-navigation}
 
 在 Vue 3.5 与 Vue Router 4 或 5 项目中，从 `@yunlefun/ui/navigation/vue` 导入 `CloudNavigationBar`，并在主题样式后导入 `@yunlefun/ui/navigation.css`。将应用的标签、菜单和外观设置传入 `config`。网页和云乐坊 iOS 共用这份配置，宿主确认接管后才会隐藏网页导航。

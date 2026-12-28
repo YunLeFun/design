@@ -3,6 +3,8 @@ title: Select
 title_zh: 选择器
 ---
 
+用 `appearance="inline"` 把选项放进句子，默认样式为 `field`。长文本在按钮里单行省略，打开菜单可换行查看完整选项。每个控件都需要独立名称，选项值使用非空字符串。
+
 选择器：定位、键盘导航、首字母检索、滚动基于 [reka-ui](https://reka-ui.com)，外观走 token。
 
 ## Props

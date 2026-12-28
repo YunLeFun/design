@@ -55,6 +55,17 @@ function mountMeasuredNavigation() {
 }
 
 describe('site navigation', () => {
+  it('keeps the current link when pill navigation replaces the animated underline', async () => {
+    const { wrapper } = mountMeasuredNavigation()
+    await vi.waitFor(() => expect(wrapper.find('.ylf-navigation__indicator').exists()).toBe(true))
+    await wrapper.setProps({ appearance: 'pill' })
+    expect(wrapper.attributes('data-appearance')).toBe('pill')
+    expect(wrapper.find('.ylf-navigation__indicator').exists()).toBe(false)
+    expect(wrapper.get('[aria-current="page"]').attributes('href')).toBe('/blog')
+    await wrapper.setProps({ appearance: 'underline' })
+    await vi.waitFor(() => expect(wrapper.find('.ylf-navigation__indicator').exists()).toBe(true))
+  })
+
   it('moves the same underline between current links and hides it with no selection', async () => {
     const { wrapper, active } = mountMeasuredNavigation()
     const marker = () => wrapper.find('.ylf-navigation__indicator')

@@ -67,6 +67,7 @@ app.mount('#app')
     writeFile(resolve(consumer, 'App.vue'), `<script setup lang="ts">
 import { shallowRef } from 'vue'
 import YlfSelect from '@yunlefun/vue/components/YlfSelect.vue'
+import YlfComposer from '@yunlefun/vue/components/YlfComposer.vue'
 import YlfInput from '@yunlefun/vue/components/YlfInput.vue'
 import YlfSegmentedControl from '@yunlefun/vue/components/YlfSegmentedControl.vue'
 import YlfSlider from '@yunlefun/vue/components/YlfSlider.vue'
@@ -81,15 +82,16 @@ const options = [{ value: 'blue', label: '晴空蓝' }, { value: 'sun', label: '
 <template>
   <form>
     <YlfInput v-model="title" name="title" aria-label="Title" required />
-    <YlfNavigation label="主导航">
+    <YlfNavigation label="主导航" appearance="pill">
       <YlfNavigationLink href="/docs">帮助</YlfNavigationLink>
       <YlfNavigationLink active as-child><a href="/blog">博客</a></YlfNavigationLink>
     </YlfNavigation>
     <YlfNavigationTrigger disabled>更多站点</YlfNavigationTrigger>
-    <YlfSelect v-model="color" :options="options" name="color" required aria-label="主题颜色" />
+    <YlfSelect appearance="inline" v-model="color" :options="options" name="color" required aria-label="主题颜色" />
     <YlfSegmentedControl v-model="color" :options="options" label="主题颜色" />
     <YlfSlider v-model="volume" label="音量" />
   </form>
+  <YlfComposer v-model="title" label="Message" :input-attrs="{ maxlength: 120 }" />
 </template>
 `),
     writeFile(resolve(consumer, 'vite.config.ts'), `import vue from '@vitejs/plugin-vue'

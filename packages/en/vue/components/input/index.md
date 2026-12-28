@@ -3,6 +3,8 @@ title: Input
 description: A shared native text field with comfortable and compact density.
 ---
 
+Use `appearance="inline"` for an editable phrase such as a time. The default is `field`. Supply a label and limit the width to the expected value.
+
 `YlfInput` keeps native input behavior and shares the Select control geometry. Use a visible label; describe invalid values with text connected by `aria-describedby`.
 
 ## Props

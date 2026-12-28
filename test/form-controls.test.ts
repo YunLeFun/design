@@ -2,6 +2,7 @@
 import { enableAutoUnmount, flushPromises, mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import YlfCheckbox from '../packages/vue/components/YlfCheckbox.vue'
+import YlfInput from '../packages/vue/components/YlfInput.vue'
 import YlfRadioGroup from '../packages/vue/components/YlfRadioGroup.vue'
 import YlfSelect from '../packages/vue/components/YlfSelect.vue'
 import YlfSlider from '../packages/vue/components/YlfSlider.vue'
@@ -19,6 +20,27 @@ const options = [
 ]
 
 describe('form controls', () => {
+  it('keeps labels, times and form values when editing a phrase inline', async () => {
+    const wrapper = mount({
+      components: { YlfSelect, YlfInput },
+      data: () => ({ options, selected: 'blue', time: '08:00' }),
+      template: `<form>
+        <YlfInput v-model="time" type="time" name="time" appearance="inline" aria-label="Time" />
+        <YlfSelect v-model="selected" :options="options" appearance="inline" aria-label="Color" name="color" />
+      </form>`,
+    }, { attachTo: document.body })
+    await flushPromises()
+    expect(wrapper.get('[role="combobox"]').attributes('data-appearance')).toBe('inline')
+    expect(wrapper.get('[role="combobox"]').attributes('title')).toBe('晴空蓝')
+    await wrapper.get('input').setValue('08:17')
+    await wrapper.setData({ selected: 'sun' })
+    await flushPromises()
+    expect(wrapper.get('[role="combobox"]').attributes('title')).toBe('明黄')
+    const data = new FormData(wrapper.element as HTMLFormElement)
+    expect(data.get('time')).toBe('08:17')
+    expect(data.get('color')).toBe('sun')
+  })
+
   it('exposes checkbox mixed state and updates the public model', async () => {
     const wrapper = mount(YlfCheckbox, {
       props: { modelValue: 'indeterminate' },

@@ -2,6 +2,8 @@
 title: Select
 ---
 
+Use `appearance="inline"` for a short choice in a sentence. The default is `field`. The trigger truncates long values, and the menu wraps the full option. Give each choice an accessible name and a non-empty value.
+
 Select uses [Reka UI](https://reka-ui.com) for positioning, keyboard, typeahead and scrolling. Tokens supply appearance.
 
 ## Props

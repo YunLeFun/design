@@ -3,6 +3,8 @@ title: Navigation
 description: Site navigation with distinct current-page, hover and keyboard-focus states, router links and site switching.
 ---
 
+Set `appearance="pill"` on horizontal `YlfNavigation` for a grouped surface with a raised current link. The default `underline` keeps its animation. Vertical navigation keeps its original layout.
+
 `YlfNavigation` groups links, `YlfNavigationLink` identifies the current page, and `YlfNavigationTrigger` provides a menu trigger for site switching. Use them in site and application headers. Use Tabs for panels within one page.
 
 ## Spacing and states
