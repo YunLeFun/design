@@ -41,7 +41,7 @@ YunLeFun serves people finding useful tools, trying applications and sharing cre
 - **Neutral surfaces** carry prose and forms: sky white and blue gray by day, subdued blue gray at night.
 - **Semantic colors** communicate success, warnings and errors consistently across applications.
 
-Cloud scenes are optional brand modules. A homepage can highlight creations and atmosphere; settings should emphasize groups, fields and save feedback. Shared controls and hierarchy tie both to the same product family.
+Choose from four optional [brand motifs](/en/guide/patterns#brand-motifs) for a journey through the clouds — clouds, a paper plane, a boarding pass and a postmark. A homepage can highlight creations and atmosphere; settings should emphasize groups, fields and save feedback. Shared controls and hierarchy tie both to the same product family.
 
 ## Fonts and decoration by purpose {#按用途使用字体和装饰}
 

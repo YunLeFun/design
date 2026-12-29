@@ -32,6 +32,21 @@ Clouds provide illustration and atmosphere. When a symbol without a wordmark is 
 
 Leave at least about one quarter of the mark's height as clear space. Pair first appearances with the name; compact navigation can use the symbol. `size`, `layout` and `wordmark` remain available.
 
+## Brand motifs {#brand-motifs}
+
+A journey through the clouds connects four motifs. Clouds set the scene, a paper plane sets off, a boarding pass grants passage and a postmark commemorates a visit. Choose the motifs that fit the task and give each scene one focal point.
+
+| Motif         | Meaning and uses                                                                      | Visual and interaction guidelines                                                                                                                                           |
+| ------------- | ------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Clouds        | Freedom and companionship on homepages, in mascots and in empty states.               | Layer rounded silhouettes for depth. Reserve facial expressions for the lead cloud.                                                                                         |
+| Paper plane   | Departure, discovery and delivery when exploring apps or sharing work.                | Use folds and the direction of the nose to guide the eye. Label interactive planes with their action or destination. Keep flight paths clear of text.                       |
+| Boarding pass | Identity and access during sign-in, authorization and membership verification.        | Separate details with a stub, notches or a perforated line. Keep account details, permissions and expiry dates legible. Use direct labels such as “Sign in” or “Authorize”. |
+| Postmark      | A souvenir of a visit, a postcard signature or a record of a check-in or achievement. | Place rings, dates or place names in a corner. Decorative marks must never imply completion. Pair actual progress with text such as “Checked in”.                           |
+
+Create a paper theatre under clear skies with flat paper shapes, folds and soft shadows. Light falls from the upper right and casts shadows toward the lower left. Hide decorative graphics from screen readers and preserve direction and depth in a static composition when users prefer reduced motion.
+
+On the main site, a paper plane flies through clouds on the homepage and becomes a small detail on the boarding pass that holds the sign-in form. Settings can omit all four motifs to keep fields and feedback in focus.
+
 ## Visual intensity {#表达的强弱}
 
 | Interface             | Emphasize                                          | Keep calm                               |
