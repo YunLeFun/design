@@ -34,18 +34,19 @@ Leave at least about one quarter of the mark's height as clear space. Pair first
 
 ## Brand motifs {#brand-motifs}
 
-A journey through the clouds connects four motifs. Clouds set the scene, a paper plane sets off, a boarding pass grants passage and a postmark commemorates a visit. Choose the motifs that fit the task and give each scene one focal point.
+A journey through the clouds connects five motifs. Clouds set the scene, ocean waves give the journey rhythm, a paper plane sets off, a boarding pass grants passage and a postmark commemorates a visit. Choose the motifs that fit the task and give each scene one focal point.
 
 | Motif         | Meaning and uses                                                                      | Visual and interaction guidelines                                                                                                                                           |
 | ------------- | ------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Clouds        | Freedom and companionship on homepages, in mascots and in empty states.               | Layer rounded silhouettes for depth. Reserve facial expressions for the lead cloud.                                                                                         |
+| Ocean waves   | Flow and rhythm at the base of a cloud bank or between an illustration and the text.  | Layer broad, low-contrast curves along the bottom. Keep the highest crest clear of text and controls, even in motion. Lower or hide the waves on narrow screens.            |
 | Paper plane   | Departure, discovery and delivery when exploring apps or sharing work.                | Use folds and the direction of the nose to guide the eye. Label interactive planes with their action or destination. Keep flight paths clear of text.                       |
 | Boarding pass | Identity and access during sign-in, authorization and membership verification.        | Separate details with a stub, notches or a perforated line. Keep account details, permissions and expiry dates legible. Use direct labels such as “Sign in” or “Authorize”. |
 | Postmark      | A souvenir of a visit, a postcard signature or a record of a check-in or achievement. | Place rings, dates or place names in a corner. Decorative marks must never imply completion. Pair actual progress with text such as “Checked in”.                           |
 
 Create a paper theatre under clear skies with flat paper shapes, folds and soft shadows. Light falls from the upper right and casts shadows toward the lower left. Hide decorative graphics from screen readers and preserve direction and depth in a static composition when users prefer reduced motion.
 
-On the main site, a paper plane flies through clouds on the homepage and becomes a small detail on the boarding pass that holds the sign-in form. Settings can omit all four motifs to keep fields and feedback in focus.
+On the YunLeFun homepage, a paper plane flies through clouds while the cloud bank below rises and falls like ocean waves. The app directory can omit waves to leave a clear background for the search field and list headings. On the sign-in page, the plane becomes a small detail on the boarding pass that holds the form. Settings can omit all motifs to keep fields and feedback in focus.
 
 ## Visual intensity {#表达的强弱}
 
@@ -61,7 +62,7 @@ Sky blue handles primary actions and selections. Sun `#facc15`, cyan `#06b6d4`, 
 
 ## Homepage composition {#首页构图}
 
-Left aligned copy and real component previews carry the brand. Text stays clear of clouds and accent blocks; scene backgrounds live within previews. Interactive controls explain the language through use.
+Left-aligned copy and real component previews carry the brand. Keep text clear of clouds, ocean waves and accent blocks. Confine scene backgrounds to previews. Interactive controls explain the language through use.
 
 ```text
 Desktop
