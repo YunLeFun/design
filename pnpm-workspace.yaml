@@ -32,7 +32,6 @@ minimumReleaseAgeExclude:
   - eslint-plugin-jsdoc@65.5.1
   - rollup@4.68.8
   - undici@8.13.1
-  - tar@8.1.0
   - vite@8.4.3
 
 trustPolicy: no-downgrade
@@ -79,9 +78,9 @@ overrides:
   mdast-util-to-hast@13: 13.2.1
   minimatch@3: 3.1.4
   minimatch@5: 5.1.8
-  minimatch@>=9.0.0 <11.0.10: 11.0.10
+  minimatch@>=9.0.0 <11.0.30: 11.0.30
   nanoid@3: 3.3.18
-  node-forge@<1.4.4: 1.4.4
+  node-forge@<1.6.0: 1.6.0
   nostics: 1.4.0
   picomatch@2: 2.3.2
   picomatch@4: 4.0.7
@@ -92,7 +91,7 @@ overrides:
   seroval@<1.6.11: 1.6.11
   stylus: 0.64.0
   svgo@4: 4.1.0
-  tar@>=7.0.0 <8.0.2: 8.1.0
+  tar@>=7.0.0 <8.2.3: 8.2.3
   terser@<5.51.3: 5.51.4
   tinypool@<2.1.2: 2.2.0
   undici@8: 8.13.1
