@@ -35,7 +35,7 @@ export default defineNuxtConfig({
 })
 ```
 
-根入口 `@yunlefun/vue` 仅导出浏览器安全的类型声明，Node 路径信息（如 `componentsDir`）位于 `@yunlefun/vue/node`；组件通过 `components/*.vue` 子路径或 Nuxt 模块使用；没有公开的 `YlfResolver`。
+根入口 `@yunlefun/vue` 导出浏览器和服务端均可用的类型与工具函数，例如 `ylfAvatarSky(userId)`。Node 路径信息（如 `componentsDir`）位于 `@yunlefun/vue/node`。组件通过 `components/*.vue` 子路径或 Nuxt 模块使用。没有公开的 `YlfResolver`。
 
 组件子路径提供预生成类型声明，运行时继续使用原始 SFC。现有 15 个 Reka UI 封装的验收范围见[组件验收](../guide/component-acceptance.md)。
 

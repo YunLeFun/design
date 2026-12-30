@@ -50,7 +50,7 @@ import '@yunlefun/ui/patterns.css'
 
 - 组件源码从 `@yunlefun/vue/components/YlfButton.vue` 等子路径导入。
 - Nuxt 通过 `@yunlefun/vue/nuxt` 注册组件；应用仍需主动加载共享 token（推荐 `@yunlefun/ui/css`）。
-- 根入口 `@yunlefun/vue` 仅导出浏览器安全的类型，不提供全部 `Ylf*` 组件的命名导出；Node 路径辅助（如 `componentsDir`）位于 `@yunlefun/vue/node`。
+- 根入口 `@yunlefun/vue` 导出浏览器可用的类型和工具函数，例如 `ylfAvatarSky`。通过组件子路径导入 `Ylf*` 组件，通过 `@yunlefun/vue/node` 导入 `componentsDir` 等 Node 路径工具。
 - `@yunlefun/ui` 由业务应用一同安装和加载，目前不是 Vue 包自动注入的样式依赖。
 
 可执行的接入示例见 [Vue 组件](/vue/)。

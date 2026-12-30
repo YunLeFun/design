@@ -50,7 +50,7 @@ Components receive presentation data and interaction state through props, slots,
 
 - Import SFCs from paths such as `@yunlefun/vue/components/YlfButton.vue`.
 - Nuxt registers components through `@yunlefun/vue/nuxt`; the application explicitly loads tokens (prefer `@yunlefun/ui/css`).
-- The root `@yunlefun/vue` entry exports browser-safe types only, not named exports for every `Ylf*` component; Node path helpers such as `componentsDir` live in `@yunlefun/vue/node`.
+- The root `@yunlefun/vue` entry exports browser-safe types and helpers such as `ylfAvatarSky`. Import `Ylf*` components from their subpaths and Node path helpers such as `componentsDir` from `@yunlefun/vue/node`.
 - Applications install and load `@yunlefun/ui` alongside Vue; the Vue package does not inject styles automatically.
 
 See [Vue components](/en/vue/) for executable integration examples.

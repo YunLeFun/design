@@ -6,6 +6,12 @@ outline: deep
 
 This page tracks migration from application specific styles to YunLeFun Design. System changes, npm publication, dependency upgrades and deployment are separate steps.
 
+## Xiaoyun avatar fallback in `@yunlefun/vue@0.12.0` {#cloud-avatar}
+
+[YlfAvatar](/en/vue/components/avatar/) now shows Xiaoyun immediately when an image is missing, loading or unavailable. The previous 200 ms delay is gone. To keep initials, pass them through `fallback`. Use `size="xs"` for a 22 px avatar.
+
+Import `ylfAvatarSky` from `@yunlefun/vue` and pass the result of `ylfAvatarSky(userId)` to `sky`. The helper preserves the main site's eight palettes and keeps the color stable across name changes. Applications still validate image URLs and display membership badges.
+
 ## Composer and inline controls in `@yunlefun/vue@0.11.0` {#composer}
 
 Use [Composer](/en/vue/components/composer/) for editable messages. Keep the draft and send action in the application. Replace navigation indicator overrides with `appearance="pill"` on horizontal `YlfNavigation`. `YlfInput` and `YlfSelect` accept `appearance="inline"` for short edits in a sentence. Existing form and navigation defaults remain available.

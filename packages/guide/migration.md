@@ -6,6 +6,12 @@ outline: deep
 
 本页跟踪从各应用自有样式迁移到云乐坊设计系统的边界。设计系统更新、npm 发布、应用升级和线上部署是不同步骤。
 
+## `@yunlefun/vue@0.12.0` 小云默认头像 {#cloud-avatar}
+
+[YlfAvatar](/vue/components/avatar/) 在缺图、加载中或加载失败时立即显示小云，取消了原来的 200 毫秒等待。需要保留首字时，继续通过 `fallback` 传入文字。使用 `size="xs"` 可显示 22 像素头像。
+
+从 `@yunlefun/vue` 导入 `ylfAvatarSky`，将 `ylfAvatarSky(userId)` 的结果传给 `sky`。沿用主站的八组配色，用户改名后颜色保持不变。应用仍负责校验图片地址和展示会员标记。
+
 ## `@yunlefun/vue@0.11.0` 消息输入与句内编辑 {#composer}
 
 [消息输入栏](/vue/components/composer/) 复用多行编辑、输入法处理和发送状态，应用负责草稿与提交。横向 `YlfNavigation` 使用 `appearance="pill"` 后可移除对内部下划线变量的覆盖。`YlfInput` 和 `YlfSelect` 支持 `appearance="inline"`，适合直接在句中编辑短值。原有表单和导航默认外观保持兼容。

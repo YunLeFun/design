@@ -66,6 +66,8 @@ app.mount('#app')
 `),
     writeFile(resolve(consumer, 'App.vue'), `<script setup lang="ts">
 import { shallowRef } from 'vue'
+import { ylfAvatarSky } from '@yunlefun/vue'
+import YlfAvatar from '@yunlefun/vue/components/YlfAvatar.vue'
 import YlfSelect from '@yunlefun/vue/components/YlfSelect.vue'
 import YlfComposer from '@yunlefun/vue/components/YlfComposer.vue'
 import YlfInput from '@yunlefun/vue/components/YlfInput.vue'
@@ -81,6 +83,7 @@ const options = [{ value: 'blue', label: '晴空蓝' }, { value: 'sun', label: '
 </script>
 <template>
   <form>
+    <YlfAvatar alt="Example" size="xs" :sky="ylfAvatarSky('user-1')" />
     <YlfInput v-model="title" name="title" aria-label="Title" required />
     <YlfInput type="password" name="secret" aria-label="Secret" />
     <YlfNavigation label="主导航" appearance="pill">
@@ -128,6 +131,8 @@ const vueRootSource = readFileSync(resolve(process.cwd(), 'node_modules/@yunlefu
 assert.equal(vueRootSource.includes('node:path') || vueRootSource.includes('node:url'), false)
 const vueRoot = await import('@yunlefun/vue')
 assert.equal('componentsDir' in vueRoot, false)
+assert.equal(vueRoot.ylfAvatarSky('user-1'), 2)
+assert.ok(existsSync(require.resolve('@yunlefun/vue/components/avatar/bot-mark.svg')))
 const { componentsDir } = await import('@yunlefun/vue/node')
 assert.equal(statSync(componentsDir).isDirectory(), true)
 `], consumer)

@@ -28,7 +28,7 @@ import YlfButton from '@yunlefun/vue/components/YlfButton.vue'
 </template>
 ```
 
-The `@yunlefun/vue` root entry is browser-safe (types only, no `node:path` / `node:url`); do not use `import { YlfButton } from '@yunlefun/vue'`. Node path helpers such as `componentsDir` live in `@yunlefun/vue/node`. There is no public `YlfResolver` auto import resolver.
+The `@yunlefun/vue` root entry exports types and helpers such as `ylfAvatarSky(userId)` for browsers and servers. Import components from their subpaths as shown above. Node path helpers such as `componentsDir` live in `@yunlefun/vue/node`. There is no public `YlfResolver` auto import resolver.
 
 ## Nuxt: register the module
 

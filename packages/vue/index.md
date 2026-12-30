@@ -28,7 +28,7 @@ import YlfButton from '@yunlefun/vue/components/YlfButton.vue'
 </template>
 ```
 
-`@yunlefun/vue` 根入口保持浏览器安全（仅导出类型，不包含 `node:path` / `node:url` 等 Node 依赖），不使用 `import { YlfButton } from '@yunlefun/vue'`；Node 工具常量（如 `componentsDir`）位于 `@yunlefun/vue/node`。仓库也没有公开的 `YlfResolver`，不需要添加不存在的自动导入解析器。
+`@yunlefun/vue` 根入口导出浏览器和服务端均可用的类型与工具函数，例如 `ylfAvatarSky(userId)`。组件通过上面的子路径导入。Node 工具常量（如 `componentsDir`）位于 `@yunlefun/vue/node`。仓库没有公开的 `YlfResolver`。
 
 ## Nuxt：注册模块
 
